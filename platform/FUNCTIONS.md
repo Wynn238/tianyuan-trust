@@ -151,10 +151,11 @@ pending → 审核通过 → active
 
 「消息」显示入驻审核、商品审核、结算等站内通知。
 
-### 4.3 商品、批次、记录
+### 4.3 商品、批次、地块、记录
 
 - 新建商品后状态为 `pending`，平台通过后才进入商城。
 - 只有 `on` 商品可建批次；批次生成 `TY-...` 溯源码。
+- 新建批次时可打开「在地图上勾选地块」：浏览器定位到当前地块，点击地图逐点勾出多边形，系统自动计算面积并写入批次；已勾选批次可在列表点「看地块」。
 - 农事记录支持语音、拍照、扫码、手动四种方式；提交即上链。
 - 记录写入后不可删除，只能追加更正；用药记录校验安全间隔期。
 - AI 文案选商品、批次、渠道后生成标题、卖点、分镜和话题标签。
@@ -332,7 +333,7 @@ GET  /api/farmer/me/dashboard
 GET  /api/farmer/me/batches
 POST /api/farmer/me/products
 PATCH /api/farmer/me/products/:id
-POST /api/farmer/me/batches
+POST /api/farmer/me/batches   # body 可带 plotGeo（GeoJSON Polygon）
 POST /api/farmer/me/records
 GET  /api/orders          # 农户同样走统一订单接口，自动裁剪为自己的商品行
 ```

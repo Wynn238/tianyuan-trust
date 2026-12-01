@@ -86,7 +86,8 @@ Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统�
 - Argon2 密码哈希
 - HttpOnly Cookie 会话
 - 原生 HTML / CSS / JavaScript
-- 本地 Three.js、GSAP、图片和视频，不依赖 CDN
+- 本地 Three.js、GSAP、Leaflet、图片和视频，不依赖 CDN
+- 地块勾选使用浏览器 GPS + Leaflet；卫星/街道瓦片需要联网
 
 ## 角色与账号
 
@@ -156,6 +157,7 @@ node tests/acceptance/snapshot.mjs --check
 - 农户端「确认发货」只给演示提示，不生成真实运单。
 - 商品主图和资质材料只记录元数据/内置图片，没有对象存储上传。
 - 历史评价有少量记录缺少 `userId`，未做不可靠归因。
+- 地块勾选调用浏览器定位，公网非 HTTPS 环境可能无法获得 GPS 权限；卫星瓦片也需要联网。
 - 运行时数据库和账号口令不在仓库内；公开演示前请重新生成随机密码。
 
 ## 部署

@@ -21,9 +21,12 @@ platform/public/assets/photos/CREDITS.md
 
 ## 3. JavaScript 库
 
+地图瓦片：Esri World Imagery（影像）与 OpenStreetMap（街道）。页面内保留相应 attribution；正式商用前需确认瓦片服务条款。
+
 | 文件 | 许可 |
 |---|---|
 | `platform/public/assets/vendor/three.min.js` | Three.js，MIT |
+| `platform/public/assets/vendor/leaflet.js` / `leaflet.css` | Leaflet，BSD-2-Clause；许可全文见 `platform/public/assets/vendor/leaflet.LICENSE` |
 | `platform/public/assets/vendor/gsap.min.js` | GSAP，遵循文件头与 <https://gsap.com/licensing/> 的许可 |
 
 ## 4. Node.js 依赖

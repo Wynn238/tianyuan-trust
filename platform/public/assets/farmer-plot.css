@@ -1,0 +1,62 @@
+/* 地块勾选地图 */
+.plot-map {
+  height: 430px;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #dfe7df;
+}
+.plot-map .leaflet-container {
+  font-family: inherit;
+  background: #dfe7df;
+}
+.plot-map__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.plot-map__status {
+  margin-top: 10px;
+  min-height: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.plot-map__status strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.plot-map__hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.plot-map__legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.plot-map__legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #1b4b34;
+  vertical-align: 1px;
+}
+.plot-map__legend .is-gps::before {
+  background: #2f7dd1;
+}
+@media (max-width: 640px) {
+  .plot-map { height: 340px; }
+  .plot-map__toolbar .btn { flex: 1 1 auto; }
+}

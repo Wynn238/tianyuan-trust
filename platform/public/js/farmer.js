@@ -397,6 +397,7 @@ function batchRow(b) {
     <td data-label="校验状态"><div class="cell-strong">${verify}<span class="caption-5 muted">${height}</span></div></td>
     <td data-label="操作"><div class="cell-actions">
       <button class="btn btn--secondary btn--sm" type="button" data-action="fill-record" data-batch="${b.id}">${icon('clipboard')}补记录</button>
+      ${b.plotGeo ? `<button class="btn btn--ghost btn--sm" type="button" data-action="view-plot" data-batch="${b.id}">${icon('pin')}看地块</button>` : ''}
       <a class="btn btn--ghost btn--sm" href="/trace.html?code=${encodeURIComponent(b.code)}" target="_blank" rel="noopener">${icon('shield')}看溯源</a>
       <button class="btn btn--ghost btn--sm" type="button" data-action="copy" data-copy="${esc(b.code)}">${icon('copy')}复制码</button>
     </div></td>
@@ -1314,6 +1315,159 @@ function renderInsight() {
 }
 
 /* ---------------- 新建批次 ---------------- */
+/* ---------------- 地块勾选地图 ---------------- */
+function plotAreaM2(points) {
+  if (!Array.isArray(points) || points.length < 3) return 0;
+  const R = 6378137;
+  const rad = Math.PI / 180;
+  let sum = 0;
+  const list = points.concat([points[0]]);
+  for (let i = 0; i < list.length - 1; i += 1) {
+    const a = list[i]; const b = list[i + 1];
+    sum += (b.lng - a.lng) * rad * (2 + Math.sin(a.lat * rad) + Math.sin(b.lat * rad));
+  }
+  return Math.abs(sum * R * R / 2);
+}
+
+function plotAreaLabel(m2) {
+  if (!m2) return '尚未勾选';
+  return `${(m2 / 666.6667).toFixed(2)} 亩 · ${Math.round(m2).toLocaleString('zh-CN')} m²`;
+}
+
+function geoToPoints(geo) {
+  if (!geo || geo.type !== 'Polygon' || !Array.isArray(geo.coordinates) || !Array.isArray(geo.coordinates[0])) return [];
+  const ring = geo.coordinates[0].slice();
+  if (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1]) ring.pop();
+  return ring.filter((x) => Array.isArray(x) && x.length >= 2).map((x) => L.latLng(Number(x[1]), Number(x[0])));
+}
+
+function mountPlotPicker(root, { initialGeo = null, readOnly = false, onChange = null } = {}) {
+  if (!window.L) return null;
+  const host = root.querySelector('[data-plot-map]');
+  if (!host) return null;
+  const status = root.querySelector('[data-plot-status]');
+  const points = geoToPoints(initialGeo);
+  const map = L.map(host, { zoomControl: true, attributionControl: true }).setView([34.2, 108.9], 5);
+  const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: '影像 © Esri, Maxar, Earthstar Geographics',
+  });
+  const street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors',
+  });
+  let currentBase = satellite.addTo(map);
+  const shapes = L.layerGroup().addTo(map);
+  const gpsLayer = L.layerGroup().addTo(map);
+  let polygon = null;
+  let gpsCircle = null;
+
+  function refresh() {
+    shapes.clearLayers();
+    if (points.length >= 3) {
+      polygon = L.polygon(points, {
+        color: '#1b4b34', weight: 2, fillColor: '#3d8b62', fillOpacity: 0.18,
+      }).addTo(shapes);
+      map.fitBounds(polygon.getBounds(), { padding: [32, 32], maxZoom: 18 });
+    } else if (points.length >= 2) {
+      L.polyline(points, { color: '#1b4b34', weight: 2, dashArray: '5 5' }).addTo(shapes);
+    }
+    if (!readOnly) points.forEach((p, i) => {
+      L.circleMarker(p, {
+        radius: 5, color: '#fff', weight: 2, fillColor: '#1b4b34', fillOpacity: 1,
+      }).bindTooltip(String(i + 1), { permanent: false }).addTo(shapes);
+    });
+    const m2 = plotAreaM2(points);
+    if (status) status.innerHTML = points.length >= 3
+      ? `已勾选 <strong>${plotAreaLabel(m2)}</strong>`
+      : points.length
+        ? `已选 ${points.length} 个点，继续点击地图勾出至少 3 个点`
+        : '尚未勾选地块';
+    if (typeof onChange === 'function') onChange(points, m2);
+  }
+
+  map.on('click', (event) => {
+    if (readOnly) return;
+    points.push(event.latlng);
+    refresh();
+  });
+
+  const locate = root.querySelector('[data-plot-locate]');
+  const undo = root.querySelector('[data-plot-undo]');
+  const clear = root.querySelector('[data-plot-clear]');
+  const baseBtn = root.querySelector('[data-plot-base]');
+  if (readOnly) {
+    [locate, undo, clear, baseBtn].forEach((b) => { if (b) b.hidden = true; });
+  } else {
+    if (locate) locate.onclick = () => {
+      if (!navigator.geolocation) {
+        if (status) status.textContent = '当前浏览器不支持定位，请换用支持 GPS 的浏览器。';
+        return;
+      }
+      locate.disabled = true;
+      if (status) status.textContent = '正在获取当前位置…';
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const latlng = L.latLng(pos.coords.latitude, pos.coords.longitude);
+        gpsLayer.clearLayers();
+        gpsCircle = L.circle(latlng, {
+          radius: Math.max(3, Number(pos.coords.accuracy) || 10),
+          color: '#2f7dd1', weight: 1, fillColor: '#2f7dd1', fillOpacity: 0.12,
+        }).addTo(gpsLayer);
+        L.circleMarker(latlng, {
+          radius: 7, color: '#fff', weight: 2, fillColor: '#2f7dd1', fillOpacity: 1,
+        }).bindTooltip('当前位置', { permanent: false }).addTo(gpsLayer);
+        map.setView(latlng, 17);
+        if (status) status.innerHTML = `已定位：${latlng.lat.toFixed(6)}, ${latlng.lng.toFixed(6)}（精度约 ${Math.round(pos.coords.accuracy || 0)} 米）`;
+        locate.disabled = false;
+      }, (err) => {
+        if (status) status.textContent = err && err.code === 1
+          ? '定位权限被拒绝；请在浏览器设置中允许本网站定位。'
+          : '定位失败，请检查网络、GPS 或 HTTPS 环境。';
+        locate.disabled = false;
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+    };
+    if (undo) undo.onclick = () => { points.pop(); refresh(); };
+    if (clear) clear.onclick = () => { points.length = 0; gpsLayer.clearLayers(); refresh(); };
+    if (baseBtn) baseBtn.onclick = () => {
+      map.removeLayer(currentBase);
+      currentBase = (currentBase === satellite ? street : satellite).addTo(map);
+      baseBtn.textContent = currentBase === satellite ? '切换街道图' : '切换卫星图';
+    };
+  }
+
+  refresh();
+  setTimeout(() => map.invalidateSize(), 120);
+  return {
+    map,
+    getGeo() {
+      if (points.length < 3) return null;
+      const ring = points.map((p) => [Number(p.lng.toFixed(7)), Number(p.lat.toFixed(7))]);
+      ring.push(ring[0].slice());
+      return { type: 'Polygon', coordinates: [ring] };
+    },
+    getAreaM2() { return plotAreaM2(points); },
+  };
+}
+
+function openPlotViewer(batch) {
+  const geo = batch && batch.plotGeo;
+  if (!geo) { toast('这个批次还没有勾选地块边界', 'error'); return; }
+  const body = `<div class="stack gap-200" id="plot-viewer">
+    <div class="plot-map__toolbar">
+      <span class="caption-5 muted">批次 ${esc(batch.code || '')} · ${esc(batch.plot || '')}</span>
+    </div>
+    <div class="plot-map" data-plot-map></div>
+    <div class="plot-map__status" data-plot-status></div>
+    <div class="plot-map__legend"><span>地块边界</span><span class="is-gps">GPS 定位点</span></div>
+    <p class="caption-2 muted">地块轮廓由农户勾选，面积按球面多边形估算，仅供演示和内部核对。</p>
+  </div>`;
+  const dialog = modal({ title: '地块边界', body, width: '760px', actions: [{ label: '关闭' }] });
+  setTimeout(() => {
+    const picker = mountPlotPicker(dialog.box.querySelector('#plot-viewer'), { initialGeo: geo, readOnly: true });
+    if (!picker) toast('地图组件未加载', 'error');
+  }, 80);
+}
+
 function openBatchModal() {
   const products = ((state.dashboard && state.dashboard.products) || []).filter((p) => p.status === 'on');
   if (!products.length) {
@@ -1321,6 +1475,8 @@ function openBatchModal() {
     return;
   }
   const today = fmt.date(new Date());
+  let plotGeo = null;
+  let plotPicker = null;
   const body = `<div class="stack gap-200">
     <div class="field">
       <label class="field__label" for="nb-product">商品</label>
@@ -1342,6 +1498,25 @@ function openBatchModal() {
       <div class="field">
         <label class="field__label" for="nb-qty">预计数量（kg）</label>
         <input class="input" id="nb-qty" type="number" min="1" step="10" placeholder="例如 1800">
+      </div>
+    </div>
+    <div class="field">
+      <span class="field__label">地块边界</span>
+      <div class="plot-map__toolbar">
+        <button class="btn btn--secondary btn--sm" type="button" id="nb-draw">在地图上勾选地块</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="nb-map-hide" hidden>收起地图</button>
+        <span class="caption-5 muted" id="nb-geo-status">未勾选地块</span>
+      </div>
+      <div id="nb-map-wrap" hidden>
+        <div class="plot-map__toolbar">
+          <button class="btn btn--secondary btn--sm" type="button" data-plot-locate>定位当前位置</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-plot-undo>撤销上一点</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-plot-clear>清空</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-plot-base>切换街道图</button>
+        </div>
+        <div class="plot-map" data-plot-map></div>
+        <div class="plot-map__status" data-plot-status>尚未勾选地块</div>
+        <p class="plot-map__hint">点击地图逐点勾出地块边界，至少 3 个点；面积会自动计算。浏览器定位需要允许位置权限，公网访问需要 HTTPS。</p>
       </div>
     </div>
     <div id="nb-error"></div>
@@ -1383,6 +1558,7 @@ function openBatchModal() {
                 productId,
                 plot,
                 area,
+                plotGeo,
                 qty,
                 harvestAt: new Date(`${harvestAt}T00:00:00`).toISOString(),
               },
@@ -1405,7 +1581,40 @@ function openBatchModal() {
       },
     ],
   });
-  const plot = dialog && dialog.box ? dialog.box.querySelector('#nb-plot') : null;
+  const box = dialog && dialog.box;
+  const drawBtn = box ? box.querySelector('#nb-draw') : null;
+  const hideBtn = box ? box.querySelector('#nb-map-hide') : null;
+  const mapWrap = box ? box.querySelector('#nb-map-wrap') : null;
+  const geoStatus = box ? box.querySelector('#nb-geo-status') : null;
+  const areaInput = box ? box.querySelector('#nb-area') : null;
+  if (drawBtn && mapWrap) {
+    drawBtn.onclick = () => {
+      if (!plotPicker) {
+        plotPicker = mountPlotPicker(mapWrap, {
+          onChange: (points, m2) => {
+            plotGeo = points.length >= 3 ? plotPicker.getGeo() : null;
+            if (areaInput) areaInput.value = plotGeo ? `${(m2 / 666.6667).toFixed(2)} 亩` : '';
+            if (geoStatus) geoStatus.innerHTML = plotGeo
+              ? `已勾选 <strong>${plotAreaLabel(m2)}</strong>`
+              : '尚未完成勾选';
+          },
+        });
+        if (!plotPicker) { toast('地图组件未加载', 'error'); return; }
+      }
+      mapWrap.hidden = false;
+      drawBtn.hidden = true;
+      if (hideBtn) hideBtn.hidden = false;
+      setTimeout(() => plotPicker.map.invalidateSize(), 100);
+    };
+  }
+  if (hideBtn && mapWrap) {
+    hideBtn.onclick = () => {
+      mapWrap.hidden = true;
+      hideBtn.hidden = true;
+      if (drawBtn) drawBtn.hidden = false;
+    };
+  }
+  const plot = box ? box.querySelector('#nb-plot') : null;
   if (plot) setTimeout(() => plot.focus({ preventScroll: true }), 60);
 }
 
@@ -1536,6 +1745,11 @@ async function handleAction(action, target) {
     }
     if (action === 'refresh') toast('正在同步最新数据');
     await loadAll();
+    return;
+  }
+  if (action === 'view-plot') {
+    const batch = state.batches.find((b) => b.id === target.dataset.batch);
+    if (batch) openPlotViewer(batch);
     return;
   }
   if (action === 'scan-cta') {

@@ -8,6 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314402C'/%3E%3Cpath d='M7 24c0-9 6.5-15 18-16 .8 9.5-6 15.5-14 16Z' fill='none' stroke='%23C9DFCF' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 24c3.5-3.5 7-7 11-10' stroke='%23C9DFCF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/design.css?v=20261127c">
   <link rel="stylesheet" href="/assets/auth.css?v=20261127f">
+<link rel="stylesheet" href="/assets/vendor/leaflet.css">
+<link rel="stylesheet" href="/assets/farmer-plot.css?v=20261201b">
 <style>
   /* 本页只做布局与组件组合，颜色、字号、间距、圆角全部取自 design.css 的 token */
   .page{padding-top:calc(var(--nav-h) + var(--s-600));padding-bottom:var(--s-600)}
@@ -244,6 +246,7 @@
 <div data-footer></div>
 <script src="/assets/app.js?v=20261127g"></script>
 <script src="/assets/art.js"></script>
+<script src="/assets/vendor/leaflet.js"></script>
 <script src="/js/auth.js?v=20261127f"></script>
   <script>
     // 未登录时只显示登录门；登录成功后重新载入页面再加载工作台脚本
@@ -254,7 +257,7 @@
         title: '农户工作台',
         desc: '请使用农户账号登录，登录后可管理批次、记录农事与查看结算。',
       },
-      script: '/js/farmer.js?v=20261127a',
+      script: '/js/farmer.js?v=20261201b',
     });
   </script>
 </body>

@@ -295,6 +295,38 @@ function traceBundle(code) {
   };
 }
 
+function sanitizePlotGeo(input) {
+  if (!input || input.type !== 'Polygon' || !Array.isArray(input.coordinates) || !Array.isArray(input.coordinates[0])) return null;
+  const ring = input.coordinates[0];
+  if (ring.length < 4 || ring.length > 201) return null;
+  const points = [];
+  for (const point of ring) {
+    if (!Array.isArray(point) || point.length < 2) return null;
+    const lng = Number(point[0]); const lat = Number(point[1]);
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) return null;
+    if (lng < -180 || lng > 180 || lat < -90 || lat > 90) return null;
+    if (!points.length || points[points.length - 1][0] !== lng || points[points.length - 1][1] !== lat) points.push([lng, lat]);
+  }
+  if (points.length < 3) return null;
+  if (points[0][0] !== points[points.length - 1][0] || points[0][1] !== points[points.length - 1][1]) points.push(points[0].slice());
+  if (points.length > 201) return null;
+  return { type: 'Polygon', coordinates: [points] };
+}
+
+function plotAreaM2(geo) {
+  const ring = geo && geo.coordinates && geo.coordinates[0];
+  if (!ring || ring.length < 4) return 0;
+  const R = 6378137;
+  const rad = Math.PI / 180;
+  let sum = 0;
+  for (let i = 0; i < ring.length - 1; i += 1) {
+    const [lng1, lat1] = ring[i];
+    const [lng2, lat2] = ring[i + 1];
+    sum += (lng2 - lng1) * rad * (2 + Math.sin(lat1 * rad) + Math.sin(lat2 * rad));
+  }
+  return Math.abs(sum * R * R / 2);
+}
+
 function productCard(p) {
   const f = farmerOfProduct(p);
   const batches = db.batches.filter((b) => b.productId === p.id);
@@ -1520,9 +1552,16 @@ async function farmerPost(req, res, url) {
     const n = db.batches.filter((x) => x.productId === p.id).length + 1;
     const harvest = body.harvestAt || new Date().toISOString();
     const code = `TY-${new Date(harvest).getFullYear()}-${String(new Date(harvest).getMonth() + 1).padStart(2, '0')}${String(new Date(harvest).getDate()).padStart(2, '0')}-${p.art.slice(0, 2).toUpperCase()}${n}`;
+    const plotGeo = body.plotGeo ? sanitizePlotGeo(body.plotGeo) : null;
+    if (body.plotGeo && !plotGeo) return fail(res, 400, '地块边界不合法，请重新勾选');
+    const areaM2 = plotGeo ? plotAreaM2(plotGeo) : 0;
+    if (body.plotGeo && areaM2 < 1) return fail(res, 400, '地块面积过小，请重新勾选');
     const b = {
       id: 'B' + String(db.batches.length + 1).padStart(2, '0'), productId: p.id, code,
-      plot: body.plot || '待补充地块', area: body.area || '—',
+      plot: body.plot || '待补充地块',
+      area: plotGeo ? `${(areaM2 / 666.6667).toFixed(2)} 亩` : (body.area || '—'),
+      areaM2: plotGeo ? Math.round(areaM2 * 100) / 100 : null,
+      plotGeo,
       plantedAt: body.plantedAt || new Date().toISOString(), harvestedAt: harvest,
       qty: Number(body.qty) || 1000, unit: p.category === '肉禽蛋' ? 'kg' : 'kg', status: 'growing', grade: p.grade,
     };

@@ -87,7 +87,13 @@ scripts/bootstrap-demo.mjs  一条命令本地启动
 
 业务对象仍由 `business` 的 JSON 行承载；新增关系型表用于账号、审计、工单、通知、画像等需要独立查询的数据。
 
-### 3.3 种子和重置
+### 3.3 批次地块字段
+
+- `plotGeo`：GeoJSON Polygon，坐标顺序 `[lng, lat]`；由农户在 Leaflet 地图上勾选。
+- `areaM2`：服务端按球面多边形重算的面积（平方米）；`area` 同时保存为「X.XX 亩」。
+- `plotGeo` 只通过农户接口读写，不进入公开商品卡或溯源摘要；地图瓦片需要联网，GPS 需要 localhost 或 HTTPS。
+
+### 3.4 种子和重置
 
 - `data/seed.js` 生成演示农户、商品、批次、记录、订单、预警、地标等。
 - 空库启动时自动导入；已有业务行时不会覆盖。
@@ -194,7 +200,7 @@ GET  /api/farmer/me/dashboard
 GET  /api/farmer/me/batches
 POST /api/farmer/me/products
 PATCH /api/farmer/me/products/:id
-POST /api/farmer/me/batches
+POST /api/farmer/me/batches   # 可选 plotGeo（GeoJSON Polygon）
 POST /api/farmer/me/records
 GET  /api/orders          # 农户同样走统一订单接口，自动裁剪为自己的商品行
 ```
@@ -252,6 +258,8 @@ node tests/acceptance/snapshot.mjs --check
 ```
 
 测试需要从 `.acceptance.env.example` 复制并填写本地账号的 `.acceptance.env`；该文件被 Git 忽略。
+
+地图相关资源：`public/assets/vendor/leaflet.js`、`leaflet.css`、`leaflet.LICENSE`。
 
 快照测试核对 13 张业务表的行数与基线；修改种子数据后应同步更新基线，不能为了通过测试伪造数据。
 
