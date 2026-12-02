@@ -152,6 +152,14 @@ POST /api/admin/inspections          登记抽检结果并回写评分
 - 重置演示数据：停止服务，删除 `platform/data/tianyuan.sqlite*`，再启动；不要删除正在使用的数据库。
 - 演示账号口令重置：`platform/scripts/set-local-demo-passwords.mjs`，仅限本地，`NODE_ENV=production` 会拒绝执行。
 
+### 3.6 设备台账（演示）
+
+- 实现：`lib/devices.js`，按批次生成固定 5 台设备：农业气象站、土壤墒情站、农眼® 监测基站、冷链温湿度记录仪、合格证检测打印一体机。
+- 型号对照在售产品（托普云农 TP-WMS-1Z / TPSQ-W-1、大气候 AE-BASE、CT111、莱恩德 LD-G24S）；读数与在线状态按批次码稳定派生，同一批次刷新结果一致。
+- 每批固定 1 台离线，用于演示「离线不产生自动记录，拉低自动采集率」。
+- 接口：`GET /api/farmer/me/devices`，返回按批次的 `devices[]` 与 `summary`（总数、在线数、超阈值项数）。
+- 未接入真实网关；阈值配置与告警联动未实现。
+
 ---
 
 ## 4. 认证与会话
@@ -254,6 +262,7 @@ POST /api/farmer/me/products
 PATCH /api/farmer/me/products/:id
 POST /api/farmer/me/batches   # 可选 plotGeo（GeoJSON Polygon）
 POST /api/farmer/me/records
+GET  /api/farmer/me/devices   # 设备台账（演示数据），按批次返回
 GET  /api/orders          # 农户同样走统一订单接口，自动裁剪为自己的商品行
 ```
 
