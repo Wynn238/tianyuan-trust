@@ -53,6 +53,10 @@
   .meta--wide{grid-column:1/-1}
   .meta__v{overflow-wrap:anywhere}
 
+  /* 监管节点背书 */
+  .endorse{border-left:3px solid var(--green-600)}
+  .endorse--pending{border-left-color:var(--amber-200)}
+
   /* 校验 */
   .verify{align-items:flex-start;flex-wrap:wrap}
   .verify__body{flex:1 1 60%;min-width:0;display:flex;flex-direction:column;gap:var(--s-25)}
@@ -207,6 +211,7 @@
             <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5.8 18a1.8 1.8 0 0 0 1.6 2.6h9.2a1.8 1.8 0 0 0 1.6-2.6L13.5 9.5v-6"/><path d="M8 14h8"/></svg> 批批检测</span>
             <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h9v9H3z"/><path d="M12 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg> 冷链逐节点</span>
           </div>
+          <p class="caption-2 muted mt-200">检测与抽检凭证由监管、检测节点签名后存证，平台不能改写。</p>
         </div>
 
         <div class="trace-search-card card card--pad-lg" data-reveal>
@@ -246,6 +251,6 @@
 <script src="/assets/art.js"></script>
 <script src="/js/auth.js?v=20261127f"></script>
   <script src="/assets/journey3d.js"></script>
-<script src="/js/trace.js"></script>
+<script src="/js/trace.js?v=20261202a"></script>
 </body>
 </html>

@@ -323,6 +323,7 @@ function renderResult(d) {
   const base = localHost && d.qrBase ? d.qrBase : location.origin;
   const scanUrl = `${base}/t?c=${encodeURIComponent(d.batch.code)}`;
   const ok = !(d.verify && d.verify.ok === false);
+  const hasLab = (d.tests || []).length > 0;
 
   el('result').innerHTML = `
     <div class="result-bar card" data-reveal>
@@ -332,6 +333,9 @@ function renderResult(d) {
         ${ok
           ? `<span class="badge badge--green">${icon('shield')} 链上已校验</span>`
           : `<span class="badge badge--red">${icon('alert')} 校验未通过</span>`}
+        ${hasLab
+          ? `<span class="badge badge--green">${icon('seal')} 监管节点已背书</span>`
+          : `<span class="badge badge--amber">${icon('alert')} 待补证</span>`}
         <span class="badge">${recs.length} 条记录</span>
       </div>
       <div class="row gap-75">
@@ -348,6 +352,7 @@ function renderResult(d) {
       <div class="trace-main">
         ${summaryCard(d)}
         ${verifyBlock(d)}
+        ${endorseBlock(d)}
         ${qrCard(d, scanUrl)}
         ${levelCard(d)}
         ${baseCard(d)}
@@ -432,6 +437,40 @@ function verifyBlock(d) {
     </div>
     <span class="stamp stamp--red">校验未通过</span>
   </div>`;
+}
+
+/* 监管节点背书 */
+function endorseBlock(d) {
+  const tests = d.tests || [];
+  const t = tests[0] || null;
+  const recs = d.records || [];
+  const lastRec = recs.length ? recs[recs.length - 1] : null;
+
+  if (!t) {
+    return `<section class="card card--pad-lg endorse endorse--pending" data-reveal>
+      <div class="sec-head">
+        <div class="sec-head__title">${icon('seal')}<h2 class="heading-6">监管节点背书</h2></div>
+        <span class="badge badge--amber">${icon('alert')} 待补证</span>
+      </div>
+      <p class="body-3 mt-200">本批次尚未取得检测报告，监管节点没有可存证的凭证，因此不签发背书信标。</p>
+      <p class="caption-2 muted mt-100">按平台规则，无背书的批次可信度最高只能评 C 档，也不进入首页推荐位。补齐检测报告并完成签名后，这里的背书状态会自动更新。</p>
+    </section>`;
+  }
+
+  return `<section class="card card--pad-lg endorse" data-reveal>
+    <div class="sec-head">
+      <div class="sec-head__title">${icon('seal')}<h2 class="heading-6">监管节点背书</h2></div>
+      <span class="badge badge--green">${icon('shield')} 已存证</span>
+    </div>
+    <p class="body-3 mt-200">这份检测报告由具备资质的检测机构出具，报告编号、结论与签发时间一并写入哈希链。平台不能修改它，也不能替机构改写结论——背书是签名，不是评语。</p>
+    <div class="meta-grid mt-300">
+      ${metaItem('检测机构', t.lab, '第三方检测节点')}
+      ${metaItem('报告编号', t.reportNo, '可向出具机构核验', true)}
+      ${metaItem('签发时间', fmt.date(t.at), timeLabel(t.at))}
+      ${metaItem('链上存证', lastRec ? shortHash(lastRec.hash) : '—', lastRec ? `区块 #${lastRec.height}` : '', true)}
+    </div>
+    <p class="caption-2 muted mt-300">政府背书不等于政府为每一颗菜担保。这里能查到的是「谁在什么时候为这批货签过字」：检测机构对报告负责，监管节点对抽检与合格证负责，平台只负责把签名原样存下来。</p>
+  </section>`;
 }
 
 /* 二维码 */
