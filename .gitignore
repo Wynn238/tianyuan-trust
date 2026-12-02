@@ -23,3 +23,8 @@ platform/node_modules/
 # 系统与编辑器
 .DS_Store
 Thumbs.db
+
+# 本地归档与临时构建（不进入仓库）
+_archive/
+.pptx-build-*/
+ppt-master/
