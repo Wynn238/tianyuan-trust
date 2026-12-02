@@ -56,6 +56,12 @@
   /* 监管节点背书 */
   .endorse{border-left:3px solid var(--green-600)}
   .endorse--pending{border-left-color:var(--amber-200)}
+  .endorse__list{display:flex;flex-direction:column;gap:var(--s-75)}
+  .endorse__row{display:flex;align-items:flex-start;gap:var(--s-100);padding:var(--s-75) var(--s-100);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)}
+  .endorse__row .badge{flex:none;margin-top:1px}
+  .endorse__who{min-width:0}
+  .endorse__source{padding:var(--s-100) var(--s-125);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)}
+  .endorse__source .meter{height:6px}
 
   /* 校验 */
   .verify{align-items:flex-start;flex-wrap:wrap}
@@ -251,6 +257,6 @@
 <script src="/assets/art.js"></script>
 <script src="/js/auth.js?v=20261127f"></script>
   <script src="/assets/journey3d.js"></script>
-<script src="/js/trace.js?v=20261202a"></script>
+<script src="/js/trace.js?v=20261202c"></script>
 </body>
 </html>

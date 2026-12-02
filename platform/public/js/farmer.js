@@ -389,11 +389,17 @@ function batchRow(b) {
     ? '<span class="badge badge--green badge--dot">链上校验通过</span>'
     : '<span class="badge badge--amber badge--dot">待复核</span>';
   const height = last && last.height ? `区块 #${fmt.int(last.height)}` : '尚无区块';
+  const tr = b.trust || null;
+  const trustCls = !tr ? '' : (tr.grade === 'A' || tr.grade === 'B') ? 'badge--green' : tr.grade === 'C' ? 'badge--amber' : 'badge--red';
+  const trustCell = tr
+    ? `<div class="cell-strong"><span class="badge ${trustCls}">${tr.grade} 档 · ${tr.score} 分</span><span class="caption-5 muted">设备来源 ${Math.round((tr.autoRate || 0) * 100)}%${tr.hasGov ? '' : ' · 缺政府背书'}</span></div>`
+    : '<span class="caption-5 muted">—</span>';
   return `<tr data-batch-row="${b.id}">
     <td data-label="批次码"><div class="cell-strong"><span class="mono body-5">${esc(b.code)}</span><span class="caption-5 muted">${esc(b.product ? b.product.name : '')}</span></div></td>
     <td data-label="地块"><div class="cell-strong"><span class="body-5">${esc(b.plot)}</span><span class="caption-5 muted">${esc(b.area)} · ${fmt.int(b.qty)} ${esc(b.unit || 'kg')}</span></div></td>
     <td data-label="采收日"><div class="cell-strong"><span class="body-5">${fmt.date(b.harvestedAt)}</span><span class="caption-5 muted">${harvestHint}</span></div></td>
     <td data-label="记录数"><div class="cell-strong"><span class="body-5">${fmt.int(b.recordCount)} 条</span><span class="caption-5 muted">${last ? `${esc(recordTypeLabel(last.type))} · ${fmt.date(last.at)}` : '暂无记录'}</span></div></td>
+    <td data-label="可信度">${trustCell}</td>
     <td data-label="校验状态"><div class="cell-strong">${verify}<span class="caption-5 muted">${height}</span></div></td>
     <td data-label="操作"><div class="cell-actions">
       <button class="btn btn--secondary btn--sm" type="button" data-action="fill-record" data-batch="${b.id}">${icon('clipboard')}补记录</button>
@@ -441,7 +447,7 @@ function renderBatches() {
     return;
   }
   host.innerHTML = `${strip}<div class="table-wrap"><table class="table table--stack">
-    <thead><tr><th scope="col">批次码</th><th scope="col">地块</th><th scope="col">采收日</th><th scope="col">记录数</th><th scope="col">校验状态</th><th scope="col">操作</th></tr></thead>
+    <thead><tr><th scope="col">批次码</th><th scope="col">地块</th><th scope="col">采收日</th><th scope="col">记录数</th><th scope="col">可信度</th><th scope="col">校验状态</th><th scope="col">操作</th></tr></thead>
     <tbody>${state.batches.map(batchRow).join('')}</tbody>
   </table></div>`;
 }
@@ -506,6 +512,24 @@ function tabButton(key, label) {
   return `<button type="button" role="tab" id="tab-${key}" aria-controls="panel-${key}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-action="tab" data-tab="${key}">${label}</button>`;
 }
 
+function sourceNote(batchId) {
+  const b = state.batches.find((x) => x.id === batchId);
+  const tr = b && b.trust;
+  if (!b || !tr) return '';
+  const pct = Math.round((tr.autoRate || 0) * 100);
+  const cls = (tr.grade === 'A' || tr.grade === 'B') ? 'badge--green' : tr.grade === 'C' ? 'badge--amber' : 'badge--red';
+  const chips = (tr.checklist || []).map((c) => `<span class="badge ${c.ok ? 'badge--green' : 'badge--amber'}">${icon(c.ok ? 'check' : 'alert')}${esc(c.label)}${c.ok ? '' : ' 缺'}</span>`).join('');
+  return `<div class="callout" style="flex-direction:column;align-items:stretch">
+    <div class="row between wrap gap-75">
+      <p class="body-6">本批次数据来源：设备与第三方 <strong>${pct}%</strong> · 农户录入 ${100 - pct}%</p>
+      <span class="badge ${cls}">可信度 ${tr.grade} · ${tr.score} 分</span>
+    </div>
+    <div class="meter mt-100"><div class="meter__fill" style="width:${pct}%"></div></div>
+    <div class="row wrap gap-75 mt-100">${chips}</div>
+    <p class="caption-5 muted mt-100">设备与第三方数据由网关直写，农户端只能核对、不能修改；如需更正请提交更正记录。缺凭证会直接压低批次可信度，并影响推荐位。</p>
+  </div>`;
+}
+
 function renderRecords() {
   const host = el('#records-body');
   if (!host) return;
@@ -529,6 +553,7 @@ function renderRecords() {
 
   host.innerHTML = `<div class="record-grid">
     <div class="card card--pad">
+      ${sourceNote(f.batchId)}
       <form id="record-form" novalidate>
         <div class="form-grid">
           <div class="field">

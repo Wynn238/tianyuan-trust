@@ -11,6 +11,7 @@ const auth = require('./lib/auth');
 const commerce = require('./lib/commerce');
 const qr = require('./lib/qr');
 const database = require('./lib/database');
+const trust = require('./lib/trust');
 
 const PORT = Number(process.env.PORT) || 8848;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -286,9 +287,11 @@ function traceBundle(code) {
   const orders = db.orders.filter((o) => o.batchId === batch.id);
   const reviews = db.reviews.filter((r) => r.productId === product.id).slice(0, 3);
   const geo = db.geos.find((g) => g.name === product.geo) || null;
+  const verify = chain.verify(records);
   return {
     product, farmer, batch, geo, records, tests, shipment, orders: orders.length,
-    reviews, verify: chain.verify(records),
+    reviews, verify,
+    trust: trust.of(batch, product, records, tests, verify.ok),
     scanCount: db.scans[batch.code] || 0,
     priceBreakdown: db.breakdown[product.id] || [],
     related: db.batches.filter((b) => b.productId === product.id && b.id !== batch.id).map((b) => ({ code: b.code, plot: b.plot, harvestedAt: b.harvestedAt })),
@@ -913,10 +916,13 @@ async function api(req, res, url) {
       const ids = products.map((p) => p.id);
       const batches = db.batches.filter((b) => ids.includes(b.productId)).map((b) => {
         const rs = db.records.filter((r) => r.batchId === b.id).sort((a, c) => a.at.localeCompare(c.at));
+        const p = products.find((x) => x.id === b.productId);
+        const ok = chain.verify(rs).ok;
         return {
-          ...b, product: products.find((p) => p.id === b.productId),
+          ...b, product: p,
           recordCount: rs.length, lastRecord: rs[rs.length - 1] || null,
-          verified: chain.verify(rs).ok,
+          verified: ok,
+          trust: trust.summary(b, p, rs, db.tests.filter((t) => t.batchId === b.id), ok),
           daysToHarvest: Math.ceil((new Date(b.harvestedAt) - new Date('2026-11-25')) / 86400000),
         };
       });
