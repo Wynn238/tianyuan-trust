@@ -61,6 +61,11 @@
 
   /* 农事记录 */
   .record-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-200);align-items:start}
+  .device-list{display:flex;flex-direction:column;gap:0}
+  .device-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-100);padding:var(--s-100) 0;border-bottom:1px dashed var(--line)}
+  .device-row:last-child{border-bottom:0;padding-bottom:0}
+  .device-row__main{min-width:0;display:flex;flex-direction:column;gap:var(--s-25)}
+  .device-row .badge{flex:none;margin-top:2px}
   .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-200)}
   .chips{display:flex;flex-wrap:wrap;gap:var(--s-75)}
   .chip{display:inline-flex;align-items:center;gap:var(--s-50);padding:var(--s-50) var(--s-100);border:1px solid var(--line-strong);border-radius:var(--r-full);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
@@ -257,7 +262,7 @@
         title: '农户工作台',
         desc: '请使用农户账号登录，登录后可管理批次、记录农事与查看结算。',
       },
-      script: '/js/farmer.js?v=20261202c',
+      script: '/js/farmer.js?v=20261202d',
     });
   </script>
 </body>

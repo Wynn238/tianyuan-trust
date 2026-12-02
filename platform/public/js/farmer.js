@@ -30,6 +30,7 @@ const state = {
   errors: {},
   dashboard: null,
   batches: [],
+  devices: null,
   orders: [],
   product: null,
   trendMode: 'gmv',
@@ -530,6 +531,52 @@ function sourceNote(batchId) {
   </div>`;
 }
 
+async function loadDevices() {
+  state.devices = {};
+  try {
+    const res = await api('/api/farmer/me/devices');
+    (res.items || []).forEach((x) => { state.devices[x.batchId] = x; });
+  } catch (e) {
+    /* 设备台账失败不影响主流程 */
+  }
+  const host = el('#device-card');
+  if (host) host.innerHTML = deviceCardInner(state.form.batchId);
+}
+
+function deviceCardInner(batchId) {
+  const d = state.devices && state.devices[batchId];
+  if (state.devices === null) return '<section class="card card--pad"><p class="body-6 muted">设备台账加载中…</p></section>';
+  if (!d) return '<section class="card card--pad"><p class="body-6 muted">该批次暂无接入设备。</p></section>';
+
+  const rows = d.devices.map((dv) => {
+    const warn = (dv.readings || []).some((r) => r.warn);
+    const cls = !dv.online ? 'badge--amber' : warn ? 'badge--amber' : 'badge--green';
+    const stateText = !dv.online ? '离线' : warn ? '超阈值' : '在线';
+    return `<div class="device-row">
+      <div class="device-row__main">
+        <p class="body-6">${esc(dv.name)}<span class="caption-5 muted mono"> ${esc(dv.model)} · ${esc(dv.code)}</span></p>
+        <p class="caption-5 muted">${esc(dv.vendor)} · ${esc(dv.plot || '—')}</p>
+        <p class="caption-5 muted">${(dv.readings || []).map((r) => `${esc(r.label)} ${esc(r.value)}`).join(' · ')}</p>
+      </div>
+      <span class="badge ${cls}">${stateText} · ${esc(dv.lastSeen)}</span>
+    </div>`;
+  }).join('');
+
+  return `<section class="card card--pad">
+    <div class="row between wrap gap-100">
+      <h3 class="title-3">设备监测</h3>
+      <span class="badge ${d.summary.online === d.summary.total ? 'badge--green' : 'badge--amber'}">${d.summary.online} / ${d.summary.total} 台在线</span>
+    </div>
+    <p class="caption-2 muted mt-100">设备读数由网关直写链上，消费者扫码可见同一份数据；离线设备不产生自动记录，会拉低本批次的可信度。</p>
+    <div class="device-list mt-200">${rows}</div>
+    ${d.summary.warnings ? `<p class="caption-5 muted mt-100">有 ${d.summary.warnings} 项读数超出阈值，建议先处理再采收或发货。</p>` : ''}
+  </section>`;
+}
+
+function deviceCard(batchId) {
+  return `<div id="device-card">${deviceCardInner(batchId)}</div>`;
+}
+
 function renderRecords() {
   const host = el('#records-body');
   if (!host) return;
@@ -547,6 +594,7 @@ function renderRecords() {
   }
   const f = state.form;
   if (!state.batches.some((b) => b.id === f.batchId)) f.batchId = state.batches[0].id;
+  if (state.devices === null) loadDevices();
   const voiceHidden = f.method === 'voice' ? '' : 'hidden';
   const photoHidden = f.method === 'photo' ? '' : 'hidden';
   const scanHidden = f.method === 'scan' ? '' : 'hidden';
@@ -639,7 +687,7 @@ function renderRecords() {
       </form>
       <div id="receipt-slot">${receiptHtml()}</div>
     </div>
-    <div class="stack gap-200">${chainCard()}${tipsCard()}</div>
+    <div class="stack gap-200">${deviceCard(f.batchId)}${chainCard()}${tipsCard()}</div>
   </div>`;
 
   renderPestBlock();
@@ -1909,6 +1957,8 @@ document.addEventListener('change', (e) => {
   if (t.id === 'f-batch') {
     state.form.batchId = t.value;
     renderPestBlock();
+    const dc = el('#device-card');
+    if (dc) dc.innerHTML = deviceCardInner(state.form.batchId);
   } else if (t.id === 'f-at') {
     state.form.at = t.value;
     renderPestBlock();

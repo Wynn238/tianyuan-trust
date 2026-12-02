@@ -12,6 +12,7 @@ const commerce = require('./lib/commerce');
 const qr = require('./lib/qr');
 const database = require('./lib/database');
 const trust = require('./lib/trust');
+const devices = require('./lib/devices');
 
 const PORT = Number(process.env.PORT) || 8848;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -927,6 +928,12 @@ async function api(req, res, url) {
         };
       });
       return json(res, { items: batches });
+    }
+    if (seg[2] === 'devices' && method === 'GET') {
+      const products = db.products.filter((p) => p.farmerId === f.id);
+      const ids = products.map((p) => p.id);
+      const own = db.batches.filter((b) => ids.includes(b.productId));
+      return json(res, { items: devices.forBatches(own) });
     }
     return fail(res, 404, '接口不存在');
   }
