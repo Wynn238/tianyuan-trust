@@ -92,8 +92,58 @@ scripts/bootstrap-demo.mjs  一条命令本地启动
 - `plotGeo`：GeoJSON Polygon，坐标顺序 `[lng, lat]`；由农户在 Leaflet 地图上勾选。
 - `areaM2`：服务端按球面多边形重算的面积（平方米）；`area` 同时保存为「X.XX 亩」。
 - `plotGeo` 只通过农户接口读写，不进入公开商品卡或溯源摘要；地图瓦片需要联网，GPS 需要 localhost 或 HTTPS。
+- `plotGeo` 同时是四重校验里 L1「空间锚」：地块有边界、有面积、有坐标，才谈得上“以图管地”。详见 3.4。
 
-### 3.4 种子和重置
+### 3.4 可信度评分与背书（设计约定，未实现）
+
+本节是设计约定，**当前代码尚未实现**。演示与答辩时应明确标注为“设计预留”，不得声称系统已具备该能力。
+
+#### 3.4.1 四道校验与数据来源
+
+| 校验 | 数据来源 | 现状 |
+|---|---|---|
+| L1 空间 | `plotGeo` / `areaM2` | 已实现 |
+| L2 采集 | 记录 `method`：`iot` / `api` / 农户端 | 字段已存在，真实网关未接入 |
+| L3 交叉 | 农资采购、检测报告、气象、保险、物流温控 | 未实现，检测报告数据已具备 |
+| L4 背书 | 合格证、认证、抽检结果、检测报告 | 未实现，检测报告已含机构与报告编号 |
+
+#### 3.4.2 批次字段（新增约定）
+
+```text
+batch.trustScore      0-100 整数
+batch.trustGrade      A / B / C / D
+batch.endorsements[]  背书凭证数组
+  type        commitment_cert | green_food | organic
+              | gov_inspection | platform_inspection | lab_report
+  issuer      签发机构名称
+  issuerType  gov | third_party | platform
+  refNo       证书或报告编号
+  signedAt    ISO 时间
+  hash        凭证文件 SHA-256
+```
+
+#### 3.4.3 评分规则（设计值）
+
+```text
+S = 40 × 自动采集率 + 30 × 交叉一致率 + 30 × 背书等级系数
+自动采集率 = method 为 iot/api 的记录数 ÷ 记录总数
+背书等级系数 = 无背书 0.4 / 平台抽检 0.7 / 第三方检测 0.85 / 政府抽检或认证 1.0
+分档：A ≥ 85，B 70-84，C 55-69，D < 55；无背书的批次最高只能评 C。
+```
+
+评分规则必须对农户公开，且不得用于掩盖数据缺失。
+
+#### 3.4.4 接口预留（未实现）
+
+```text
+GET  /api/trace/:code/trust          公开：可信度分、分档、背书清单（不含地块坐标）
+POST /api/admin/batches/:id/endorse  监管方或检测机构签名写入背书
+POST /api/admin/inspections          登记抽检结果并回写评分
+```
+
+背书写入必须校验签名主体与 `issuerType`，写入审计日志；抽检不合格需触发批次预警与主体扣分。
+
+### 3.5 种子和重置
 
 - `data/seed.js` 生成演示农户、商品、批次、记录、订单、预警、地标等。
 - 空库启动时自动导入；已有业务行时不会覆盖。
