@@ -434,6 +434,12 @@ async function seedStaff(db) {
       if (i > 0) env[line.slice(0, i)] = line.slice(i + 1);
     }
   }
+  const demoPassword = process.env.DEMO_PASSWORD;
+  if (demoPassword) {
+    for (const key of ['SUPER_ADMIN', 'AUDITOR', 'QA', 'CS', 'FINANCE', 'ORIGIN_OPS', 'SYS_ADMIN']) {
+      if (!env[`${key}_PASSWORD`]) env[`${key}_PASSWORD`] = demoPassword;
+    }
+  }
   const existing = db.prepare('SELECT id,phone,role_code FROM staff').all();
   const byRole = new Map(existing.map((x) => [x.role_code, x]));
 
@@ -482,13 +488,13 @@ async function seedStaff(db) {
   }
 
   const lines = Object.entries(env).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`);
-  if (lines.length) {
-    fs.writeFileSync(ENV_PATH, lines.join('\n') + '\n', 'utf8');
+  if (lines.length && !demoPassword) {
     try {
+      fs.writeFileSync(ENV_PATH, lines.join('\n') + '\n', 'utf8');
       const gi = path.join(ROOT, '..', '.gitignore');
       const old = fs.existsSync(gi) ? fs.readFileSync(gi, 'utf8') : '';
       if (!old.split(/\r?\n/).includes('.acceptance.env')) fs.writeFileSync(gi, old + (old.endsWith('\n') ? '' : '\n') + '.acceptance.env\n', 'utf8');
-    } catch (e) { /* ignore */ }
+    } catch (e) { /* 容器内可能不可写，忽略 */ }
   }
 }
 async function load() {

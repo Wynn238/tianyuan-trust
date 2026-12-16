@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tianyuan-trust
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: platform
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DEMO_PASSWORD
+        sync: false

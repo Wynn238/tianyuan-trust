@@ -573,9 +573,9 @@ function seed() {
     scans[b.code] = [1284, 962, 418, 736, 521, 388, 204, 1105, 642, 730, 296, 864][i] || 120;
   });
 
-  // ===== 预置账号：每次种子生成随机口令，口令加盐 sha256 存储 =====
+  // ===== 预置账号：优先使用 DEMO_PASSWORD 环境变量，未设置时生成随机口令 =====
   // 说明：这里只是为了课堂演示方便，正式环境应改为手机验证码注册 + 强口令策略。
-  const SEED_PASSWORD = crypto.randomBytes(12).toString('hex');
+  const SEED_PASSWORD = process.env.DEMO_PASSWORD || crypto.randomBytes(12).toString('hex');
   const mkUser = (id, phone, name, role, farmerId) => {
     const salt = crypto.randomBytes(8).toString('hex');
     return {

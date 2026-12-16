@@ -189,6 +189,8 @@ node tests/acceptance/snapshot.mjs --check
 
 GitHub Pages 不能运行 Node 后端。可使用 `platform/Dockerfile` 部署到 CloudBase、Render、Railway 或自己的服务器，步骤见 [platform/DEPLOY_CLOUDBASE.md](platform/DEPLOY_CLOUDBASE.md)。
 
+Render：仓库根目录已提供 `render.yaml`，在 Render 选择该仓库的 Blueprint 即可，部署时填写 `DEMO_PASSWORD` 环境变量作为种子账号初始口令。免费实例空闲会休眠，且没有持久化磁盘；需要长期保留数据时请使用带持久卷的云托管或自建服务器。
+
 云托管容器磁盘通常是临时的；需要保留数据时挂载文件存储或改用云数据库。
 
 ## 许可与素材
