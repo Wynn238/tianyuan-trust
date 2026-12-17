@@ -1,15 +1,17 @@
 {
-  "name": "tianyuan-agent-platform",
-  "version": "2.0.0",
+  "name": "tianyuan-trust",
+  "version": "1.0.0",
   "private": true,
-  "description": "田源可信 · 农业智能体平台（Node.js 原生 + JSON 持久化，零运行时依赖）",
+  "description": "田源可信 · 农产品溯源与助农电商平台（Node.js + SQLite + Argon2）",
   "scripts": {
     "start": "node server.js",
-    "evaluate:agent": "node scripts/evaluate-agent.mjs",
-    "test": "node scripts/smoke-test.mjs"
+    "evaluate:agent": "node scripts/evaluate-agent.mjs"
   },
   "engines": {
     "node": ">=22"
   },
-  "dependencies": {}
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "better-sqlite3": "^13.2.0"
+  }
 }

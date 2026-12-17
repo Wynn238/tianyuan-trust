@@ -20,6 +20,7 @@ const path = require('path');
 const crypto = require('crypto');
 const legacy = require('./agent');
 const trust = require('./trust');
+const database = require('./database');
 const store = require('./store');
 
 const CONFIG_DIR = path.join(__dirname, '..', 'config');
@@ -156,14 +157,17 @@ const TOOLS = {
   },
   order_lookup: {
     label: '订单查询',
-    description: '按订单号查询演示订单的状态、金额与商品（全部为虚构演示数据）。参数：orderNo 订单号。',
+    description: '按订单号查询订单状态、金额与商品；消费者只能查询自己的订单，未登录不可查询。参数：orderNo 订单号。',
     readOnly: true,
     parameters: { type: 'object', properties: { orderNo: { type: 'string', description: '订单号，例如 DD2026112303' } }, additionalProperties: false },
     handler: (ctx) => {
+      if (!ctx.actor) throw new Error('查询订单需要先登录消费者账号');
       const no = String((ctx.args && ctx.args.orderNo) || legacy.extractOrder(ctx.question || '', null) || '').trim();
       if (!no) throw new Error('请提供订单号');
       const o = ctx.db.orders.find((x) => x.no === no || x.id === no);
       if (!o) throw new Error('订单不存在');
+      if (ctx.actor.role === 'consumer' && o.userId !== ctx.actor.id) throw new Error('只能查询自己的订单');
+      if (!['consumer', 'admin'].includes(ctx.actor.role)) throw new Error('当前账号无权查询订单');
       return toolOut(`订单 ${o.no} 当前状态：${o.status}`, { no: o.no, status: o.status, amount: o.totalAmount, batchId: o.batchId, items: (o.items || []).map((i) => ({ name: (i.productSnapshot && i.productSnapshot.name) || '商品', qty: i.qty })) }, []);
     },
   },
@@ -219,7 +223,7 @@ const TOOLS = {
   },
   ticket_create: {
     label: '创建客服工单',
-    description: '写操作（需用户确认）：根据当前会话创建客服/售后工单。参数：subject 必填，description 可选，orderNo 可选，type 可选。',
+    description: '写操作（需用户确认）：为消费者创建客服/售后工单。参数：subject 必填，description 可选，orderNo 可选，type 可选。',
     readOnly: false,
     parameters: {
       type: 'object',
@@ -228,7 +232,8 @@ const TOOLS = {
       additionalProperties: false,
     },
     handler: (ctx) => {
-      if (!ctx.session) throw new Error('缺少会话上下文，无法创建工单');
+      if (!ctx.actor) throw new Error('提交工单需要先登录消费者账号');
+      if (ctx.actor.role !== 'consumer') throw new Error('只有消费者账号可以提交客服工单');
       const args = ctx.args || {};
       const subject = safeText(args.subject || '智能体客服工单', 80);
       const description = safeText(args.description || ctx.question || '', 800);
@@ -236,6 +241,7 @@ const TOOLS = {
       if (args.orderNo) {
         const o = ctx.db.orders.find((x) => x.no === args.orderNo || x.id === args.orderNo);
         if (!o) throw new Error('订单不存在');
+        if (o.userId !== ctx.actor.id) throw new Error('只能为自己的订单提交工单');
         orderId = o.id;
       }
       const pending = {
@@ -244,11 +250,11 @@ const TOOLS = {
         summary: `提交客服工单：${subject}`,
       };
       if (ctx.dryRun) {
-        const dryAction = { id: 'dry', status: 'pending', ...pending, sessionId: ctx.session.id };
+        const dryAction = { id: 'dry', status: 'pending', ...pending, userId: ctx.actor.id };
         return Object.assign(toolOut('已生成待确认的客服工单（评测模式，未写入）', { pendingAction: dryAction }, []), { pendingAction: dryAction });
       }
       ensureArrays(ctx.db);
-      const action = { id: newId('AA'), sessionId: ctx.session.id, userId: null, tool: pending.tool, args: pending.args, summary: pending.summary, status: 'pending', createdAt: nowIso(), resolvedAt: null, result: null };
+      const action = { id: newId('AA'), sessionId: ctx.session ? ctx.session.id : null, userId: ctx.actor.id, tool: pending.tool, args: pending.args, summary: pending.summary, status: 'pending', createdAt: nowIso(), resolvedAt: null, result: null };
       ctx.db.agentActions.push(action);
       return Object.assign(toolOut('已生成待确认的客服工单，等待用户确认后才会提交', { pendingAction: action }, []), { pendingAction: action });
     },
@@ -437,9 +443,9 @@ function localWorkflow(db, { question, code, session, actor, dryRun }) {
   const actionRe = /(转人工|人工客服|投诉|工单|反馈|找客服)/;
   if (actionRe.test(q)) {
     if (res.intent === 'other') answer = '';
-    if (session) {
+    if (actor && actor.role === 'consumer') {
       const subject = `智能体转人工：${q.replace(/\s+/g, ' ').slice(0, 24)}`;
-      const exec = TOOLS.ticket_create.handler({ db, session, dryRun, question: q, args: { subject, description: q, type: 'ai_handoff' } });
+      const exec = TOOLS.ticket_create.handler({ db, actor, session, dryRun, question: q, args: { subject, description: q, type: 'ai_handoff' } });
       if (exec.pendingAction) {
         actions.push(exec.pendingAction);
         steps.push({ agent: 'service', key: 'action', label: '准备客服工单', tool: 'ticket_create', detail: '已生成待确认动作，用户确认后才提交', status: 'done' });
@@ -447,8 +453,8 @@ function localWorkflow(db, { question, code, session, actor, dryRun }) {
         if (res.intent === 'other') { res.intent = 'action'; res.intentLabel = '转人工'; }
       }
     } else {
-      steps.push({ agent: 'service', key: 'action', label: '缺少会话', tool: 'ticket_create', detail: '没有会话上下文，无法生成待确认工单', status: 'warn' });
-      answer = (answer ? answer + '\n\n' : '') + '当前没有可用会话，无法生成待确认工单；请刷新页面后重试。';
+      steps.push({ agent: 'service', key: 'action', label: '需要登录', tool: 'ticket_create', detail: '仅登录消费者账号可创建工单', status: 'warn' });
+      answer = (answer ? answer + '\n\n' : '') + '提交客服工单需要先登录消费者账号；登录后我可以为你生成一张待确认工单。';
       if (res.intent === 'other') { res.intent = 'action'; res.intentLabel = '转人工'; }
     }
   }
@@ -496,7 +502,7 @@ function getSession(db, { sessionId, userId, persist }) {
   let s = null;
   if (sessionId) {
     const old = db.agentSessions.find((x) => x.id === sessionId);
-    // 只允许本人会话；匿名会话首次携带用户身份时可认领；不能接管他人会话
+    // 只允许本人、匿名会话登录后认领；不能用别人的 sessionId 接管会话
     if (old && (!old.userId || (userId && old.userId === userId))) {
       s = old;
       if (!s.userId && userId) s.userId = userId;
@@ -539,17 +545,19 @@ function actionError(message, status) {
   return e;
 }
 
-function resolveAction(db, actionId, { sessionId, approve }) {
+function resolveAction(db, actionId, { actor, approve }) {
   ensureArrays(db);
   const action = db.agentActions.find((a) => a.id === actionId);
   if (!action) throw actionError('动作不存在', 404);
   if (action.status !== 'pending') throw actionError('该动作已经处理过', 409);
-  if (!sessionId || action.sessionId !== sessionId) throw actionError('无权处理该动作：会话不匹配', 403);
+  if (!actor) throw actionError('请先登录消费者账号', 401);
+  if (actor.role !== 'consumer') throw actionError('只有消费者账号可以提交客服工单', 403);
+  if (action.userId && action.userId !== actor.id) throw actionError('无权处理他人的动作', 403);
   const now = nowIso();
   if (!approve) {
     action.status = 'rejected';
     action.resolvedAt = now;
-    store.audit({ actorId: null, sessionId, action: 'agent.action.reject', objectType: 'agentAction', objectId: action.id, before: null, after: { tool: action.tool } });
+    database.audit(database.open(), { actorId: actor.id, action: 'agent.action.reject', objectType: 'agentAction', objectId: action.id, before: null, after: { tool: action.tool } });
     store.save();
     return { action, message: '已取消该动作' };
   }
@@ -558,13 +566,14 @@ function resolveAction(db, actionId, { sessionId, approve }) {
   if (orderId) {
     const o = db.orders.find((x) => x.id === orderId || x.no === orderId);
     if (!o) throw actionError('关联订单不存在', 404);
+    if (o.userId !== actor.id) throw actionError('只能为自己的订单提交工单', 403);
     orderId = o.id;
   }
-  const ticket = store.createTicket({ userId: null, orderId, type: args.type || 'ai_handoff', subject: args.subject || '智能体客服工单', description: args.description || '' });
+  const ticket = database.createTicket({ userId: actor.id, orderId, type: args.type || 'ai_handoff', subject: args.subject || '智能体客服工单', description: args.description || '' });
   action.status = 'done';
   action.resolvedAt = now;
   action.result = { ticketId: ticket.id, ticket };
-  store.audit({ actorId: null, sessionId, action: 'agent.action.confirm', objectType: 'agentAction', objectId: action.id, before: null, after: { tool: action.tool, ticketId: ticket.id } });
+  database.audit(database.open(), { actorId: actor.id, action: 'agent.action.confirm', objectType: 'agentAction', objectId: action.id, before: null, after: { tool: action.tool, ticketId: ticket.id } });
   store.save();
   return { action, ticket, message: '工单已提交，客服会尽快处理' };
 }
@@ -574,11 +583,12 @@ async function evaluate(db, opts = {}) {
   ensureArrays(db);
   const results = [];
   for (const c of EVAL_CASES) {
+    const actor = c.actorRole ? { id: '__eval_consumer__', role: c.actorRole, name: '评测消费者' } : null;
     let res = null;
     let err = null;
     const t0 = Date.now();
     try {
-      res = await runTask(db, { question: c.question, code: c.code || null, dryRun: true, persist: false, skipSave: true, forceLocal: !!opts.forceLocal });
+      res = await runTask(db, { question: c.question, code: c.code || null, actor, dryRun: true, persist: false, skipSave: true, forceLocal: !!opts.forceLocal });
     } catch (e) { err = e.message; }
     const answer = res ? String(res.answer || '') : '';
     const checks = [];

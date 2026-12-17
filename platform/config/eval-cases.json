@@ -57,6 +57,7 @@
     "id": "E9",
     "name": "待确认写操作",
     "question": "帮我转人工，我要投诉",
+    "actorRole": "consumer",
     "expect": { "mustInclude": ["确认", "工单"], "requiresPendingAction": true }
   }
 ]

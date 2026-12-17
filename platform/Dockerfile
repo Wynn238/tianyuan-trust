@@ -1,5 +1,5 @@
-# 田源可信 · 智能体平台镜像
-# Node.js 原生 HTTP + JSON 文件持久化，零运行时依赖
+# 田源可信 · 云托管镜像
+# Phase 0：SQLite + Argon2，需要安装生产依赖
 FROM node:22-bookworm-slim
 
 WORKDIR /app
@@ -16,7 +16,6 @@ COPY lib ./lib
 COPY data ./data
 COPY config ./config
 COPY public ./public
-COPY scripts ./scripts
 
 EXPOSE 8080
 

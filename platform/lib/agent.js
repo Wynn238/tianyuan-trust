@@ -387,8 +387,161 @@ function contentLocal(db, productId, batchId, channel) {
   };
 }
 
+/* ---------------- 智能客服 ---------------- */
+function serviceLocal(db, question, orderId) {
+  const intents = [
+    { k: 'refund', re: /坏|烂|赔付|退|退款|少|缺斤/, kb: ['KB04', 'KB10'] },
+    { k: 'logistics', re: /物流|到哪|发货|几天|签收|快递/, kb: ['KB05'] },
+    { k: 'invoice', re: /发票|开票/, kb: [] },
+    { k: 'cancel', re: /取消|改地址|修改/, kb: ['KB11'] },
+    { k: 'commission', re: /佣金|结算|扣费|服务费/, kb: ['KB06'] },
+    { k: 'privacy', re: /信息|隐私|电话|地址|数据/, kb: ['KB08'] },
+    { k: 'trace', re: /溯源码|扫码|查不到|假的/, kb: ['KB01', 'KB12'] },
+  ];
+  const hit = intents.find((i) => i.re.test(question)) || { k: 'general', kb: ['KB13'] };
+  const order = orderId ? db.orders.find((o) => o.no === orderId) : null;
+  const kb = hit.kb.map((id) => db.kb.find((k) => k.id === id)).filter(Boolean);
+  let answer = '';
+  let action = '回复用户';
+  let handoff = false;
+
+  if (hit.k === 'refund') {
+    answer = '可以赔。生鲜签收 24 小时内拍照上传即可，不用寄回：坏果率 5% 以下补 5 元券，5%—20% 按比例退款，20% 以上全额退款。如果是冷链超温导致的腐坏，平台先行赔付，再向承运方追偿。';
+    action = '已为你打开自助理赔入口';
+  } else if (hit.k === 'logistics') {
+    answer = '运单生成后每 30 分钟同步一次温度和位置。生鲜一般 48 小时内送达，超过承诺时效会自动补偿 5 元无门槛券。';
+    action = order ? `已定位订单 ${order.no}，当前状态：${order.status}` : '请提供订单号，我直接查这一单';
+  } else if (hit.k === 'invoice') {
+    answer = '可以在订单详情里申请电子普通发票，农户自产自销的可以开具免税普票；企业抬头请填税号，48 小时内开出。';
+    action = '已记录开票需求';
+  } else if (hit.k === 'cancel') {
+    answer = '未发货可以随时取消并全额退款；已发货的生鲜不支持中途改地址，建议联系快递员改约派送。预售商品发货前取消不收费用。';
+    action = '已为你查询可取消状态';
+  } else if (hit.k === 'commission') {
+    answer = '平台按成交额收 3% 服务费，首年 1.5%，没有入驻费和年费。签收后 7 天售后期结束 T+1 结算，检测、赋码、冷链费用在结算单里逐项列明。';
+    action = '已发送结算说明';
+  } else if (hit.k === 'privacy') {
+    answer = '农户身份证、银行卡、精确住址不上链也不对外展示，扫码只看到村级产地和农事记录。你可以在账户里导出或删除自己的数据。';
+    action = '已说明数据使用范围';
+  } else if (hit.k === 'trace') {
+    answer = '每个包装箱上有一个溯源码，扫码能看到地块、农事、检测、冷链四类记录。如果扫出来提示“批次不存在”，先核对字母和数字，仍不行就是标签问题，可以直接拒收并申请退款。';
+    action = '已打开溯源码校验';
+  } else {
+    answer = '这个问题我需要转人工确认，避免给你错误信息。你可以在订单页点「联系客服」，工作时间 9:00—21:00，平均 3 分钟内响应。';
+    action = '已转人工';
+    handoff = true;
+  }
+  if (order && hit.k !== 'logistics') {
+    answer += `\n\n顺带查了一下你的订单 ${order.no}，当前状态是「${order.status}」，批次 ${order.batchId}。`;
+  }
+  return {
+    answer, action, handoff,
+    intent: hit.k,
+    refs: kb.map((k) => ({ id: k.id, title: k.title })),
+  };
+}
+
+/* ---------------- 大模型适配 ---------------- */
+const SYSTEM_PROMPT = `你是「田源可信」农产品溯源助农平台的智能体，服务消费者、农户与平台运营三类用户。
+
+【角色与任务】
+基于平台提供的结构化事实回答溯源、检测、冷链、售后与内容生成问题。你只解释事实，不创造事实。
+
+【可用工具与数据】
+你只能使用随消息给出的 batch/trace/test/chain/cold/price/kb 字段，不得编造批次、检测值、区块高度、农户信息。字段缺失就说明缺失。
+
+【工作流程】
+1 先判断用户问的是哪一批、哪一类问题；2 只在给定数据内找答案；3 用中文短段落回答，先结论后依据；4 末尾给 2—3 个可继续追问的问题。
+
+【回答规范】
+- 数字必须来自给定数据，检测值要带单位与限量；
+- 提到记录时给出日期与记录编号；提到存证时给出交易哈希前缀；
+- 不承诺功效，不替代检测机构，不做医疗或投资建议；
+- 不确定就说不确定，并建议转人工。
+
+【硬性边界】
+禁止：疾病治疗与保健功效、绝对化用语（最、第一、100%）、编造数据、泄露农户手机号与精确住址、评价其他平台。
+
+【输出格式】
+纯文本，不超过 320 字；不用 Markdown 标题；引用来源用【记录 R003 / 2026-09-12】这样的短标记。`;
+
+async function askLLM(db, question, code, localRes) {
+  const s = db.settings.llm;
+  const ctx = code ? ctxOf(db, code) : null;
+  const payload = {
+    question,
+    trace: ctx ? toolTrace(ctx) : null,
+    pesticides: ctx ? toolPesticides(ctx) : [],
+    tests: ctx ? toolTests(ctx) : [],
+    chain: ctx ? toolChain(ctx) : null,
+    cold: ctx ? toolCold(ctx) : null,
+    kb: toolKB(db, question).map((k) => ({ id: k.id, title: k.title, content: k.content })),
+    localDraft: localRes.answer,
+  };
+  const body = {
+    model: s.model,
+    temperature: Number(s.temperature) || 0.2,
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: `用户问题：${question}\n\n平台数据（JSON）：\n${JSON.stringify(payload, null, 1)}` },
+    ],
+  };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch(`${s.baseUrl.replace(/\/$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.apiKey}` },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error(`模型接口返回 ${res.status}`);
+    const data = await res.json();
+    const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!text) throw new Error('模型没有返回内容');
+    return { text: text.trim(), model: s.model };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* 对外接口 */
+/* 说明：旧版“本地草稿 + 单次 LLM 改写”的 ask() 仅保留兼容；
+   /api/agent/ask 已由 lib/agent-platform.js 的 runTask() 接管（Agent Loop / 工作流双模式）。 */
+async function ask(db, { question, code }) {
+  const q = String(question || '').trim();
+  if (!q) throw new Error('问题不能为空');
+  const t0 = Date.now();
+  const local = askLocal(db, q, code);
+  local.elapsed = Date.now() - t0;
+  local.engine = 'local';
+  if (db.settings.llm.enabled && db.settings.llm.apiKey) {
+    try {
+      const t1 = Date.now();
+      const llm = await askLLM(db, q, code, local);
+      local.answer = llm.text;
+      local.engine = 'llm';
+      local.model = llm.model;
+      local.elapsed = Date.now() - t0;
+      local.steps.push({ key: 'llm', label: '大模型合成', detail: `${llm.model} 生成，用时 ${Date.now() - t1}ms`, tool: 'llm', status: 'done' });
+    } catch (e) {
+      local.steps.push({ key: 'llm', label: '大模型不可用', detail: `${e.message}，已回退本地引擎`, tool: 'llm', status: 'warn' });
+    }
+  }
+  local.question = q;
+  return local;
+}
+
+function content(db, { productId, batchId, channel, tone }) {
+  return contentLocal(db, productId, batchId, channel, tone);
+}
+function service(db, { question, orderId }) {
+  return serviceLocal(db, question, orderId);
+}
+
 module.exports = {
-  detectIntent, ctxOf, toolKB, askLocal, contentLocal,
+  ask, content, service, detectIntent, ctxOf, toolKB, SYSTEM_PROMPT,
+  askLocal, contentLocal, serviceLocal,
   toolTrace, toolPesticides, toolTests, toolChain, toolCold, toolPrice, toolScan,
   extractCode, extractOrder,
 };

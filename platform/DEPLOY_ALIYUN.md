@@ -1,75 +1,77 @@
 # 部署到阿里云（轻量应用服务器 / ECS）
 
-本项目是常驻 Node.js 进程 + 本地 JSON 状态文件（`platform/data/platform.json`），推荐**一台带公网 IP 的云服务器 + Docker**。部署完成后电脑可以关机，别人通过公网地址访问。
+本项目是常驻 Node.js 进程 + SQLite，推荐用**一台带公网 IP 的云服务器 + Docker**。部署完成后电脑可以关机，别人通过公网地址访问；数据保存在服务器磁盘上。
 
-> 这是课程演示级部署：单个 Node 进程、单份 JSON 状态文件，不支持多实例并发写入。不要写入真实个人信息。
+不推荐用阿里云 OSS 静态托管或函数计算 FC：前者跑不了 Node 后端，后者没有稳定的本地磁盘，SQLite 数据会丢。
 
-## 1. 服务器与安全组
+## 1. 购买与安全组
 
-- 产品：轻量应用服务器（更便宜）或 ECS；2 核 2G 足够，Ubuntu 22.04/24.04。
-- 安全组放行入方向：`22`（SSH）、`8080`（应用）；配置域名 HTTPS 后再放行 `80`、`443`。
+- 产品：轻量应用服务器（更便宜）或 ECS。
+- 配置：2 核 2G 足够；系统选 Ubuntu 22.04 / 24.04 最省事。
+- 地域：选离用户近的（如华东/华北/华南）。
+- 在学生认证/活动页确认价格与优惠，以购买页为准。
+- 控制台放行入方向端口：`22`（SSH）、`8080`（应用）；如果后面配了域名和 HTTPS，再放行 `80`、`443`。
 
-## 2. 安装 Docker 与 Git
+## 2. 登录服务器安装 Docker 与 Git
 
 ```bash
-ssh root@你的服务器公网IP
+ssh root@你服务器公网IP
 apt-get update
 apt-get install -y docker.io docker-compose-v2 git
 systemctl enable --now docker
 ```
 
-## 3. 拉代码并启动
+如果 `docker-compose-v2` 装不上，用下面手动 `docker run` 的方式，不需要 Compose。
+
+## 3. 拉代码
 
 ```bash
 git clone https://github.com/Wynn238/tianyuan-trust.git
 cd tianyuan-trust
+```
+
+## 4. 运行
+
+先设一个自己记得住的初始口令（不要用 123456），它只影响首次初始化数据库时的种子账号：
+
+```bash
+export DEMO_PASSWORD='换成你的口令'
 docker compose up -d --build
 ```
 
-默认不配置大模型，平台以**本地工作流模式**运行（界面会如实标注）；不需要任何账号或 API Key。
-
-### 可选：启用真正的 Agent 模式
-
-准备一个 OpenAI 兼容的 Chat Completions 接口（如 DeepSeek）。在服务器上设置环境变量后重启容器：
+或者不用 Compose：
 
 ```bash
-export LLM_ENABLED=true
-export LLM_BASE_URL='https://api.deepseek.com/v1'
-export LLM_MODEL='deepseek-chat'
-export LLM_API_KEY='你的 Key'
-docker compose up -d --build
+docker build -t tianyuan-trust ./platform
+docker run -d --name tianyuan-trust --restart unless-stopped \
+  -p 8080:8080 \
+  -v tianyuan-data:/app/data \
+  -e NODE_ENV=production \
+  -e HOST=0.0.0.0 \
+  -e PORT=8080 \
+  -e DEMO_PASSWORD='换成你的口令' \
+  tianyuan-trust
 ```
 
-注意：
+说明：
 
-- `LLM_API_KEY` 只注入内存，不会写进 `platform.json`；换机器或重启容器时需要重新提供。
-- 启用后 `/api/agent/ask` 走 **Agent 模式**（模型自主工具调用循环）；模型调用失败会自动回退本地工作流，并在步骤里显示 warn。
-- 不 export `LLM_API_KEY` 时，即使用 `LLM_ENABLED=true` 也只会在启动时被纠正为本地工作流。
-- 不要使用前端页面里的“运行本地评测”来验证真实模型；它默认只跑本地工作流。管理员可以在服务器上设置 `useLLM: true` 手动调用评测接口，这会消耗 Token。
-
-不用 Compose 时：
-
-```bash
-docker build -t tianyuan-agent-platform ./platform
-docker run -d --name tianyuan-agent-platform --restart unless-stopped \
-  -p 8080:8080 -v tianyuan-data:/app/data \
-  -e HOST=0.0.0.0 -e PORT=8080 \
-  tianyuan-agent-platform
-```
-
-- 数据卷 `tianyuan-data` 挂在 `/app/data`，保存演示数据、会话、运行记录、评测与工单动作。
+- 必须用**命名卷** `tianyuan-data:/app/data`，不要把一个空的宿主机目录直接挂到 `/app/data`，否则会覆盖镜像里的 `seed.js`，首次启动会失败。
+- 数据在卷里持久化；容器重建、服务器重启都不丢。
 - 更新代码：`git pull && docker compose up -d --build`，数据卷保留。
-- 清空演示状态：停止容器后删除数据卷（会丢失会话/运行记录/工单）。
 
-## 4. 访问与健康检查
+## 5. 访问
 
-- 入口：`http://你的公网IP:8080/`（自动跳转 `/agent.html`）
-- 健康检查：`http://你的公网IP:8080/api/health` 返回 `{"ok":true,...}`
-- 平台信息：`GET /api/agent/platform` 返回 6 个智能体、14 个工具与当前运行时。
+- 首页：`http://你的公网IP:8080`
+- 健康检查：`http://你的公网IP:8080/api/health`，返回 `{"ok":true,...}` 即成功。
+- 登录：用 `ACCOUNTS.md` 里的账号手机号 + 你在 `DEMO_PASSWORD` 里设置的口令。
 
-## 5. 域名与 HTTPS（可选）
+## 6. 域名与 HTTPS（可选但建议）
 
-国内地域绑定域名使用 80/443 一般需要 ICP 备案；课程演示可直接用 `IP:8080`。Caddy 反向代理示例：
+- 国内地域（如华东、华北）绑定域名使用 80/443 需要完成 ICP 备案；仅用 `IP:8080` 做课程演示一般可以直接访问。
+- **浏览器定位（农户端「在地图上勾选地块」）要求 HTTPS**；如果演示需要现场用 GPS 勾地，请配置域名与 HTTPS（Nginx/Caddy 反向代理到 8080）。
+- 域名、证书、备案以阿里云控制台为准；香港地域可免备案但国内访问延迟更高。
+
+Caddy 反向代理示例（把 `example.com` 换成已解析到服务器的域名）：
 
 ```caddy
 example.com {
@@ -77,11 +79,15 @@ example.com {
 }
 ```
 
-## 6. 备份
+## 7. 安全与备份
+
+- 公开演示前查清楚 `DEMO_PASSWORD`，不要公开 `ACCOUNTS.md` 里的口令；演示结束可关机或释放实例。
+- 这是课程演示系统，不要录入真实订单、手机号和身份证等个人信息。
+- 备份 SQLite：
 
 ```bash
 docker run --rm -v tianyuan-data:/data -v /opt:/backup alpine \
   sh -c "tar czf /backup/tianyuan-$(date +%F).tar.gz -C /data ."
 ```
 
-长期多人并发使用不建议继续用 JSON 单文件；可替换为数据库并把运行状态外置。
+- 如需更长期、多人并发使用，建议把 SQLite 换成云数据库（RDS/PolarDB）后再做多实例；单机 SQLite 只适合演示。
