@@ -36,6 +36,8 @@
   /* ---------------- 状态 ---------------- */
   const state = {
     llm: null,
+    platform: null,
+    sessionId: '',
     products: [],
     orders: [],
     kb: [],
@@ -94,9 +96,11 @@
       if (demo) demo.remove();
     }
     await loadCore();
+    try { state.sessionId = window.localStorage.getItem('ty_agent_session') || ''; } catch (e) { /* ignore */ }
     renderContentEmpty();
     renderServiceIdle();
     observeReveal();
+    loadPlatform();
     maybeAutoAsk();
   }
 
@@ -169,14 +173,14 @@
       <div class="engine-card__main">
         <span class="engine-card__icon">${icon('cpu')}</span>
         <div class="engine-card__label">
-          <p class="caption-5 muted">推理引擎</p>
-          <p class="title-3">${enabled ? '大模型' : '本地引擎'}</p>
+          <p class="caption-5 muted">智能体运行时</p>
+          <p class="title-3">${enabled ? 'Agent 模式' : '工作流模式'}</p>
         </div>
-        <span class="badge ${enabled ? 'badge--blue' : 'badge--green'} badge--dot engine-card__state">${enabled ? '已启用' : '运行中'}</span>
+        <span class="badge ${enabled ? 'badge--blue' : 'badge--green'} badge--dot engine-card__state">${enabled ? '工具调用已启用' : '确定性兜底'}</span>
       </div>
       <p class="caption-5 muted engine-card__note">${enabled
-        ? '已接入 ' + esc(llm.model || '大模型') + '，回答由模型生成并附引用来源。'
-        : '未启用 ' + esc(llm.model || 'deepseek-chat') + '，回答由本地规则引擎生成，可在运营后台切换。'}</p>`;
+        ? '已接入 ' + esc(llm.model || '大模型') + '：模型自主规划、调用工具并把观察结果回填对话，输出受护栏校验。'
+        : '未启用 ' + esc(llm.model || 'deepseek-chat') + '：当前走本地确定性工作流（非模型自主 Agent）；在运营后台配置大模型后切换 Agent 模式。'}</p>`;
   }
 
   /* ---------------- 标签页 ---------------- */
@@ -392,10 +396,15 @@
     try {
       const body = { question: q };
       if (code) body.code = code;
+      if (state.sessionId) body.sessionId = state.sessionId;
       const started = performance.now();
       const res = await api('/api/agent/ask', { method: 'POST', body });
       const spent = performance.now() - started;
-      if (!reduce()) await sleep(Math.max(0, 900 - spent));
+      if (reduce()) await sleep(0); else await sleep(Math.max(0, 900 - spent));
+      if (res && res.sessionId) {
+        state.sessionId = res.sessionId;
+        try { window.localStorage.setItem('ty_agent_session', res.sessionId); } catch (e) { /* ignore */ }
+      }
 
       if (res && res.data && res.data.code) {
         state.lastCode = res.data.code;
@@ -485,7 +494,7 @@
 
   function revealAnswer(pending, res) {
     const conf = Math.max(0, Math.min(100, Math.round((Number(res.confidence) || 0) * 100)));
-    const isLLM = res.engine === 'llm';
+    const isAgent = res.mode === 'agent';
     const citations = (res.citations || []).map((c) => `<div class="source">
       <span class="source__tag">引用</span>
       <div class="source__body">
@@ -495,15 +504,22 @@
     </div>`).join('');
     const followups = (res.followups || []).map((f) => `<button class="chip body-5" type="button" data-q="${esc(f)}">${esc(f)}</button>`).join('');
     const stepsCount = (res.steps || []).length;
+    const actions = (res.actions || []).filter((a) => a && a.status === 'pending').map((a) => `<div class="agent-actions" data-agent-action-wrap="${esc(a.id)}">
+      <span class="badge badge--amber">待确认动作</span>
+      <span class="body-6 muted">${esc(a.summary || '')}</span>
+      <button class="btn btn--primary btn--sm" type="button" data-agent-action="${esc(a.id)}" data-approve="1">确认提交工单</button>
+      <button class="btn btn--secondary btn--sm" type="button" data-agent-action="${esc(a.id)}" data-approve="0">取消</button>
+    </div>`).join('');
 
     const wrap = nodeFrom(`<div class="answer-wrap">
       <p class="answer body-6">${esc(res.answer || '')}</p>
+      ${actions}
       ${citations ? '<div class="sources">' + citations + '</div>' : ''}
       <div class="answer-meta">
         <span class="badge badge--green">置信度 ${conf}%</span>
-        <span class="badge ${isLLM ? 'badge--blue' : ''}">${icon('cpu')}${isLLM ? '大模型' : '本地引擎'}${res.model ? ' · ' + esc(res.model) : ''}</span>
+        <span class="badge ${isAgent ? 'badge--blue' : ''}">${icon('cpu')}${isAgent ? 'Agent 模式' : '工作流模式'}${res.model ? ' · ' + esc(res.model) : ''}</span>
         <span class="badge badge--amber">${esc(res.intentLabel || res.intent || '问答')}</span>
-        <span class="caption-5 muted">耗时 ${Number(res.elapsed) > 0 ? Number(res.elapsed) + ' ms' : '<1 ms'} · ${stepsCount} 个步骤</span>
+        <span class="caption-5 muted">耗时 ${Number(res.elapsed) > 0 ? Number(res.elapsed) + ' ms' : '<1 ms'} · ${stepsCount} 个步骤${res.toolsUsed && res.toolsUsed.length ? ' · 工具 ' + esc(res.toolsUsed.join('、')) : ''}</span>
       </div>
       ${followups ? '<div class="followups"><span class="caption-5 muted">继续追问</span>' + followups + '</div>' : ''}
     </div>`);
@@ -942,6 +958,121 @@
         ${tags ? '<div class="tag-row mt-300">' + tags + '</div>' : ''}`,
     });
   }
+
+  /* ---------------- 平台控制面 ---------------- */
+  async function loadPlatform() {
+    try {
+      const p = await api('/api/agent/platform');
+      state.platform = p;
+      renderPlatform(p);
+    } catch (e) {
+      const host = $one('#platformAgents');
+      if (host) host.innerHTML = '<p class="caption-2 muted">平台信息加载失败：' + esc(e.message || '') + '</p>';
+    }
+    const btn = $one('#evalBtn');
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', runEvaluation);
+    }
+  }
+
+  function renderPlatform(p) {
+    if (!p) return;
+    const badge = $one('#platformMode');
+    if (badge) {
+      const isAgent = p.runtime && p.runtime.mode === 'agent';
+      badge.textContent = isAgent ? 'Agent 模式 · ' + (p.runtime.model || '') : '工作流模式 · 本地引擎';
+      badge.className = 'badge ' + (isAgent ? 'badge--blue' : 'badge--green');
+      badge.title = (p.runtime && p.runtime.modeLabel) || '';
+    }
+    const agents = $one('#platformAgents');
+    if (agents) {
+      agents.innerHTML = (p.agents || []).map((a) => `<div class="platform-agent">
+        <div class="platform-agent__top">
+          <span class="body-6"><strong>${esc(a.name)}</strong> · ${esc(a.role)}</span>
+          <span class="badge ${a.isOrchestrator ? 'badge--blue' : 'badge--green'}">${a.isOrchestrator ? '编排' : '子智能体'} · ≤${a.maxSteps} 步</span>
+        </div>
+        <p class="caption-5 muted">${esc(a.description || '')}</p>
+        <div class="platform-tools">${(a.tools || []).map((t) => `<span class="platform-tool">${esc(t)}</span>`).join('')}</div>
+      </div>`).join('');
+    }
+    const tools = $one('#platformTools');
+    if (tools) {
+      tools.innerHTML = (p.tools || []).map((t) => `<div class="platform-agent">
+        <div class="platform-agent__top">
+          <span class="body-6">${esc(t.label || t.name)}</span>
+          <span class="platform-tool ${t.readOnly ? '' : 'platform-tool--write'}">${t.readOnly ? '只读' : '写操作 · 需确认'}</span>
+        </div>
+        <p class="caption-5 muted">${esc(t.name)} · ${esc(t.description || '')}</p>
+      </div>`).join('');
+    }
+    renderEval(p.stats && p.stats.lastEvaluation);
+  }
+
+  function renderEval(last) {
+    const host = $one('#platformEval');
+    if (!host) return;
+    if (!last) {
+      host.innerHTML = '<p class="caption-2 muted">还没有评测记录。点击右上角「运行评测」，使用内置用例跑一轮。</p>';
+      return;
+    }
+    const full = state.platform && state.platform.stats && state.platform.stats.lastEvaluation;
+    const rows = full && full.results ? `<div class="platform-eval-list">${full.results.map((r) => `<div class="platform-eval-row">
+        <span class="body-6">${r.passed ? '✓' : '✗'} ${esc(r.id)} ${esc(r.name || '')}</span>
+        <span class="caption-5 ${r.passed ? 'muted' : ''}">${r.passed ? r.intent || '' : (r.checks || []).filter((c) => !c.passed).map((c) => c.name).join('、')}</span>
+      </div>`).join('')}</div>` : '';
+    host.innerHTML = `<div class="row wrap gap-75">
+        <span class="badge ${last.passRate >= 80 ? 'badge--green' : 'badge--amber'}">通过率 ${last.passRate}%</span>
+        <span class="caption-5 muted">${last.passed}/${last.total} 条 · ${esc(last.engine || 'local')}</span>
+      </div>
+      ${rows}
+      <p class="caption-5 muted mt-100">${full && full.results ? `最近一次评测：${fmt.date(full.at)} · ${(full.at || '').slice(11, 16)}` : '点击「运行评测」查看每一条的结果。'}</p>`;
+  }
+
+  async function runEvaluation() {
+    const btn = $one('#evalBtn');
+    if (!btn) return;
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = '评测中…';
+    try {
+      const report = await api('/api/agent/evaluate', { method: 'POST', body: {} });
+      if (!state.platform) state.platform = { stats: {} };
+      state.platform.stats = state.platform.stats || {};
+      state.platform.stats.lastEvaluation = report;
+      renderEval(report);
+      const badge = $one('#platformMode');
+      if (badge && report.engine === 'llm') { badge.textContent = 'Agent 模式 · 评测通过率 ' + report.passRate + '%'; }
+    } catch (e) {
+      toast(e.message || '评测失败', 'error');
+      const host = $one('#platformEval');
+      if (host) host.innerHTML = '<p class="caption-2 muted">评测失败：' + esc(e.message || '') + '</p>';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '运行评测';
+    }
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest && e.target.closest('[data-agent-action]');
+    if (!btn) return;
+    const id = btn.dataset.agentAction;
+    const approve = btn.dataset.approve === '1';
+    const wrap = $one('[data-agent-action-wrap="' + id + '"]');
+    if (!id) return;
+    $all('[data-agent-action]', wrap || document).forEach((b) => { b.disabled = true; });
+    try {
+      const res = await api('/api/agent/actions/' + encodeURIComponent(id) + '/' + (approve ? 'confirm' : 'reject'), { method: 'POST', body: {} });
+      if (wrap) {
+        wrap.innerHTML = `<span class="badge ${approve ? 'badge--green' : 'badge--amber'}">${approve ? '工单已提交' : '动作已取消'}</span>
+          <span class="body-6 muted">${esc((res && res.message) || (approve ? '客服会尽快处理' : '未提交工单'))}</span>`;
+      }
+      toast((res && res.message) || (approve ? '工单已提交' : '已取消'), 'success');
+    } catch (err) {
+      $all('[data-agent-action]', wrap || document).forEach((b) => { b.disabled = false; });
+      toast(err.message || '动作处理失败', 'error');
+    }
+  });
 
   /* ---------------- 演示脚本 ---------------- */
   function renderDemoCases() {

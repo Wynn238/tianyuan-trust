@@ -2,7 +2,7 @@
 
 本文记录当前原型的运行方式、目录、SQLite 数据模型、认证和 API 约定。功能与角色说明见 `FUNCTIONS.md`，启动方式见仓库根目录 `README.md`。
 
-当前版本：2026-11-27。
+当前版本：2026-12-17（新增智能体平台）。
 
 ---
 
@@ -36,7 +36,11 @@ platform/
   lib/auth.js               Argon2、旧 SHA 升级、Cookie 会话
   lib/commerce.js           商品、购物车、订单、库存
   lib/chain.js              SHA-256 哈希链
-  lib/agent.js              意图、工具、知识库、回答合成、LLM 适配
+  lib/agent.js              业务工具实现（溯源/检测/冷链/知识库/文案/客服）
+  lib/agent-platform.js     智能体平台运行时（注册表、工具、Agent Loop、会话、动作、评测）
+  config/agents.json        智能体定义、指令、工具白名单、护栏
+  config/eval-cases.json    内置评测用例
+  AGENT_PLATFORM.md         智能体平台搭建说明与评估标准
   lib/secrets.js            API Key 加密
   data/seed.js              演示数据
   data/tianyuan.sqlite      运行时数据库（不提交）
@@ -160,6 +164,19 @@ POST /api/admin/inspections          登记抽检结果并回写评分
 - 接口：`GET /api/farmer/me/devices`，返回按批次的 `devices[]` 与 `summary`（总数、在线数、超阈值项数）。
 - 未接入真实网关；阈值配置与告警联动未实现。
 
+### 3.7 智能体平台数据模型
+
+新增 4 张业务表（写入 SQLite `business` 通用表，由 `ARRAY_TABLES` 管理）：
+
+| 表名 | 记录内容 |
+|---|---|
+| `agentSessions` | 会话：`id/userId/title/code/messages/turns/createdAt/updatedAt/lastRunId`；消息保留最近 40 条，`code` 为批次记忆 |
+| `agentRuns` | 运行轨迹：`id/sessionId/userId/question/intent/mode/engine/model/toolsUsed/steps/citations/guardrails/actions/elapsed/usage/at` |
+| `agentActions` | 待确认/已确认动作：`id/sessionId/userId/tool/args/summary/status(pending/done/rejected)/createdAt/resolvedAt/result` |
+| `agentEvals` | 评测报告摘要与逐条结果（最近 30 次） |
+
+配置 `config/agents.json` 与 `config/eval-cases.json` 为运行时只读；修改后重启服务生效。Agent 模式在 `db.settings.llm.enabled && apiKey` 时启用；否则运行本地确定性工作流并在响应中 `mode=workflow`，不得在 UI 中标注为 Agent 模式。
+
 ---
 
 ## 4. 认证与会话
@@ -212,6 +229,12 @@ GET  /api/qr
 POST /api/agent/ask
 POST /api/agent/content
 POST /api/agent/service
+GET  /api/agent/platform
+GET  /api/agent/sessions              # 登录用户查看自己的会话
+GET  /api/agent/runs                  # 管理员（settings.llm 权限）查看运行轨迹
+POST /api/agent/actions/:id/confirm   # 消费者确认待确认动作（当前为创建工单）
+POST /api/agent/actions/:id/reject
+POST /api/agent/evaluate              # 运行内置评测集
 ```
 
 认证与账号：

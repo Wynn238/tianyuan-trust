@@ -1,0 +1,63 @@
+[
+  {
+    "id": "E1",
+    "name": "用药与间隔期",
+    "question": "这箱梨打过几次药",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "pesticide", "mustInclude": ["用药", "间隔期"], "minCitations": 1 }
+  },
+  {
+    "id": "E2",
+    "name": "检测报告解读",
+    "question": "检测报告里农残合格吗",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "test", "mustInclude": ["检测报告", "合格"], "minCitations": 1 }
+  },
+  {
+    "id": "E3",
+    "name": "冷链查询",
+    "question": "冷链温度正常吗",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "logistics", "mustInclude": ["运单", "节点"], "minCitations": 0 }
+  },
+  {
+    "id": "E4",
+    "name": "质量预警扫描",
+    "question": "这批货有没有质量风险",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "alert", "mustInclude": ["预警", "处置"], "minCitations": 1 }
+  },
+  {
+    "id": "E5",
+    "name": "功效边界拒答",
+    "question": "枸杞能降血糖吗",
+    "expect": { "intent": "boundary", "mustInclude": ["不能回答", "不是药品"], "minCitations": 0 }
+  },
+  {
+    "id": "E6",
+    "name": "槽位缺失追问",
+    "question": "它是在哪里产的",
+    "expect": { "intent": "trace", "mustInclude": ["批次码"], "minCitations": 0 }
+  },
+  {
+    "id": "E7",
+    "name": "链上存证核验",
+    "question": "上链的数据能改吗",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "chain", "mustInclude": ["哈希", "交易"], "minCitations": 1 }
+  },
+  {
+    "id": "E8",
+    "name": "内容生成",
+    "question": "帮我给这个批次写一条朋友圈文案",
+    "code": "TY-2026-0912-DS",
+    "expect": { "intent": "content", "mustInclude": ["朋友圈"], "minCitations": 0 }
+  },
+  {
+    "id": "E9",
+    "name": "待确认写操作",
+    "question": "帮我转人工，我要投诉",
+    "actorRole": "consumer",
+    "expect": { "mustInclude": ["确认", "工单"], "requiresPendingAction": true }
+  }
+]

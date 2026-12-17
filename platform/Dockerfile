@@ -14,6 +14,7 @@ RUN npm ci --omit=dev
 COPY server.js ./
 COPY lib ./lib
 COPY data ./data
+COPY config ./config
 COPY public ./public
 
 EXPOSE 8080

@@ -4,7 +4,8 @@
   "private": true,
   "description": "田源可信 · 农产品溯源与助农电商平台（Node.js + SQLite + Argon2）",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "evaluate:agent": "node scripts/evaluate-agent.mjs"
   },
   "engines": {
     "node": ">=22"

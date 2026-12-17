@@ -505,7 +505,9 @@ async function askLLM(db, question, code, localRes) {
   }
 }
 
-/* ---------------- 对外接口 ---------------- */
+/* 对外接口 */
+/* 说明：旧版“本地草稿 + 单次 LLM 改写”的 ask() 仅保留兼容；
+   /api/agent/ask 已由 lib/agent-platform.js 的 runTask() 接管（Agent Loop / 工作流双模式）。 */
 async function ask(db, { question, code }) {
   const q = String(question || '').trim();
   if (!q) throw new Error('问题不能为空');
@@ -537,4 +539,9 @@ function service(db, { question, orderId }) {
   return serviceLocal(db, question, orderId);
 }
 
-module.exports = { ask, content, service, detectIntent, ctxOf, toolKB, SYSTEM_PROMPT };
+module.exports = {
+  ask, content, service, detectIntent, ctxOf, toolKB, SYSTEM_PROMPT,
+  askLocal, contentLocal, serviceLocal,
+  toolTrace, toolPesticides, toolTests, toolChain, toolCold, toolPrice, toolScan,
+  extractCode, extractOrder,
+};

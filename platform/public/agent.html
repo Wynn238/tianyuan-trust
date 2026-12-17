@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智能体工作台 · 田源可信</title>
-<meta name="description" content="田源可信智能体工作台：溯源问答、内容生成与智能客服三个工作台，展示编排智能体与六个角色智能体的执行链路、引用来源与能力边界。">
+<title>智能体平台工作台 · 田源可信</title>
+<meta name="description" content="田源可信智能体平台工作台：编排智能体分派五个专业子智能体，支持工具调用、会话记忆、审批动作、评测与运行记录。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="智能体工作台 · 田源可信">
-<meta property="og:description" content="三个能力，干的是三件最费人的事：溯源问答、内容生成、智能客服。编排智能体负责分派，六个角色各管一段。">
+<meta property="og:description" content="智能体平台：编排智能体负责规划分派，五个专业子智能体各管一段，支持工具调用与人工确认。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3223'/%3E%3Cpath d='M8 24C8 15 15 8 25 7c1 10-6 17-15 17Z' fill='%23C9DFCF'/%3E%3Cpath d='M8 24C12 20 16 16 21 13' stroke='%230F3223' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/design.css?v=20261127c">
   <link rel="stylesheet" href="/assets/auth.css?v=20261127f">
@@ -162,6 +162,25 @@
 .case__expect{display:block}
 .case__expect b{font-weight:600;color:var(--ink-2)}
 
+/* 平台控制面 */
+.platform-section{margin-top:var(--s-500)}
+.platform-grid{display:grid;grid-template-columns:1.15fr 1.15fr .9fr;gap:var(--s-300);margin-top:var(--s-300)}
+.platform-card{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-200);background:var(--surface-2);min-width:0}
+.platform-card h3{margin-bottom:var(--s-100)}
+.platform-agent{display:flex;flex-direction:column;gap:var(--s-25);padding:var(--s-75) 0;border-bottom:1px dashed var(--line)}
+.platform-agent:last-child{border-bottom:0}
+.platform-agent__top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-100)}
+.platform-tools{display:flex;flex-wrap:wrap;gap:var(--s-50);margin-top:var(--s-50)}
+.platform-tool{display:inline-flex;align-items:center;gap:4px;padding:2px var(--s-75);border:1px solid var(--line);border-radius:var(--r-full);font-size:11px;color:var(--ink-2);background:var(--surface)}
+.platform-tool--write{border-color:var(--amber-200);background:var(--amber-100);color:var(--amber-800)}
+.platform-meta{display:flex;flex-wrap:wrap;gap:var(--s-50);margin-top:var(--s-100)}
+.platform-eval-list{display:flex;flex-direction:column;gap:var(--s-50);margin-top:var(--s-100)}
+.platform-eval-row{display:flex;justify-content:space-between;gap:var(--s-100)}
+.agent-actions{display:flex;flex-wrap:wrap;gap:var(--s-75);margin-top:var(--s-150)}
+@media (max-width:1080px){
+  .platform-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 @media (max-width:1080px){
   .agent-head{grid-template-columns:minmax(0,1fr);align-items:start}
   .agent-layout{grid-template-columns:minmax(0,1fr)}
@@ -199,9 +218,9 @@
     <header class="agent-head" data-reveal>
       <div class="agent-head__copy">
         <p class="eyebrow">智能体工作台 · AGENT WORKBENCH</p>
-        <h1 class="heading-3 agent-title">智能体工作台</h1>
-        <p class="body-3 ink-2 agent-sub">编排智能体负责分派，六个角色智能体各管一段。</p>
-        <ul class="role-strip" aria-label="六个角色智能体">
+        <h1 class="heading-3 agent-title">智能体平台工作台</h1>
+        <p class="body-3 ink-2 agent-sub">编排智能体负责规划分派，五个专业子智能体各管一段。</p>
+        <ul class="role-strip" aria-label="编排智能体与五个专业子智能体">
           <li class="tag caption-4">分派</li>
           <li class="tag caption-4">溯源</li>
           <li class="tag caption-4">检测</li>
@@ -209,7 +228,7 @@
           <li class="tag caption-4">内容</li>
           <li class="tag caption-4">客服</li>
         </ul>
-        <p class="caption-2 muted agent-subnote"><span data-kb-count>14</span> 篇知识库 · 9 条演示用例 · 每次回答附执行链路、引用与置信度</p>
+        <p class="caption-2 muted agent-subnote"><span data-kb-count>14</span> 篇知识库 · 6 个配置化智能体 · 工具调用 · 会话记忆 · 审批动作 · 9 条评测用例</p>
       </div>
       <div class="engine-card" id="engineCard" aria-live="polite">
         <div class="skeleton skeleton--text" style="width:64%"></div>
@@ -456,6 +475,39 @@
       </aside>
     </div>
 
+    <section class="platform-section" id="platformPanel" data-reveal>
+      <div class="card card--pad">
+        <div class="panel-head">
+          <div class="panel-head__copy">
+            <p class="eyebrow">智能体平台 · PLATFORM</p>
+            <h2 class="heading-5">平台控制面</h2>
+            <p class="body-6 muted">模型自主规划与工具调用、会话记忆、人工审批动作、评测与运行观测。</p>
+          </div>
+          <div class="row wrap gap-75">
+            <span class="badge badge--blue" id="platformMode">工作流模式</span>
+            <button class="btn btn--secondary btn--sm" type="button" id="evalBtn">运行评测</button>
+          </div>
+        </div>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <h3 class="title-3">智能体编排</h3>
+            <p class="caption-5 muted">配置化定义：instructions、模型、工具白名单、最大步数</p>
+            <div id="platformAgents"><div class="skeleton skeleton--text"></div></div>
+          </div>
+          <div class="platform-card">
+            <h3 class="title-3">工具与动作</h3>
+            <p class="caption-5 muted">只读查询与写操作分离，写操作需人工确认</p>
+            <div id="platformTools"><div class="skeleton skeleton--text"></div></div>
+          </div>
+          <div class="platform-card">
+            <h3 class="title-3">最近评测</h3>
+            <p class="caption-5 muted">内置用例覆盖意图、引用、边界与动作</p>
+            <div id="platformEval"><p class="caption-2 muted">还没有评测记录。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="demo" id="demo" data-reveal>
       <div class="demo__head">
         <div class="demo__copy">
@@ -475,6 +527,6 @@
 <script src="/assets/app.js?v=20261127g"></script>
 <script src="/assets/art.js"></script>
 <script src="/js/auth.js?v=20261127f"></script>
-  <script src="/js/agent.js"></script>
+  <script src="/js/agent.js?v=20261217a"></script>
 </body>
 </html>

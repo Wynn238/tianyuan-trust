@@ -7,6 +7,7 @@ const { URL } = require('url');
 const store = require('./lib/store');
 const chain = require('./lib/chain');
 const agent = require('./lib/agent');
+const agentPlatform = require('./lib/agent-platform');
 const auth = require('./lib/auth');
 const commerce = require('./lib/commerce');
 const qr = require('./lib/qr');
@@ -675,11 +676,12 @@ async function api(req, res, url) {
   if (seg[0] === 'health') return json(res, { ok: true, time: new Date().toISOString(), llm: db.settings.llm.enabled });
 
   if (seg[0] === 'meta') {
+    const platformInfo = agentPlatform.platformInfo(db);
     return json(res, {
       categories: [...new Set(db.products.map((p) => p.category))],
       regions: [...new Set(db.farmers.map((f) => f.region.province))],
       stats: platformStats(),
-      llm: { enabled: !!(db.settings.llm.enabled && db.settings.llm.apiKey), model: db.settings.llm.model },
+      llm: { enabled: !!(db.settings.llm.enabled && db.settings.llm.apiKey), model: db.settings.llm.model, mode: platformInfo.runtime.mode, modeLabel: platformInfo.runtime.modeLabel },
       ...(can(auth.userFromRequest(db, req), 'demo.view') ? { demo: db.demo } : {}),
     });
   }
@@ -749,11 +751,57 @@ async function api(req, res, url) {
   }
 
   if (seg[0] === 'agent') {
-    if (method !== 'POST') return fail(res, 405, '请使用 POST');
-    const body = await readBody(req);
-    if (seg[1] === 'ask') return json(res, await agent.ask(db, body));
-    if (seg[1] === 'content') return json(res, agent.content(db, body));
-    if (seg[1] === 'service') return json(res, agent.service(db, body));
+    const actor = auth.userFromRequest(db, req) || null;
+    if (method === 'GET' && seg[1] === 'platform') return json(res, agentPlatform.platformInfo(db));
+    if (method === 'GET' && seg[1] === 'sessions') {
+      if (!actor) return fail(res, 401, '请先登录', 'UNAUTHORIZED');
+      return json(res, { items: agentPlatform.listSessions(db, { userId: actor.id, isAdmin: actor.role === 'admin', limit: q.get('limit') }) });
+    }
+    if (method === 'GET' && seg[1] === 'runs') {
+      if (!actor) return fail(res, 401, '请先登录', 'UNAUTHORIZED');
+      if (!can(actor, 'settings.llm')) return fail(res, 403, '当前账号无权查看智能体运行记录', 'FORBIDDEN');
+      return json(res, { items: agentPlatform.listRuns(db, { limit: q.get('limit') }) });
+    }
+    if (method === 'POST' && seg[1] === 'ask') {
+      const body = await readBody(req);
+      const question = String(body.question || '').trim();
+      if (!question) return fail(res, 400, '问题不能为空');
+      if (question.length > 2000) return fail(res, 400, '问题过长，请控制在 2000 字以内');
+      try {
+        const result = await agentPlatform.runTask(db, {
+          question,
+          code: body.code ? String(body.code).slice(0, 40) : undefined,
+          sessionId: body.sessionId ? String(body.sessionId).slice(0, 64) : undefined,
+          actor,
+        });
+        return json(res, result);
+      } catch (e) {
+        return fail(res, 500, e.message || '智能体运行失败', 'AGENT_ERROR');
+      }
+    }
+    if (method === 'POST' && seg[1] === 'actions' && seg[3] === 'confirm') {
+      if (!actor) return fail(res, 401, '请先登录消费者账号', 'UNAUTHORIZED');
+      try {
+        const out = agentPlatform.resolveAction(db, seg[2], { actor, approve: true });
+        return json(res, { ok: true, ...out });
+      } catch (e) { return fail(res, e.status || 400, e.message || '动作处理失败'); }
+    }
+    if (method === 'POST' && seg[1] === 'actions' && seg[3] === 'reject') {
+      if (!actor) return fail(res, 401, '请先登录消费者账号', 'UNAUTHORIZED');
+      try {
+        const out = agentPlatform.resolveAction(db, seg[2], { actor, approve: false });
+        return json(res, { ok: true, ...out });
+      } catch (e) { return fail(res, e.status || 400, e.message || '动作处理失败'); }
+    }
+    if (method === 'POST' && seg[1] === 'evaluate') {
+      try {
+        // 未登录或非系统管理员只评测本地工作流，避免公共接口触发大模型费用
+        const forceLocal = !can(actor, 'settings.llm');
+        return json(res, await agentPlatform.evaluate(db, { forceLocal }));
+      } catch (e) { return fail(res, 500, e.message || '评测失败', 'EVAL_ERROR'); }
+    }
+    if (method === 'POST' && seg[1] === 'content') return json(res, agent.content(db, await readBody(req)));
+    if (method === 'POST' && seg[1] === 'service') return json(res, agent.service(db, await readBody(req)));
     return fail(res, 404, '接口不存在');
   }
 

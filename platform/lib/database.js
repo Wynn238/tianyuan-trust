@@ -65,6 +65,7 @@ const ROLE_PERMISSIONS = {
 const ARRAY_TABLES = [
   'farmers', 'products', 'batches', 'records', 'tests', 'shipments', 'orders',
   'reviews', 'alerts', 'geos', 'kb', 'applications', 'ledger', 'carts', 'scanLog',
+  'agentSessions', 'agentRuns', 'agentActions', 'agentEvals',
 ];
 const OBJECT_KEYS = ['version', 'createdAt', 'demo', 'settings', 'counters', 'scans', 'breakdown', '_demoOrdersAssigned', '_commerceVersion'];
 
