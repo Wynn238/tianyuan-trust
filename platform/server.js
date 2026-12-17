@@ -139,7 +139,7 @@ async function handleApi(req, res, url) {
   if (method === 'GET' && pathname === '/api/agent/runs') {
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 20));
     const items = agentPlatform.listRuns(db, { limit }).map((r) => ({
-      id: r.id, at: r.at, question: r.question, mode: r.mode, engine: r.engine, model: r.model,
+      id: r.id, at: r.at, question: r.question, agent: r.agent || 'orchestrator', mode: r.mode, engine: r.engine, model: r.model,
       intent: r.intent, intentLabel: r.intentLabel, toolsUsed: r.toolsUsed || [], elapsed: r.elapsed,
       confidence: r.confidence, stepCount: (r.steps || []).length,
       actions: r.actions || [], guardrailsOk: !!(r.guardrails && r.guardrails.ok), usage: r.usage || null,
@@ -151,9 +151,12 @@ async function handleApi(req, res, url) {
     const question = String(body.question || '').trim();
     if (!question) return fail(res, 400, '问题不能为空');
     if (question.length > 2000) return fail(res, 400, '问题过长，请控制在 2000 字以内');
+    const agentId = body.agentId ? String(body.agentId).slice(0, 40) : 'orchestrator';
+    if (!agentPlatform.AGENTS_CONFIG.agents.some((a) => a.id === agentId)) return fail(res, 400, '智能体不存在', 'AGENT_NOT_FOUND');
     try {
       const result = await agentPlatform.runTask(db, {
         question,
+        agentId,
         code: body.code ? String(body.code).slice(0, 40) : undefined,
         sessionId: body.sessionId ? String(body.sessionId).slice(0, 64) : undefined,
       });

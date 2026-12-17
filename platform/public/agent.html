@@ -83,6 +83,17 @@
           <p class="hero-note">不是只有聊天框：这里能看到<b>规划、工具调用、子智能体协作、引用与人工确认</b>。农业数据只是演示场景。</p>
         </div>
 
+        <section class="agent-chooser" aria-label="选择要与哪个智能体对话">
+          <div class="chooser-head">
+            <div>
+              <p class="eyebrow">CHOOSE YOUR AGENT</p>
+              <h3>6 个智能体，各自独立入口</h3>
+            </div>
+            <span class="micro-tag" id="activeAgentLabel">当前：编排智能体</span>
+          </div>
+          <div class="agent-tabs" id="agentTabs" role="tablist" aria-label="选择智能体"></div>
+        </section>
+
         <div class="workbench-grid">
           <div class="chat-card">
             <div class="chat-head">
@@ -111,7 +122,7 @@
           <aside class="right-rail">
             <section class="rail-card">
               <div class="rail-card-head"><h3>你可以试试</h3><span class="micro-tag">示例任务</span></div>
-              <p class="rail-copy">换一个问题，观察智能体如何选择工具与回答。</p>
+              <p class="rail-copy" id="exampleCopy">换一个问题，观察智能体如何选择工具与回答。</p>
               <div class="example-list" id="exampleList"></div>
             </section>
 

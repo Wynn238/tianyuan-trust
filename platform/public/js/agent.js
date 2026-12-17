@@ -4,7 +4,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const STORAGE_KEY = 'ty_agent_session_v2';
+  const STORAGE_KEY = 'ty_agent_session_v3';
   const VIEW_META = {
     workbench: { title: '智能体工作台', sub: '输入一个任务，交给编排智能体拆解并调用工具完成。' },
     platform: { title: '智能体与工具', sub: '查看平台注册的智能体、提示词角色与工具权限。' },
@@ -15,14 +15,25 @@
     orchestrator: '编排智能体', trace: '溯源智能体', quality: '质检智能体', cold: '冷链智能体', content: '内容智能体', service: '客服智能体',
   };
   const EXAMPLE_QUESTIONS = [
-    { q: '这箱梨打过几次药', code: 'TY-2026-0912-DS', tag: '溯源 · 用药' },
-    { q: '检测报告里农残合格吗', code: 'TY-2026-0912-DS', tag: '质检 · 检测' },
-    { q: '帮我转人工，我要投诉', code: '', tag: '客服 · 待确认动作' },
-    { q: '帮我给这个批次写一条朋友圈文案', code: 'TY-2026-0912-DS', tag: '内容 · 文案' },
+    { q: '这箱梨打过几次药', code: 'TY-2026-0912-DS', tag: '溯源 · 用药', agent: 'trace' },
+    { q: '检测报告里农残合格吗', code: 'TY-2026-0912-DS', tag: '质检 · 检测', agent: 'quality' },
+    { q: '冷链温度正常吗', code: 'TY-2026-0912-DS', tag: '冷链 · 温度', agent: 'cold' },
+    { q: '帮我转人工，我要投诉', code: '', tag: '客服 · 待确认动作', agent: 'service' },
+    { q: '帮我给这个批次写一条朋友圈文案', code: 'TY-2026-0912-DS', tag: '内容 · 文案', agent: 'content' },
+    { q: '坏了怎么赔', code: '', tag: '客服 · 赔付规则', agent: 'service' },
   ];
+  const AGENT_PLACEHOLDER = {
+    orchestrator: '输入任务，例如：这箱梨打过几次药，检测合格吗？',
+    trace: '问溯源智能体，例如：这箱梨打过几次药？',
+    quality: '问质检智能体，例如：检测报告里农残合格吗？',
+    cold: '问冷链智能体，例如：冷链温度正常吗？',
+    content: '问内容智能体，例如：帮我写一条朋友圈文案',
+    service: '问客服智能体，例如：帮我转人工，我要投诉',
+  };
 
   const state = {
     platform: null,
+    agentId: 'orchestrator',
     kb: [],
     batches: [],
     sessionId: '',
@@ -58,11 +69,14 @@
     toast._timer = window.setTimeout(() => { el.className = 'toast'; }, 3600);
   }
   function readSessionId() {
-    try { return window.localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { return ''; }
+    try { return window.localStorage.getItem(STORAGE_KEY + ':' + state.agentId) || ''; } catch (e) { return ''; }
   }
   function writeSessionId(id) {
     state.sessionId = id || '';
-    try { id ? window.localStorage.setItem(STORAGE_KEY, id) : window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try {
+      const key = STORAGE_KEY + ':' + state.agentId;
+      id ? window.localStorage.setItem(key, id) : window.localStorage.removeItem(key);
+    } catch (e) { /* ignore */ }
   }
   function nodeFrom(html) {
     const t = document.createElement('template');
@@ -157,6 +171,7 @@
           <p class="agent-desc">${esc(a.description || '')}</p>
           <div class="chip-row">${(a.tools || []).map((t) => `<span class="tool-chip ${t === 'ticket_create' || t === 'delegate' ? 'is-write' : ''}">${esc(t)}</span>`).join('')}</div>
           <div class="agent-meta"><span>角色 · ${esc(a.role)}</span><span>最多 ${a.maxSteps} 步</span></div>
+          <button class="agent-enter" type="button" data-agent-enter="${esc(a.id)}"><span>与它对话</span>${icon('chevron')}</button>
         </article>`).join('');
       const count = $('#agentCount');
       if (count) count.textContent = `${p.agents.length} 个`;
@@ -172,6 +187,37 @@
       const count = $('#toolCount');
       if (count) count.textContent = `${p.tools.length} 个`;
     }
+    renderAgentTabs(p);
+  }
+
+  /* ---------------- 智能体独立入口 ---------------- */
+  function renderAgentTabs(p) {
+    const host = $('#agentTabs');
+    if (!host || !p) return;
+    host.innerHTML = p.agents.map((a) => `<button class="agent-tab ${a.id === state.agentId ? 'is-active' : ''}" type="button" role="tab" aria-selected="${a.id === state.agentId}" data-agent-tab="${esc(a.id)}">${esc(a.name)}<small>${esc(a.role)}</small></button>`).join('');
+    const cur = p.agents.find((a) => a.id === state.agentId) || p.agents[0];
+    const label = $('#activeAgentLabel');
+    if (label && cur) label.textContent = '当前：' + cur.name;
+  }
+  function updateComposerForAgent() {
+    const input = $('#questionInput');
+    if (input) input.placeholder = AGENT_PLACEHOLDER[state.agentId] || AGENT_PLACEHOLDER.orchestrator;
+  }
+  function selectAgent(id) {
+    if (!state.platform || !state.platform.agents.some((a) => a.id === id)) return;
+    if (state.asking) { toast('任务执行中，请稍候再切换智能体'); return; }
+    if (state.agentId === id) { switchView('workbench'); return; }
+    state.agentId = id;
+    state.sessionId = readSessionId();
+    state.turns = 0;
+    resetChat();
+    renderAgentTabs(state.platform);
+    renderExamples();
+    updateComposerForAgent();
+    const a = state.platform.agents.find((x) => x.id === id);
+    $('#chatTitle').textContent = id === 'orchestrator' ? '新会话 · 编排智能体' : '与「' + a.name + '」对话';
+    if (state.sessionId) $('#sessionBadge').textContent = '已恢复该智能体会话 · 继续追问';
+    toast('已切换到「' + a.name + '」，各自使用独立会话');
   }
 
   /* ---------------- 批次与示例 ---------------- */
@@ -193,7 +239,15 @@
   function renderExamples() {
     const host = $('#exampleList');
     if (!host) return;
-    host.innerHTML = EXAMPLE_QUESTIONS.map((x, i) => `<button class="example-item" type="button" data-example="${i}"><span>${esc(x.q)}</span>${icon('chevron')}</button>`).join('');
+    const list = state.agentId === 'orchestrator' ? EXAMPLE_QUESTIONS.slice(0, 4) : EXAMPLE_QUESTIONS.filter((x) => x.agent === state.agentId);
+    host.innerHTML = list.map((x) => `<button class="example-item" type="button" data-example="${EXAMPLE_QUESTIONS.indexOf(x)}"><span>${esc(x.q)}</span>${icon('chevron')}</button>`).join('');
+    const copy = $('#exampleCopy');
+    if (copy) {
+      const cur = state.platform && state.platform.agents.find((a) => a.id === state.agentId);
+      copy.textContent = state.agentId === 'orchestrator'
+        ? '编排智能体会根据问题自动分派；也可以在上方选择一个专业智能体直接对话。'
+        : `当前是「${cur ? cur.name : '专业智能体'}」的专属示例；其他问题请在上方切换智能体。`;
+    }
     $$('.example-item', host).forEach((b) => {
       b.addEventListener('click', () => {
         const x = EXAMPLE_QUESTIONS[Number(b.dataset.example)];
@@ -213,17 +267,19 @@
 
   /* ---------------- 对话 ---------------- */
   function emptyLogHtml() {
+    const cur = state.platform && state.platform.agents.find((a) => a.id === state.agentId);
+    const isOrchestrator = state.agentId === 'orchestrator';
     return `<div class="empty-log">
       <div class="empty-orbit">${icon('spark')}</div>
-      <h4>从一个具体任务开始</h4>
-      <p>选一个示例，或在下方输入问题。智能体会判断是否需要调用工具、委派子智能体，还是先向你确认信息。</p>
-      <span class="empty-arrow">${icon('chevron')} 试试右侧「这箱梨打过几次药」</span>
+      <h4>${isOrchestrator ? '从一个具体任务开始' : '与「' + esc(cur ? cur.name : '专业智能体') + '」直接对话'}</h4>
+      <p>${isOrchestrator ? '选一个示例，或在下方输入问题。编排智能体会判断是否需要调用工具、委派子智能体，还是先向你确认信息。' : esc(cur ? cur.description : '') + ' 它只能使用自己的工具白名单；超出职责的问题会提示你切换智能体。'}</p>
+      <span class="empty-arrow">${icon('chevron')} 试试右侧示例任务</span>
     </div>`;
   }
   function resetChat() {
     const log = $('#chatLog');
     if (log) log.innerHTML = emptyLogHtml();
-    $('#chatTitle').textContent = '新会话';
+    $('#chatTitle').textContent = '新会话 · ' + (AGENT_LABEL[state.agentId] || '智能体');
     $('#sessionBadge').textContent = '独立会话 · 自动记忆';
     state.turns = 0;
     state.currentTitle = '';
@@ -235,7 +291,8 @@
   }
   function appendPending() {
     const log = $('#chatLog');
-    const el = nodeFrom(`<div class="msg msg-agent" data-pending><div class="agent-avatar">${icon('spark')}</div><div class="agent-body"><div class="typing-row"><span class="typing-dots"><i></i><i></i><i></i></span><span>编排智能体正在规划、调用工具并核对依据…</span></div></div></div>`);
+    const activeName = AGENT_LABEL[state.agentId] || '智能体';
+    const el = nodeFrom(`<div class="msg msg-agent" data-pending><div class="agent-avatar">${icon('spark')}</div><div class="agent-body"><div class="typing-row"><span class="typing-dots"><i></i><i></i><i></i></span><span>${esc(activeName)}正在规划、调用工具并核对依据…</span></div></div></div>`);
     log.appendChild(el);
     scrollChat();
     return el;
@@ -311,7 +368,7 @@
     const pending = appendPending();
     const sel = $('#batchSelect');
     const code = forcedCode || (sel && sel.value) || '';
-    const body = { question: q };
+    const body = { question: q, agentId: state.agentId };
     if (code) body.code = code;
     if (state.sessionId) body.sessionId = state.sessionId;
     const started = performance.now();
@@ -418,7 +475,7 @@
       const tools = (r.toolsUsed || []).filter((t) => t && t !== 'llm');
       return `<div class="run-item">
         <div><div class="run-question">${esc(r.question)}</div>
-          <div class="run-meta"><span class="badge ${r.mode === 'agent' ? 'badge-blue' : 'badge-green'}">${mode}</span><span>${esc(r.intentLabel || r.intent || '')}</span>${tools.length ? '<span>工具：' + esc(tools.join('、')) + '</span>' : ''}<span>${r.stepCount || 0} 步 · ${fmtMs(r.elapsed)}</span><span>${esc(fmtDate(r.at))}</span></div>
+          <div class="run-meta"><span class="badge badge-ghost">${esc(AGENT_LABEL[r.agent] || '编排智能体')}</span><span class="badge ${r.mode === 'agent' ? 'badge-blue' : 'badge-green'}">${mode}</span><span>${esc(r.intentLabel || r.intent || '')}</span>${tools.length ? '<span>工具：' + esc(tools.join('、')) + '</span>' : ''}<span>${r.stepCount || 0} 步 · ${fmtMs(r.elapsed)}</span><span>${esc(fmtDate(r.at))}</span></div>
         </div>
         <div class="run-right"><span class="badge ${r.guardrailsOk ? 'badge-green' : 'badge-amber'}">${r.guardrailsOk ? '护栏通过' : '护栏告警'}</span>${(r.actions || []).length ? `<span>${r.actions.length} 个动作</span>` : ''}</div>
       </div>`;
@@ -451,6 +508,16 @@
     state.sessionId = readSessionId();
     resetChat();
     if (state.sessionId) $('#sessionBadge').textContent = '已恢复上次会话 · 继续追问';
+    $('#agentTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-agent-tab]');
+      if (tab) selectAgent(tab.dataset.agentTab);
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-agent-enter]');
+      if (!btn) return;
+      selectAgent(btn.dataset.agentEnter);
+      switchView('workbench');
+    });
     $('#newSessionBtn').addEventListener('click', () => {
       if (state.asking) { toast('任务执行中，请稍后再新建会话'); return; }
       writeSessionId('');
@@ -465,6 +532,7 @@
     $('#evalBtn').addEventListener('click', runEvaluation);
     $('#refreshRunsBtn').addEventListener('click', loadRuns);
     await Promise.all([loadDemo(), loadPlatform(), loadKB(), loadRuns()]);
+    updateComposerForAgent();
     renderEvaluation(state.platform && state.platform.stats && state.platform.stats.lastEvaluation);
   }
 

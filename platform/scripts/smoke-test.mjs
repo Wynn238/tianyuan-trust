@@ -53,9 +53,39 @@ async function main() {
   assert.equal(j.mode, 'workflow');
   assert.ok(j.citations.length >= 1);
   assert.ok(j.steps.some((s) => s.agent === 'trace'));
+  assert.equal(j.agent, 'orchestrator');
   const sid = j.sessionId;
   assert.ok(sid);
   console.log(`PASS 本地工作流问答：intent=${j.intent} mode=${j.mode} citations=${j.citations.length}`);
+
+  // 独立智能体入口：专业智能体只在自己的职责范围内回答
+  r = await post('/api/agent/ask', { question: '检测报告里农残合格吗', code: 'TY-2026-0912-DS', agentId: 'quality' });
+  j = await r.json();
+  assert.equal(r.status, 200);
+  assert.equal(j.agent, 'quality');
+  assert.ok(j.steps.some((s) => s.agent === 'quality'));
+  assert.equal(j.steps.some((s) => s.agent === 'orchestrator'), false);
+  assert.match(j.answer, /检测报告/);
+  console.log('PASS 独立入口：质检智能体直接处理检测报告问题');
+
+  r = await post('/api/agent/ask', { question: '检测报告里农残合格吗', code: 'TY-2026-0912-DS', agentId: 'trace' });
+  j = await r.json();
+  assert.equal(j.agent, 'trace');
+  assert.equal(j.intent, 'scope');
+  assert.match(j.answer, /更适合交给/);
+  assert.equal(j.citations.length, 0);
+  assert.equal(j.steps[0].status, 'warn');
+  console.log('PASS 独立入口职责边界：溯源智能体拒绝检测报告问题并建议切换');
+
+  r = await post('/api/agent/ask', { question: '帮我转人工，我要投诉', agentId: 'service' });
+  j = await r.json();
+  assert.equal(j.agent, 'service');
+  assert.ok((j.actions || []).some((a) => a.status === 'pending'));
+  console.log('PASS 独立入口：客服智能体处理转人工并生成待确认工单');
+
+  r = await post('/api/agent/ask', { question: '你好', agentId: 'unknown' });
+  assert.equal(r.status, 400);
+  console.log('PASS 未知智能体 ID 返回 400');
 
   r = await post('/api/agent/ask', { question: '那检测报告里农残合格吗', sessionId: sid });
   j = await r.json();

@@ -421,21 +421,59 @@ async function runLlmAgent(db, { agentId, question, code, history, session, acto
 }
 
 /* ---------------- 运行时：本地确定性工作流 ---------------- */
-function localWorkflow(db, { question, code, session, actor, dryRun }) {
+function localWorkflow(db, { question, code, session, actor, dryRun, agentId }) {
   const q = String(question || '').trim();
+  const selected = agentId && agentId !== 'orchestrator' && AGENTS.has(agentId) ? agentId : null;
+  const actionRe = /(转人工|人工客服|投诉|工单|反馈|找客服)/;
+  const wantsAction = actionRe.test(q);
+  const ownedIntents = {
+    trace: ['pesticide', 'trace'],
+    quality: ['test', 'chain', 'alert'],
+    cold: ['logistics'],
+    content: ['content'],
+    service: ['policy', 'price', 'recommend'],
+  };
   let effectiveCode = code || (session && session.code) || null;
   const extracted = legacy.extractCode(q, db, null);
   if (extracted) effectiveCode = extracted;
   const res = legacy.askLocal(db, q, effectiveCode);
-  const worker = workerForIntent(res.intent);
-  const workerName = agentOf(worker).name;
-  const steps = [{ agent: 'orchestrator', key: 'plan', label: '任务规划', tool: 'orchestrator', detail: `工作流模式：分派给「${workerName}」`, status: 'done' }];
-  for (const s of res.steps || []) steps.push({ ...s, agent: worker });
-
   let answer = res.answer || '';
   const actions = [];
-  const actionRe = /(转人工|人工客服|投诉|工单|反馈|找客服)/;
-  if (actionRe.test(q)) {
+  const run = { ...res };
+
+  // 用户在工作台明确选择一个专业智能体时：本地模式只允许它在自己的职责范围内回答
+  if (selected) {
+    const w = agentOf(selected);
+    if (/(你是谁|能做什么|会做什么|能干什么|怎么用|介绍一下)/.test(q)) {
+      return {
+        ...run, intent: 'about', intentLabel: '能力介绍', confidence: 0.92,
+        answer: `我是「${w.name}」，${w.description} 我负责的角色是「${w.role}」，可用工具：${(w.tools || []).join('、')}。请直接告诉我你的任务。`,
+        citations: [], followups: [], actions: [],
+        data: effectiveCode ? { code: effectiveCode } : {},
+        steps: [{ agent: selected, key: 'about', label: '能力介绍', tool: 'agent.profile', detail: `${w.name} · ${w.role}`, status: 'done' }],
+        toolsUsed: ['agent.profile'], mode: 'workflow', engine: 'local', agent: selected, elapsed: 0,
+      };
+    }
+    const allowed = (ownedIntents[selected] || []).includes(res.intent) || res.intent === 'boundary' || (selected === 'service' && wantsAction);
+    if (!allowed) {
+      const targetId = wantsAction ? 'service' : workerForIntent(res.intent);
+      const targetName = agentOf(targetId).name;
+      return {
+        ...run, answer: `我是「${w.name}」，只负责${String(w.description || '').replace(/。$/, '')}。这个问题更适合交给「${targetName}」处理；请在工作台上方切换智能体，或选择「编排智能体」自动分派。`,
+        intent: 'scope', intentLabel: '能力边界', confidence: 0.8, citations: [], followups: [], actions: [],
+        data: effectiveCode ? { code: effectiveCode } : {},
+        steps: [{ agent: selected, key: 'scope', label: '能力边界', tool: 'agent.scope', detail: `「${w.name}」不处理「${res.intentLabel || res.intent}」类问题；建议转交「${targetName}」`, status: 'warn' }],
+        toolsUsed: ['agent.scope'], mode: 'workflow', engine: 'local', agent: selected, elapsed: 0,
+      };
+    }
+  }
+
+  const worker = selected || workerForIntent(res.intent);
+  const workerName = agentOf(worker).name;
+  const steps = selected ? [] : [{ agent: 'orchestrator', key: 'plan', label: '任务规划', tool: 'orchestrator', detail: `工作流模式：分派给「${workerName}」`, status: 'done' }];
+  for (const s of res.steps || []) steps.push({ ...s, agent: worker });
+
+  if (wantsAction) {
     if (res.intent === 'other') answer = '';
     if (session) {
       const subject = `智能体转人工：${q.replace(/\s+/g, ' ').slice(0, 24)}`;
@@ -456,7 +494,7 @@ function localWorkflow(db, { question, code, session, actor, dryRun }) {
   const toolsUsed = [...new Set(steps.map((s) => s.tool).filter((t) => t && t !== 'orchestrator' && t !== 'llm'))];
   return {
     ...res, answer, steps, actions, toolsUsed,
-    mode: 'workflow', engine: 'local', agent: 'orchestrator',
+    mode: 'workflow', engine: 'local', agent: selected || 'orchestrator',
     confidence: res.confidence, elapsed: 0,
   };
 }
@@ -635,13 +673,13 @@ async function runTask(db, { question, code, sessionId, actor, dryRun = false, p
     }
   }
   if (!result) {
-    result = localWorkflow(db, { question: q, code: effectiveCode, session, actor, dryRun });
-    if (fallbackReason) result.steps = [{ agent: 'orchestrator', key: 'fallback', label: '大模型不可用', tool: 'orchestrator', detail: `${fallbackReason}，已回退本地工作流`, status: 'warn' }, ...(result.steps || [])];
+    result = localWorkflow(db, { question: q, code: effectiveCode, session, actor, dryRun, agentId });
+    if (fallbackReason) result.steps = [{ agent: agentId || 'orchestrator', key: 'fallback', label: '大模型不可用', tool: 'orchestrator', detail: `${fallbackReason}，已回退本地工作流`, status: 'warn' }, ...(result.steps || [])];
   }
   const guard = checkGuardrails(result.answer, result.citations, result.intent, result.engine === 'llm');
   if (result.engine === 'llm' && !guard.ok) {
-    const local = localWorkflow(db, { question: q, code: effectiveCode, session, actor, dryRun });
-    local.steps = [{ agent: 'orchestrator', key: 'guardrail', label: '护栏拦截', tool: 'orchestrator', detail: `模型输出未通过：${guard.checks.filter((c) => !c.passed).map((c) => c.name).join('、')}，回退本地工作流`, status: 'warn' }, ...(local.steps || [])];
+    const local = localWorkflow(db, { question: q, code: effectiveCode, session, actor, dryRun, agentId });
+    local.steps = [{ agent: agentId || 'orchestrator', key: 'guardrail', label: '护栏拦截', tool: 'orchestrator', detail: `模型输出未通过：${guard.checks.filter((c) => !c.passed).map((c) => c.name).join('、')}，回退本地工作流`, status: 'warn' }, ...(local.steps || [])];
     local.engine = 'local'; local.mode = 'workflow'; local.fallbackReason = 'guardrail';
     result = local;
     result.guardrails = checkGuardrails(result.answer, result.citations, result.intent, false);
@@ -660,7 +698,7 @@ async function runTask(db, { question, code, sessionId, actor, dryRun = false, p
   result.agent = result.agent || 'orchestrator';
 
   const runRecord = {
-    id: runId, sessionId: result.sessionId, userId: actor ? actor.id : null, question: q,
+    id: runId, sessionId: result.sessionId, userId: actor ? actor.id : null, question: q, agent: result.agent || 'orchestrator',
     intent: result.intent, intentLabel: result.intentLabel, mode: result.mode, engine: result.engine, model: result.model || null,
     toolsUsed: result.toolsUsed, steps: result.steps || [], citations: result.citations || [], confidence: result.confidence,
     actions: (result.actions || []).map((a) => ({ id: a.id, status: a.status, summary: a.summary })),

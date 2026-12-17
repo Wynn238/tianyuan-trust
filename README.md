@@ -32,6 +32,7 @@ Windows 也可以双击根目录的 `启动平台.bat`。
 | 能力 | 现状 |
 |---|---|
 | 智能体注册表 | `platform/config/agents.json`：编排（orchestrator）+ 溯源/质检/冷链/内容/客服共 6 个；每个有 instructions、工具白名单、最大步数 |
+| 独立智能体入口 | 工作台顶部把 6 个智能体分开列示，选中某个专业智能体后与它直接对话；每个智能体有独立会话记忆，本地模式只在自己的职责范围内回答，超出职责会建议切换；也可选择编排智能体自动分派 |
 | 工具注册表 | `platform/lib/agent-platform.js`：14 个工具（12 只读查询、`ticket_create` 写操作、`delegate` 委派），带 JSON Schema 与只读/写属性 |
 | Agent 模式 | 配置大模型后，`POST /api/agent/ask` 走 OpenAI 兼容 `tools/tool_calls`：模型决定调用哪个工具 → 观察结果 → 继续决策 → 最终回答，最多 6 步 |
 | 工作流模式 | 未配置大模型（或调用失败）时回退本地确定性工作流，界面和响应中如实标注 `mode=workflow`；不会把规则路由冒充成模型自主 Agent |
@@ -46,7 +47,7 @@ Windows 也可以双击根目录的 `启动平台.bat`。
 
 入口 `/agent.html`（`/` 自动跳转）是一个独立的平台工作台，有四个视图：
 
-- **智能体工作台**：输入任务 → 查看回答、引用、执行链路、工具与待确认动作。
+- **智能体工作台**：顶部 6 个智能体标签分开列示、可切换独立入口；输入任务 → 查看回答、引用、执行链路、工具与待确认动作。也可以从「智能体与工具」的卡片点「与它对话」。
 - **智能体与工具**：查看 6 个智能体、14 个工具、提示词角色与读写属性。
 - **评测与运行**：运行 9 条内置评测，查看逐条结果和最近运行记录。
 - **知识库**：14 条平台规则与口径，供 `kb_search` 工具引用。
@@ -114,7 +115,7 @@ docker-compose.yml, render.yaml, platform/Dockerfile
 | GET | `/api/agent/demo` | 演示批次列表（工作台批次选择） |
 | GET | `/api/agent/kb` | 14 条知识库 |
 | GET | `/api/agent/runs` | 最近运行记录 |
-| POST | `/api/agent/ask` | `{question, code?, sessionId?}` → 回答、步骤、引用、动作、会话 ID |
+| POST | `/api/agent/ask` | `{question, code?, sessionId?, agentId?}` → 回答、步骤、引用、动作、会话 ID；`agentId` 默认 `orchestrator`，可选 `trace/quality/cold/content/service` |
 | POST | `/api/agent/actions/:id/confirm` | `{sessionId}`；确认并真正创建工单 |
 | POST | `/api/agent/actions/:id/reject` | `{sessionId}`；取消动作，不落库 |
 | POST | `/api/agent/evaluate` | 运行 9 条内置评测；默认本地工作流，`{useLLM:true}` 需已配置模型 |
