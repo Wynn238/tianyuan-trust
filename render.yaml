@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: tianyuan-trust
+    name: tianyuan-agent-platform
     runtime: docker
     plan: free
     region: singapore
@@ -15,5 +15,11 @@ services:
         value: 0.0.0.0
       - key: PORT
         value: 10000
-      - key: DEMO_PASSWORD
+      - key: LLM_ENABLED
+        value: "false"
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com/v1
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: LLM_API_KEY
         sync: false

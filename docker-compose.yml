@@ -1,8 +1,8 @@
 services:
-  tianyuan-trust:
+  tianyuan-agent-platform:
     build: ./platform
-    image: tianyuan-trust:latest
-    container_name: tianyuan-trust
+    image: tianyuan-agent-platform:latest
+    container_name: tianyuan-agent-platform
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -10,7 +10,11 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 8080
-      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      # 不配置就是本地工作流模式；配置 LLM_API_KEY 后自动启用 Agent 模式
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_API_KEY: ${LLM_API_KEY:-}
     volumes:
       - tianyuan-data:/app/data
 

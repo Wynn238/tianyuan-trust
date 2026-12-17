@@ -1,13 +1,13 @@
-# 不把本地数据库/迁移前数据打进镜像；容器首次启动由 data/seed.js 生成
+# 本地状态/旧数据库不打进镜像；容器首次启动由 data/dataset.json 生成 data/platform.json
+data/platform.json
+data/platform.json.*
 data/db.json
-data/db.json.pre-sqlite
+data/db.json.*
 data/tianyuan.sqlite
-data/tianyuan.sqlite-shm
-data/tianyuan.sqlite-wal
+data/tianyuan.sqlite-*
 
 # 过程文件、依赖与版本库
 _work
 node_modules
 .git
 *.log
-SPEC.md

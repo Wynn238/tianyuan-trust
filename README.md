@@ -1,14 +1,14 @@
-# 田源可信 · 农产品溯源与助农电商平台
+# 田源可信 · 农业智能体平台
 
-一个可运行的教学原型：消费者逛商城、查批次、扫码溯源；农户管理商品、批次、农事记录和订单；员工在后台完成审核、客服、财务、风控和权限管理。项目同时实现了一个可配置、可评测、带工具调用与人工确认动作的**智能体平台**（见 [智能体平台](#智能体平台) 与 [platform/AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)）。
+一个聚焦「智能体系统」的课程原型：**6 个配置化智能体、14 个工具、Agent Loop 工具调用、会话记忆、待确认动作、护栏、评测与运行记录**。
 
-> 这是课程演示项目，不是生产系统。支付、物流、短信、真实区块链和真实大模型调用都没有接入；演示数据均为虚构或脱敏数据。
+农业溯源（批次、农事、检测、冷链、订单、规则库）只作为智能体可调用的**业务数据与演示场景**。原来围绕电商展开的商城、购物车、结算、农户工作台、运营后台、权限与分账等页面和路由已经删除。
+
+> 详细搭建说明、评判标准、提示词与不足分析见 [platform/AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)。
 
 ## 快速开始
 
-### 方式一：一条命令（推荐）
-
-需要先安装 **Node.js 22+、npm 和 Git**：
+需要 **Node.js 22+**。平台零运行时依赖，**不需要 `npm install`**，也不需要配置账号或大模型 Key。
 
 ```bash
 git clone https://github.com/Wynn238/tianyuan-trust.git
@@ -16,202 +16,127 @@ cd tianyuan-trust
 node scripts/bootstrap-demo.mjs
 ```
 
-脚本会自动完成：
+首次启动会以 `platform/data/dataset.json` 初始化演示数据并生成 `platform/data/platform.json`，并打开 <http://127.0.0.1:8848/agent.html>。
 
-1. 安装 `platform` 依赖
-2. 首次生成演示数据库
-3. 初始化演示账号口令
-4. 启动服务并打开 <http://127.0.0.1:8848>
-
-登录账号见 [ACCOUNTS.md](ACCOUNTS.md)。
-
-没有 Git 也可以：下载仓库 ZIP，解压后进入目录，执行：
-
-```bash
-node scripts/bootstrap-demo.mjs
-```
-
-### 方式二：手动启动（开发调试）
+手动启动：
 
 ```bash
 cd platform
-npm install
 node server.js
 ```
 
-第一次启动会生成 SQLite 数据库，但账号口令是随机的。停止服务后，设置自己的本地演示口令：
+Windows 也可以双击根目录的 `启动平台.bat`。
+
+## 平台能力
+
+| 能力 | 现状 |
+|---|---|
+| 智能体注册表 | `platform/config/agents.json`：编排（orchestrator）+ 溯源/质检/冷链/内容/客服共 6 个；每个有 instructions、工具白名单、最大步数 |
+| 工具注册表 | `platform/lib/agent-platform.js`：14 个工具（12 只读查询、`ticket_create` 写操作、`delegate` 委派），带 JSON Schema 与只读/写属性 |
+| Agent 模式 | 配置大模型后，`POST /api/agent/ask` 走 OpenAI 兼容 `tools/tool_calls`：模型决定调用哪个工具 → 观察结果 → 继续决策 → 最终回答，最多 6 步 |
+| 工作流模式 | 未配置大模型（或调用失败）时回退本地确定性工作流，界面和响应中如实标注 `mode=workflow`；不会把规则路由冒充成模型自主 Agent |
+| 多智能体 | 编排者调用 `delegate` 把任务交给 trace / quality / cold / content / service 子智能体；子智能体只能使用自己的工具白名单 |
+| 会话记忆 | `agentSessions` 保存最近 8 轮上下文与批次码；浏览器用 `sessionId` 恢复；追问「那检测呢」不需要重复给批次 |
+| 人工确认动作 | 写操作 `ticket_create` 只生成 `pending` 动作；用户在工作台点击「确认提交工单」后才创建工单并留痕，取消不落库；确认时必须带创建该动作的 `sessionId` |
+| 护栏 | 大模型输出检查禁用功效/绝对化表述、长度、事实类引用要求；不通过自动回退本地工作流并在步骤里标 warn |
+| 评测 | 内置 9 条评测用例；工作台「评测与运行」可一键跑；返回通过率、逐条检查、平均耗时 |
+| 运行观测 | `agentRuns` 保存每次运行的步骤、工具、引用、护栏、耗时、Token 与动作；`GET /api/agent/runs` 可查最近记录 |
+
+## 页面
+
+入口 `/agent.html`（`/` 自动跳转）是一个独立的平台工作台，有四个视图：
+
+- **智能体工作台**：输入任务 → 查看回答、引用、执行链路、工具与待确认动作。
+- **智能体与工具**：查看 6 个智能体、14 个工具、提示词角色与读写属性。
+- **评测与运行**：运行 9 条内置评测，查看逐条结果和最近运行记录。
+- **知识库**：14 条平台规则与口径，供 `kb_search` 工具引用。
+
+## 配置大模型（可选）
+
+配置 OpenAI 兼容接口后自动进入 Agent 模式：
 
 ```powershell
 # Windows PowerShell
-$env:DEMO_PASSWORD = "你自己的本地口令"
-node scripts/set-local-demo-passwords.mjs
-node server.js
+$env:LLM_ENABLED = "true"
+$env:LLM_BASE_URL = "https://api.deepseek.com/v1"
+$env:LLM_MODEL = "deepseek-chat"
+$env:LLM_API_KEY = "你的 Key"
+node scripts/bootstrap-demo.mjs
 ```
 
 ```bash
 # macOS / Linux
-DEMO_PASSWORD='你自己的本地口令' node scripts/set-local-demo-passwords.mjs
-node server.js
+LLM_ENABLED=true LLM_BASE_URL='https://api.deepseek.com/v1' LLM_MODEL='deepseek-chat' LLM_API_KEY='你的 Key' node scripts/bootstrap-demo.mjs
 ```
 
-然后打开 <http://127.0.0.1:8848>。
+- 不设置 `LLM_API_KEY` 时不会启用大模型；`LLM_API_KEY` 只注入内存，不写入 `platform.json`。
+- 大模型调用失败自动回退本地工作流并在步骤中显示 warn。
+- 运行评测默认只验证本地工作流；需要验证真实模型工具循环时，可向 `POST /api/agent/evaluate` 显式传 `{"useLLM":true}`（会消耗 Token）。
 
-Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统安装的 Node.js 22+。
+## 测试与评测
 
-### 方式三：交给 AI Agent
-
-把下面这段直接发给对方的 Agent：
-
-```text
-请在本机安装并运行 https://github.com/Wynn238/tianyuan-trust：
-先检查 Node.js 22+、npm 和 Git，克隆仓库，执行 node scripts/bootstrap-demo.mjs，
-等 http://127.0.0.1:8848/api/health 返回 200 后告诉我打开地址和 ACCOUNTS.md 的位置。
-不要修改代码，不要提交，不要上传任何数据。
+```bash
+cd platform
+npm test                 # 冒烟测试：注册表、问答、记忆、审批、评测、旧路由已移除
+npm run evaluate:agent   # 直接对当前状态数据库跑 9 条内置评测
 ```
-
-## 功能
-
-| 模块 | 能力 |
-|---|---|
-| 消费者 | 搜索、筛选、商品详情、收藏、购物车、结算、订单、评价、再次购买、隐私授权、客服工单、扫码溯源、智能体问答 |
-| 农户 | 入驻、商品、批次与赋码、农事记录上链、设备监测、AI 文案、订单、结算单、消息 |
-| 运营后台 | 总览、订单、客服 360、客服工单、消费者/农户画像、审批历史、商品/农户审核、预警、链账本、地标、分账与对账、账号与角色、角色权限、审计日志、大模型设置 |
-| 智能体平台 | 6 个配置化智能体（编排 + 5 个子智能体）、14 个注册工具、Agent Loop 工具调用、会话记忆、待确认动作、护栏、评测与运行记录；未配置大模型时使用显式标注的本地工作流模式 |
-| 溯源链 | SHA-256 哈希链、链上校验、篡改演示、3D 旅程、批次档案 |
-
-## 智能体平台
-
-这是按「智能体系统搭建与原型开发」要求实现的平台层，不是只有聊天框。
-
-- **智能体注册表**：`platform/config/agents.json` 定义 6 个智能体（编排、溯源、质检、冷链、内容、客服），每个都有 instructions、工具白名单和最大步数。
-- **工具注册表**：`platform/lib/agent-platform.js` 注册 14 个工具（12 个只读查询 + `ticket_create` 写操作 + `delegate` 委派），工具带 JSON Schema 参数；模型通过 OpenAI 兼容的 `tools` / `tool_calls` 调用。
-- **两种运行模式**：配置大模型后 `POST /api/agent/ask` 走 **Agent 模式**（模型自主决定工具调用，观察结果后继续，最多 6 步）；未配置大模型时回退本地确定性 **工作流模式**，并在 `/api/meta`、`/api/agent/platform` 和界面徽标中如实标记，不伪装成模型自主智能体。
-- **记忆**：`agentSessions` 持久化会话，前端通过 `sessionId` 复用最近 8 轮上下文与批次码；`agentRuns` 记录步骤、工具、引用、耗时、Token、护栏与动作状态。
-- **多智能体**：编排智能体可以 `delegate` 给 trace / quality / cold / content / service，子智能体只使用自己的工具白名单。
-- **人工确认动作**：客服智能体调用 `ticket_create` 只生成 `pending` 动作；消费者在前端点「确认提交工单」后调用 `/api/agent/actions/:id/confirm` 才写入 `support_ticket` 并写审计，取消不会落库。
-- **评测**：`POST /api/agent/evaluate` 运行 9 条内置评测用例，返回通过率、意图、引用、边界拒答、待确认动作与耗时；界面的「平台控制面」可一键运行；本地也可执行 `cd platform && npm run evaluate:agent`（不依赖 HTTP 服务）。
-- **平台 API**：`GET /api/agent/platform`、`GET /api/agent/sessions`、`GET /api/agent/runs`（管理员）、`POST /api/agent/actions/:id/confirm|reject`、`POST /api/agent/evaluate`。
-
-定义、评判标准、修改前后差距、提示词、知识库/工作流、测试记录和已知不足见 [platform/AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)。
-
-## 信任模型：数据为什么可信
-
-平台不把“上链”当成可信的同义词。哈希链只保证写入之后不可篡改，不保证写入之前是真的。所以原型把“可信”拆成四道校验，并明确区分**已实现**与**设计预留**，演示时不要把后者说成前者。
-
-| 校验 | 要回答的问题 | 原型现状 |
-|---|---|---|
-| L1 空间 | 这块地是不是这块地 | **已实现**：农户在 Leaflet 地图上勾选地块，`plotGeo` 存 GeoJSON 多边形，服务端按球面多边形重算 `areaM2` |
-| L2 采集 | 数据是机器采的还是人填的 | **已实现展示**：记录带 `method`（`iot` / `api` / 农户端），溯源页与农户端显示自动采集率；农户端另有「设备监测」卡展示五类设备状态与读数；真实 IoT 网关尚未接入 |
-| L3 交叉 | 多源数据是否自相矛盾 | **部分实现**：链路完整性与检测结论参与评分；五源比对仍为设计 |
-| L4 背书 | 有没有第三方为它负责 | **部分实现**：由检测报告与商品资质派生背书清单，展示签发方、编号、时间与摘要；签名是演示哈希，未接真实密钥 |
-
-### 政府背书的三个落点
-
-政府背书的价值不在于“政府说它好”，而在于把信任的生产交给了有法定职责、造假成本极高的主体。落到系统里是三件具体的事：
-
-1. **监管节点**：链上除平台、农户、检测机构外，增加监管方节点，对抽检结果、合格证发放、处罚记录签名。后台“质检溯源专员”对应其操作者。
-2. **三码合一**：承诺达标合格证、绿色/有机认证、平台溯源码在数据层绑定为同一批次的三条凭证，消费者扫一个码同时看到三条。
-3. **抽检回写**：抽检不合格不只下架批次，还扣减主体可信度分，影响后续批次的流量与授信——把监管从“事后处罚”变成“事前约束”。
-
-**边界**：政府背书不等于政府为每一颗菜担保。平台做的是把政府已经完成的监管动作（抽检、认证、合格证发放）变成可验证的链上凭证，让消费者看见“谁在什么时候为这批货签过字”。
-
-> 名词说明：政府背书的农业区块链，上海叫**申农链**（市级政务区块链底座，市农业农村委推动）；**深农链**是深农集团（000061）的商业流通平台。两者性质不同，不要混用。
-
-字段与接口约定见 [platform/SPEC.md](platform/SPEC.md) 第 3.4 节；后台对应能力见 [platform/FUNCTIONS.md](platform/FUNCTIONS.md) 第 5.3 节。可信度评分与背书清单实现在 [platform/lib/trust.js](platform/lib/trust.js)，溯源页与农户工作台都会显示分档与自动采集率。
-
-## 技术栈
-
-- Node.js 22+，原生 Node HTTP，无前端框架、无构建步骤
-- SQLite WAL + `better-sqlite3`
-- Argon2 密码哈希
-- HttpOnly Cookie 会话
-- 原生 HTML / CSS / JavaScript
-- 本地 Three.js、GSAP、Leaflet、图片和视频，不依赖 CDN
-- 地块勾选使用浏览器 GPS + Leaflet；卫星/街道瓦片需要联网
-
-## 角色与账号
-
-平台有三类使用主体：
-
-| 主体 | 入口 | 说明 |
-|---|---|---|
-| 消费者 | 首页、商城、个人中心 | 下单、评价、隐私、工单、溯源 |
-| 农户 | `/farmer.html` | 只能访问自己的农户编号、商品、批次和订单 |
-| 员工 | `/admin.html` | 七类员工角色，按权限点显示不同菜单 |
-
-员工角色：平台超管、审核专员、质检溯源专员、客服、财务、产地运营、系统管理员。
-
-完整权限矩阵和菜单见 [platform/FUNCTIONS.md](platform/FUNCTIONS.md)。
-
-公开演示账号表见 [ACCOUNTS.md](ACCOUNTS.md)。
-
-> 这是课程演示口令，任何拿到账号表的人都能登录后台。不要输入真实订单、手机号或个人信息；上线前必须换随机强密码。
-
-## 演示数据
-
-首次启动由 `platform/data/seed.js` 生成：
-
-- 9 位正常农户 + 1 位待审核农户
-- 9 款商品、12 个批次、56 条链上记录
-- 13 笔订单、4 条预警
-- 正例：`TY-2026-0912-DS` 链上校验通过
-- 反例：`TY-2026-1120-DD` 间隔期不足；`DD2026112001` 冷链超温；`P09` 缺检测报告
-
-运行时数据库是 `platform/data/tianyuan.sqlite`，不提交到 Git。
 
 ## 项目结构
 
 ```text
 platform/
-  server.js                 HTTP 服务、API、静态托管
-  lib/                      数据库、认证、链、智能体、二维码
-  data/seed.js              演示数据
-  public/                   12 个页面与本地资源
-  scripts/                  初始化、演示口令脚本
-  FUNCTIONS.md              功能、角色、流程、状态
-  SPEC.md                   数据模型与 API 约定
-  DEPLOY_CLOUDBASE.md       云托管部署
-scripts/bootstrap-demo.mjs  一条命令本地启动
-tests/acceptance/           验收测试与快照
-ACCOUNTS.md                 公开演示账号表
+  server.js                  精简 HTTP 服务：仅智能体平台 API 与静态工作台
+  lib/agent-platform.js      运行时：智能体注册表、14 个工具、Agent Loop、会话、动作、护栏、评测
+  lib/agent.js               农业业务工具实现（溯源/检测/冷链/规则库/文案/客服）
+  lib/store.js               轻量 JSON 持久化（会话、运行、动作、评测、演示数据）
+  lib/chain.js, trust.js     哈希链校验 / 可信度评分（供工具调用）
+  config/agents.json         6 个智能体的 instructions、工具白名单、最大步数
+  config/eval-cases.json     9 条内置评测用例
+  data/dataset.json               农业演示数据（工具查询的数据源）
+  data/platform.json         运行时状态（首次启动生成，不提交）
+  public/agent.html          聚焦后的智能体平台工作台
+  public/js/agent.js         前端逻辑
+  public/assets/platform.css 工作台样式
+  scripts/smoke-test.mjs     进程内冒烟测试
+  scripts/evaluate-agent.mjs CLI 评测
+  AGENT_PLATFORM.md          智能体平台搭建说明
+  DEPLOY_ALIYUN.md           可选：阿里云 / Docker 部署
+scripts/bootstrap-demo.mjs   一条命令启动
+docker-compose.yml, render.yaml, platform/Dockerfile
 ```
 
-## 测试
+## 平台 API
 
-先启动服务，然后：
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/health` | 健康检查与当前模式 |
+| GET | `/api/agent/platform` | 智能体、工具、护栏、运行时、评测统计 |
+| GET | `/api/agent/demo` | 演示批次列表（工作台批次选择） |
+| GET | `/api/agent/kb` | 14 条知识库 |
+| GET | `/api/agent/runs` | 最近运行记录 |
+| POST | `/api/agent/ask` | `{question, code?, sessionId?}` → 回答、步骤、引用、动作、会话 ID |
+| POST | `/api/agent/actions/:id/confirm` | `{sessionId}`；确认并真正创建工单 |
+| POST | `/api/agent/actions/:id/reject` | `{sessionId}`；取消动作，不落库 |
+| POST | `/api/agent/evaluate` | 运行 9 条内置评测；默认本地工作流，`{useLLM:true}` 需已配置模型 |
 
-```powershell
-Copy-Item .acceptance.env.example .acceptance.env
-# 编辑 .acceptance.env，填入本地账号
-node --test tests/acceptance/phase0.test.mjs
-node tests/acceptance/snapshot.mjs --check
-```
+## 范围：保留与删除
 
-`.acceptance.env` 已被 `.gitignore` 排除，不能提交。
+**保留并强化**：智能体工作台、智能体/工具注册表、工具调用循环、会话记忆、人工确认动作、护栏、评测、运行记录、知识库、农业工具数据。
 
-## 已知限制
+**删除**（不是「智能体平台」的必需部分，且占据大部分原来页面与代码）：
 
-- 支付、退款、物流、短信、邮件和真实打款未接入；后台“标记已结”只是演示状态。
-- 链是本地 SHA-256 哈希链，不是联盟链。
-- 未配置大模型 Key 时，智能体平台运行在本地确定性工作流模式（非模型自主 Agent）；配置 OpenAI 兼容 API Key 后 `/api/agent/ask` 自动切换 Agent 模式与工具调用循环。`/api/agent/content` 与 `/api/agent/service` 仍是确定性的工作流工具接口。
-- 农户端「确认发货」只给演示提示，不生成真实运单。
-- 商品主图和资质材料只记录元数据/内置图片，没有对象存储上传。
-- 历史评价有少量记录缺少 `userId`，未做不可靠归因。
-- 地块勾选调用浏览器定位，公网非 HTTPS 环境可能无法获得 GPS 权限；卫星瓦片也需要联网。
-- 运行时数据库和账号口令不在仓库内；公开演示前请重新生成随机密码。
+- 电商：首页商城、商品详情、购物车、结算/订单/支付、收藏、评价、复购、地址、发票、退款。
+- 农户工作台：农户入驻、商品/批次管理、农事记录、设备监测、地块地图、结算单、AI 文案入口。
+- 运营后台：17 个管理视图、7 类员工角色与权限、审核、工单后台、财务分账、对账、审计、告警处置、地理标志、大模型设置页。
+- 展示性内容：品牌片、3D 溯源旅程、物联设备清单、营销页。
+- 旧账号体系：消费者/农户/员工账号、验证码、DEMO_PASSWORD、SQLite/Argon2 数据层（改为零依赖 JSON 持久化）。
 
-## 部署
+完整删除/保留依据见 [AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)。
 
-GitHub Pages 不能运行 Node 后端。可使用 `platform/Dockerfile` 部署到 CloudBase、Render、Railway 或自己的服务器，步骤见 [platform/DEPLOY_CLOUDBASE.md](platform/DEPLOY_CLOUDBASE.md)。
+## 已知边界
 
-Render：仓库根目录已提供 `render.yaml`，在 Render 选择该仓库的 Blueprint 即可，部署时填写 `DEMO_PASSWORD` 环境变量作为种子账号初始口令。免费实例空闲会休眠，且没有持久化磁盘；需要长期保留数据时请使用带持久卷的云托管或自建服务器。
-
-阿里云：推荐轻量应用服务器或 ECS + Docker，步骤与持久化卷配置见 [platform/DEPLOY_ALIYUN.md](platform/DEPLOY_ALIYUN.md)，根目录也提供了 `docker-compose.yml`。
-
-云托管容器磁盘通常是临时的；需要保留数据时挂载文件存储或改用云数据库。
-
-## 许可与素材
-
-- 自写代码：MIT，见 [LICENSE](LICENSE)。
-- 第三方素材：照片、Three.js、GSAP 等许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- 后台视觉方向参考 VibeFather `e-commerce-admin-dashboard`（CC BY-NC 4.0，非商业）；本仓库不包含其模板目录。
+- 这是课程演示原型：本地确定性工作流与模拟 OpenAI 兼容响应已验证；**真实大模型 API 调用未在本轮实测**。
+- 知识库是关键词检索，不是向量检索；内置评测只有 9 条。
+- 写操作目前只实现客服工单；动作确认绑定匿名会话（`sessionId`），适合演示，不是生产级身份认证。
+- 多智能体为顺序 `delegate`，没有并行编排；无即时流式输出。
+- JSON 状态文件适合单进程演示，不支持多实例并发；部署见 [platform/DEPLOY_ALIYUN.md](platform/DEPLOY_ALIYUN.md)。

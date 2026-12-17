@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Tianyuan Trust
+title Tianyuan Agent Platform
 cd /d "%~dp0platform"
 
 echo.
-echo   Tianyuan Trust - local demo
+echo   Tianyuan Agent Platform - local demo
 echo   Starting server...
 echo.
 

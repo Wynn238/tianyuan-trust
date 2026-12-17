@@ -1,0 +1,2993 @@
+{
+  "farmers": [
+    {
+      "id": "F01",
+      "name": "王秀兰",
+      "type": "B",
+      "org": "砀山县梨源果业合作社",
+      "role": "理事长",
+      "region": {
+        "province": "安徽省",
+        "city": "宿州市",
+        "county": "砀山县",
+        "village": "良梨镇魏寨村"
+      },
+      "joinedAt": "2026-03-04T01:00:00.000Z",
+      "acreage": 68,
+      "certs": [
+        "绿色食品认证",
+        "地理标志使用授权",
+        "承诺达标合格证"
+      ],
+      "story": "种了二十六年梨。合作社带着 43 户把老梨园改成矮化密植，一亩地少打两遍药，糖度反而高了两度。她最常说的一句话是：梨甜不甜，树上说了算，不是嘴上说了算。",
+      "rating": 4.9,
+      "orders": 1862
+    },
+    {
+      "id": "F02",
+      "name": "李长福",
+      "type": "B",
+      "org": "五常市长福家庭农场",
+      "role": "农场主",
+      "region": {
+        "province": "黑龙江省",
+        "city": "哈尔滨市",
+        "county": "五常市",
+        "village": "民乐朝鲜族乡红光村"
+      },
+      "joinedAt": "2026-02-18T01:00:00.000Z",
+      "acreage": 320,
+      "certs": [
+        "有机产品认证",
+        "地理标志使用授权",
+        "承诺达标合格证"
+      ],
+      "story": "稻花香二号只能在积温带里慢慢长。农场把 320 亩分成 9 个地块，每块单独记录插秧、灌溉和收割时间，收割后低温烘干，不靠陈粮拼配。",
+      "rating": 4.8,
+      "orders": 2431
+    },
+    {
+      "id": "F03",
+      "name": "马占海",
+      "type": "D",
+      "org": "盐池县滩羊产业联合社",
+      "role": "理事长",
+      "region": {
+        "province": "宁夏回族自治区",
+        "city": "吴忠市",
+        "county": "盐池县",
+        "village": "花马池镇佟记圈村"
+      },
+      "joinedAt": "2026-01-12T01:00:00.000Z",
+      "acreage": 0,
+      "certs": [
+        "农产品地理标志",
+        "动物检疫合格证明",
+        "地理标志使用授权"
+      ],
+      "story": "联合社替 86 户养羊户统一做耳标、防疫和出栏记录。滩羊吃的是盐碱地里的甘草和苦豆子，出栏周期长，账要算清楚，才敢跟外面讲价。",
+      "rating": 4.7,
+      "orders": 964
+    },
+    {
+      "id": "F04",
+      "name": "陈志强",
+      "type": "C",
+      "org": "徐闻县志强香蕉园",
+      "role": "返乡青年",
+      "region": {
+        "province": "广东省",
+        "city": "湛江市",
+        "county": "徐闻县",
+        "village": "曲界镇愚公楼村"
+      },
+      "joinedAt": "2026-04-22T01:00:00.000Z",
+      "acreage": 45,
+      "certs": [
+        "承诺达标合格证"
+      ],
+      "story": "2024 年从广州回徐闻，接手家里 45 亩蕉园。第一年赶上集中上市，田头价 0.4 元一斤，连工钱都不够。现在他先把批次和成熟度录进系统，再按订单排采收，价格至少能谈到成本线以上。",
+      "rating": 4.6,
+      "orders": 587
+    },
+    {
+      "id": "F05",
+      "name": "周雪",
+      "type": "B",
+      "org": "中宁县雪原枸杞合作社",
+      "role": "理事长",
+      "region": {
+        "province": "宁夏回族自治区",
+        "city": "中卫市",
+        "county": "中宁县",
+        "village": "舟塔乡潘营村"
+      },
+      "joinedAt": "2026-03-30T01:00:00.000Z",
+      "acreage": 120,
+      "certs": [
+        "绿色食品认证",
+        "地理标志使用授权"
+      ],
+      "story": "枸杞最怕两件事：硫熏和掺假。合作社自建了烘干房，每批做二氧化硫和农残检测，报告编号直接印在袋子上，谁都能查。",
+      "rating": 4.8,
+      "orders": 1206
+    },
+    {
+      "id": "F06",
+      "name": "孙立军",
+      "type": "C",
+      "org": "东港市立军草莓农场",
+      "role": "新农人",
+      "region": {
+        "province": "辽宁省",
+        "city": "丹东市",
+        "county": "东港市",
+        "village": "椅圈镇夏家村"
+      },
+      "joinedAt": "2026-05-09T01:00:00.000Z",
+      "acreage": 12,
+      "certs": [
+        "绿色食品认证",
+        "承诺达标合格证"
+      ],
+      "story": "十二亩地、九个棚，靠一双手和一部手机。棚里装了温湿度传感器，手机上能看；采摘前七天停止用药，是他给自己定的死规矩。",
+      "rating": 4.9,
+      "orders": 733
+    },
+    {
+      "id": "F07",
+      "name": "张德海",
+      "type": "D",
+      "org": "高青县黑牛养殖联合社",
+      "role": "理事长",
+      "region": {
+        "province": "山东省",
+        "city": "淄博市",
+        "county": "高青县",
+        "village": "黑里寨镇杨家村"
+      },
+      "joinedAt": "2026-02-02T01:00:00.000Z",
+      "acreage": 0,
+      "certs": [
+        "农产品地理标志",
+        "动物检疫合格证明"
+      ],
+      "story": "黑牛按 28 个月育肥，谷饲 400 天以上。联合社给每头牛建了耳标档案，饲料配方、防疫、出栏体重全部留痕，雪花纹不是靠嘴说的。",
+      "rating": 4.7,
+      "orders": 412
+    },
+    {
+      "id": "F08",
+      "name": "刘建国",
+      "type": "B",
+      "org": "信丰县建国果业家庭农场",
+      "role": "农场主",
+      "region": {
+        "province": "江西省",
+        "city": "赣州市",
+        "county": "信丰县",
+        "village": "安西镇脐橙场"
+      },
+      "joinedAt": "2026-03-16T01:00:00.000Z",
+      "acreage": 210,
+      "certs": [
+        "绿色食品认证",
+        "地理标志使用授权",
+        "承诺达标合格证"
+      ],
+      "story": "脐橙要留树保鲜，采前一个月不灌水，糖酸比才上得来。农场 210 亩分 12 个小区，每区单独采样测糖，达标才采。",
+      "rating": 4.8,
+      "orders": 1547
+    },
+    {
+      "id": "F09",
+      "name": "赵明",
+      "type": "A",
+      "org": "洛川县凤栖镇果农",
+      "role": "果农",
+      "region": {
+        "province": "陕西省",
+        "city": "延安市",
+        "county": "洛川县",
+        "village": "凤栖镇桥西村"
+      },
+      "joinedAt": "2026-11-19T01:00:00.000Z",
+      "acreage": 8,
+      "certs": [
+        "承诺达标合格证"
+      ],
+      "story": "八亩红富士，靠合作社代办入驻。检测报告还没出来，平台先让上架审核卡住，等报告齐了再卖。",
+      "rating": 4.5,
+      "orders": 0
+    }
+  ],
+  "products": [
+    {
+      "id": "P01",
+      "name": "砀山酥梨 · 头茬采摘",
+      "category": "水果",
+      "unit": "5 斤装",
+      "spec": "单果 250—300g · 12 枚",
+      "grade": "一级",
+      "price": 39.9,
+      "originalPrice": 49.9,
+      "organic": false,
+      "greenFood": true,
+      "geoIndication": true,
+      "geo": "砀山酥梨",
+      "farmerId": "F01",
+      "art": "pear",
+      "status": "on",
+      "createdAt": "2026-09-14T01:00:00.000Z",
+      "monthlySales": 3860,
+      "repurchaseRate": 41.2,
+      "ratingAvg": 4.9,
+      "ratingCount": 1284,
+      "summary": "黄河故道沙壤土，昼夜温差大，果肉细脆、石细胞少。采后 24 小时内预冷入库，全程 0—4℃ 冷链发出。",
+      "highlights": [
+        "可溶性固形物 12.8%（地标要求 ≥11%）",
+        "采前 21 天停止用药，间隔期留足 3 倍余量",
+        "一箱一码，扫码可看果园、用药与检测"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "五常稻花香大米 · 当季新米",
+      "category": "粮油",
+      "unit": "5 kg 装",
+      "spec": "真空砖 · 10 小袋",
+      "grade": "有机",
+      "price": 59.9,
+      "originalPrice": 69.9,
+      "organic": true,
+      "greenFood": true,
+      "geoIndication": true,
+      "geo": "五常大米",
+      "farmerId": "F02",
+      "art": "rice",
+      "status": "on",
+      "createdAt": "2026-10-11T01:00:00.000Z",
+      "monthlySales": 5210,
+      "repurchaseRate": 48.6,
+      "ratingAvg": 4.8,
+      "ratingCount": 2107,
+      "summary": "稻花香二号，单一品种、单一地块，不拼配。收割后低温烘干至 15% 水分，当季现磨，米香清甜。",
+      "highlights": [
+        "单一品种单一地块，拒绝陈粮拼配",
+        "水分 15.2%，低于国标 15.5% 上限",
+        "每袋独立溯源码，可查插秧到碾米"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "盐池滩羊 · 羔羊后腿",
+      "category": "肉禽蛋",
+      "unit": "2 斤装",
+      "spec": "整只后腿 · 约 1kg",
+      "grade": "特级",
+      "price": 128,
+      "originalPrice": 148,
+      "organic": false,
+      "greenFood": true,
+      "geoIndication": true,
+      "geo": "盐池滩羊",
+      "farmerId": "F03",
+      "art": "lamb",
+      "status": "on",
+      "createdAt": "2026-11-06T01:00:00.000Z",
+      "monthlySales": 1120,
+      "repurchaseRate": 36.4,
+      "ratingAvg": 4.7,
+      "ratingCount": 486,
+      "summary": "盐碱地放牧，180 天羔羊。屠宰后 4 小时内排酸，全程 -18℃ 冷链，膻味轻、肌间脂肪均匀。",
+      "highlights": [
+        "耳标可查防疫与休药期记录",
+        "检疫合格证明随箱可查",
+        "顺丰冷运，48 小时直达"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "徐闻香蕉 · 自然熟",
+      "category": "水果",
+      "unit": "5 斤装",
+      "spec": "约 3 把 · 青转黄发货",
+      "grade": "一级",
+      "price": 19.9,
+      "originalPrice": 26.9,
+      "organic": false,
+      "greenFood": false,
+      "geoIndication": false,
+      "geo": "",
+      "farmerId": "F04",
+      "art": "banana",
+      "status": "on",
+      "createdAt": "2026-11-19T01:00:00.000Z",
+      "monthlySales": 2240,
+      "repurchaseRate": 28.9,
+      "ratingAvg": 4.5,
+      "ratingCount": 362,
+      "summary": "七成熟采割，路上自然转黄，不加催熟剂。产地直发，把中间三档批发环节的加价让给两头。",
+      "highlights": [
+        "按订单排采收，不做集中上市踩踏",
+        "七成熟采割，到货刚好能吃",
+        "坏果按根赔付，拍照即核"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "中宁枸杞 · 头茬干果",
+      "category": "滋补",
+      "unit": "250g 装",
+      "spec": "特级 · 180 粒/50g",
+      "grade": "特级",
+      "price": 45.9,
+      "originalPrice": 55.9,
+      "organic": false,
+      "greenFood": true,
+      "geoIndication": true,
+      "geo": "中宁枸杞",
+      "farmerId": "F05",
+      "art": "goji",
+      "status": "on",
+      "createdAt": "2026-08-28T01:00:00.000Z",
+      "monthlySales": 1680,
+      "repurchaseRate": 44.1,
+      "ratingAvg": 4.8,
+      "ratingCount": 704,
+      "summary": "头茬夏果，自然晾晒加低温烘干，不硫熏。多糖含量 4.2%，粒大色暗红，入口微甜后味略苦。",
+      "highlights": [
+        "二氧化硫未检出，不熏不染",
+        "每袋带检测报告编号",
+        "头茬果，非秋果掺混"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "丹东九九草莓 · 现摘空运",
+      "category": "水果",
+      "unit": "2 斤装",
+      "spec": "单果 25g+ · 泡沫托装",
+      "grade": "特级",
+      "price": 68,
+      "originalPrice": 78,
+      "organic": false,
+      "greenFood": true,
+      "geoIndication": false,
+      "geo": "",
+      "farmerId": "F06",
+      "art": "strawberry",
+      "status": "on",
+      "createdAt": "2026-11-21T01:00:00.000Z",
+      "monthlySales": 940,
+      "repurchaseRate": 39.5,
+      "ratingAvg": 4.9,
+      "ratingCount": 388,
+      "summary": "九个棚轮采，清晨摘、当日发。棚内温湿度传感器每 30 分钟上传一次，冷链 0—4℃ 直达。",
+      "highlights": [
+        "采前 7 天停止用药，间隔期可查",
+        "棚内温湿度曲线随码可看",
+        "坏果一颗赔一颗，不用寄回"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "高青黑牛 · 眼肉牛排",
+      "category": "肉禽蛋",
+      "unit": "1kg 装",
+      "spec": "原切 4 片 · 2cm 厚",
+      "grade": "特级",
+      "price": 168,
+      "originalPrice": 198,
+      "organic": false,
+      "greenFood": false,
+      "geoIndication": true,
+      "geo": "高青黑牛",
+      "farmerId": "F07",
+      "art": "beef",
+      "status": "on",
+      "createdAt": "2026-11-13T01:00:00.000Z",
+      "monthlySales": 520,
+      "repurchaseRate": 31.8,
+      "ratingAvg": 4.7,
+      "ratingCount": 156,
+      "summary": "谷饲 400 天以上，28 个月出栏。原切不调理，-18℃ 冷链，解冻后不回温。",
+      "highlights": [
+        "耳标档案可查饲料与防疫",
+        "原切非拼接，配料表只有牛肉",
+        "动物检疫合格证明随箱"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "赣南脐橙 · 留树保鲜",
+      "category": "水果",
+      "unit": "5 斤装",
+      "spec": "单果 200—250g · 10 枚",
+      "grade": "一级",
+      "price": 36.9,
+      "originalPrice": 45.9,
+      "organic": false,
+      "greenFood": true,
+      "geoIndication": true,
+      "geo": "赣南脐橙",
+      "farmerId": "F08",
+      "art": "orange",
+      "status": "on",
+      "createdAt": "2026-11-16T01:00:00.000Z",
+      "monthlySales": 4120,
+      "repurchaseRate": 46.3,
+      "ratingAvg": 4.8,
+      "ratingCount": 1620,
+      "summary": "信丰安西镇红壤丘陵，采前控水提糖。可溶性固形物 13.6%，酸度 0.7%，糖酸比 19.4。",
+      "highlights": [
+        "按小区采样测糖，达标才采",
+        "采前一个月控水，不催熟",
+        "一箱一码，可查果园与分选线"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "洛川红富士 · 尝鲜装",
+      "category": "水果",
+      "unit": "5 斤装",
+      "spec": "单果 200g+ · 12 枚",
+      "grade": "一级",
+      "price": 42.9,
+      "originalPrice": 52.9,
+      "organic": false,
+      "greenFood": false,
+      "geoIndication": true,
+      "geo": "洛川苹果",
+      "farmerId": "F09",
+      "art": "apple",
+      "status": "pending",
+      "createdAt": "2026-11-20T01:00:00.000Z",
+      "monthlySales": 0,
+      "repurchaseRate": 0,
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "summary": "黄土高原优生区，昼夜温差 12℃。农户新入驻，检测报告尚未上传，平台暂缓上架。",
+      "highlights": [
+        "待补：农残检测报告",
+        "待补：承诺达标合格证"
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "B01",
+      "productId": "P01",
+      "code": "TY-2026-0912-DS",
+      "plot": "良梨镇 3 号梨园",
+      "area": "12 亩",
+      "plantedAt": "2009-03-12T01:00:00.000Z",
+      "harvestedAt": "2026-09-12T01:00:00.000Z",
+      "qty": 3200,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "一级",
+      "stockQty": 80,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B02",
+      "productId": "P02",
+      "code": "TY-2026-1008-WC",
+      "plot": "民乐乡 4 号田",
+      "area": "86 亩",
+      "plantedAt": "2026-05-18T01:00:00.000Z",
+      "harvestedAt": "2026-10-08T01:00:00.000Z",
+      "qty": 45000,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "有机",
+      "stockQty": 117,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B03",
+      "productId": "P03",
+      "code": "TY-2026-1105-YC",
+      "plot": "花马池 2 号羊舍",
+      "area": "86 户联合",
+      "plantedAt": "2026-05-10T01:00:00.000Z",
+      "harvestedAt": "2026-11-05T01:00:00.000Z",
+      "qty": 320,
+      "unit": "只",
+      "status": "listed",
+      "grade": "特级",
+      "stockQty": 154,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B04",
+      "productId": "P04",
+      "code": "TY-2026-1118-XW",
+      "plot": "曲界镇 7 号蕉园",
+      "area": "18 亩",
+      "plantedAt": "2025-12-02T01:00:00.000Z",
+      "harvestedAt": "2026-11-18T01:00:00.000Z",
+      "qty": 6800,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "一级",
+      "stockQty": 191,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B05",
+      "productId": "P05",
+      "code": "TY-2026-0826-ZN",
+      "plot": "舟塔乡 5 号枸杞地",
+      "area": "32 亩",
+      "plantedAt": "2018-04-06T01:00:00.000Z",
+      "harvestedAt": "2026-08-26T01:00:00.000Z",
+      "qty": 2400,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "特级",
+      "stockQty": 108,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B06",
+      "productId": "P06",
+      "code": "TY-2026-1120-DD",
+      "plot": "椅圈镇 1 号棚",
+      "area": "1.4 亩",
+      "plantedAt": "2026-08-28T01:00:00.000Z",
+      "harvestedAt": "2026-11-20T01:00:00.000Z",
+      "qty": 620,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "特级",
+      "stockQty": 145,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B07",
+      "productId": "P07",
+      "code": "TY-2026-1112-GQ",
+      "plot": "黑里寨 3 区育肥舍",
+      "area": "联合社",
+      "plantedAt": "2024-07-15T01:00:00.000Z",
+      "harvestedAt": "2026-11-12T01:00:00.000Z",
+      "qty": 48,
+      "unit": "头",
+      "status": "listed",
+      "grade": "特级",
+      "stockQty": 182,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B08",
+      "productId": "P08",
+      "code": "TY-2026-1115-GN",
+      "plot": "安西镇 9 号小区",
+      "area": "24 亩",
+      "plantedAt": "2012-03-20T01:00:00.000Z",
+      "harvestedAt": "2026-11-15T01:00:00.000Z",
+      "qty": 9800,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "一级",
+      "stockQty": 99,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B09",
+      "productId": "P01",
+      "code": "TY-2026-0919-DS",
+      "plot": "良梨镇 5 号梨园",
+      "area": "9 亩",
+      "plantedAt": "2011-03-10T01:00:00.000Z",
+      "harvestedAt": "2026-09-19T01:00:00.000Z",
+      "qty": 2600,
+      "unit": "kg",
+      "status": "shipped",
+      "grade": "一级",
+      "stockQty": 136,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B10",
+      "productId": "P02",
+      "code": "TY-2026-1015-WC",
+      "plot": "民乐乡 7 号田",
+      "area": "64 亩",
+      "plantedAt": "2026-05-22T01:00:00.000Z",
+      "harvestedAt": "2026-10-15T01:00:00.000Z",
+      "qty": 38000,
+      "unit": "kg",
+      "status": "listed",
+      "grade": "有机",
+      "stockQty": 173,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B11",
+      "productId": "P06",
+      "code": "TY-2026-1110-DD",
+      "plot": "椅圈镇 3 号棚",
+      "area": "1.2 亩",
+      "plantedAt": "2026-08-20T01:00:00.000Z",
+      "harvestedAt": "2026-11-10T01:00:00.000Z",
+      "qty": 540,
+      "unit": "kg",
+      "status": "shipped",
+      "grade": "特级",
+      "stockQty": 90,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    },
+    {
+      "id": "B12",
+      "productId": "P08",
+      "code": "TY-2026-1102-GN",
+      "plot": "安西镇 12 号小区",
+      "area": "18 亩",
+      "plantedAt": "2013-03-18T01:00:00.000Z",
+      "harvestedAt": "2026-11-02T01:00:00.000Z",
+      "qty": 7200,
+      "unit": "kg",
+      "status": "shipped",
+      "grade": "一级",
+      "stockQty": 127,
+      "soldQty": 0,
+      "stockSource": "seed-demo"
+    }
+  ],
+  "records": [
+    {
+      "id": "R001",
+      "batchId": "B01",
+      "type": "prune",
+      "at": "2026-03-06T02:00:00.000Z",
+      "title": "冬季修剪与清园",
+      "detail": "完成 12 亩梨园整形修剪，剪除病枝 46 株，清园后全园喷施 3 波美度石硫合剂一次。",
+      "operator": "王秀兰",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "作业面积",
+          "value": "12 亩"
+        },
+        {
+          "label": "参与人数",
+          "value": "5 人"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a10cce76dc64b604b176c6e9772f98eab12aa0542ca70f0fb2ec2679c39ab636",
+      "tx": "0xa10cce76dc64b604",
+      "height": 4
+    },
+    {
+      "id": "R002",
+      "batchId": "B01",
+      "type": "fertilize",
+      "at": "2026-04-12T01:00:00.000Z",
+      "title": "花前追肥",
+      "detail": "施用腐熟羊粪有机肥 800kg/亩，配施复合肥（15-15-15）40kg/亩，沟施后覆土浇水。",
+      "operator": "王秀兰",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "有机肥批号",
+          "value": "YF-2026-0311"
+        },
+        {
+          "label": "用量",
+          "value": "800kg/亩"
+        }
+      ],
+      "prevHash": "a10cce76dc64b604b176c6e9772f98eab12aa0542ca70f0fb2ec2679c39ab636",
+      "hash": "69d71b77a58f38a2ec2d718d5788f54429171ca101a171e366640cfc11b80c2e",
+      "tx": "0x69d71b77a58f38a2",
+      "height": 7
+    },
+    {
+      "id": "R003",
+      "batchId": "B01",
+      "type": "pesticide",
+      "at": "2026-05-23T00:00:00.000Z",
+      "title": "蚜虫防治用药",
+      "detail": "10% 吡虫啉可湿性粉剂 20g/亩兑水 30kg 喷雾，重点喷叶背。安全间隔期 14 天。",
+      "operator": "王秀兰",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20095123"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "14 天"
+        },
+        {
+          "label": "用量",
+          "value": "20g/亩"
+        }
+      ],
+      "prevHash": "69d71b77a58f38a2ec2d718d5788f54429171ca101a171e366640cfc11b80c2e",
+      "hash": "36970df0a627ad1c2771f8f9cd4057f27b9ddd1cae2f7a86d52ee6f9f1f7fda3",
+      "tx": "0x36970df0a627ad1c",
+      "height": 12
+    },
+    {
+      "id": "R004",
+      "batchId": "B01",
+      "type": "irrigate",
+      "at": "2026-06-17T23:00:00.000Z",
+      "title": "膨果期灌溉",
+      "detail": "滴灌 2 次，每次 6 小时，土壤含水率维持在 65% 上下。",
+      "operator": "王秀兰",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "土壤含水率",
+          "value": "64.8%"
+        },
+        {
+          "label": "灌溉量",
+          "value": "18m³/亩"
+        }
+      ],
+      "prevHash": "36970df0a627ad1c2771f8f9cd4057f27b9ddd1cae2f7a86d52ee6f9f1f7fda3",
+      "hash": "6aeeb12bdfc72cf8b53d18973b7369e471a7173b39d04581a4a8f6380684524d",
+      "tx": "0x6aeeb12bdfc72cf8",
+      "height": 16
+    },
+    {
+      "id": "R005",
+      "batchId": "B01",
+      "type": "pesticide",
+      "at": "2026-08-20T01:00:00.000Z",
+      "title": "梨小食心虫防治",
+      "detail": "20% 氯虫苯甲酰胺悬浮剂 10ml/亩，配合性诱捕器 8 个/亩。安全间隔期 21 天，采前 23 天完成用药。",
+      "operator": "王秀兰",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20183456"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "21 天"
+        },
+        {
+          "label": "距采收",
+          "value": "23 天"
+        }
+      ],
+      "prevHash": "6aeeb12bdfc72cf8b53d18973b7369e471a7173b39d04581a4a8f6380684524d",
+      "hash": "fba42e55dc2c7856e5a08fa27398eabd10b6f68160cec5ca45a4303dc3c34ef7",
+      "tx": "0xfba42e55dc2c7856",
+      "height": 24
+    },
+    {
+      "id": "R006",
+      "batchId": "B01",
+      "type": "harvest",
+      "at": "2026-09-11T22:00:00.000Z",
+      "title": "分批采收",
+      "detail": "清晨采收，单果人工套袋，采后 2 小时内运至预冷库，预冷至 2℃。",
+      "operator": "王秀兰",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采收量",
+          "value": "3200kg"
+        },
+        {
+          "label": "糖度抽检",
+          "value": "12.8 Brix"
+        },
+        {
+          "label": "预冷温度",
+          "value": "2.1℃"
+        }
+      ],
+      "prevHash": "fba42e55dc2c7856e5a08fa27398eabd10b6f68160cec5ca45a4303dc3c34ef7",
+      "hash": "ca9207e8f933147e3e54bcf43adabf3d6785ff61eff525523b8fb9d5bdf65d31",
+      "tx": "0xca9207e8f933147e",
+      "height": 30
+    },
+    {
+      "id": "R007",
+      "batchId": "B01",
+      "type": "process",
+      "at": "2026-09-13T02:00:00.000Z",
+      "title": "分选与包装",
+      "detail": "按单果重分为 250—300g 等级，剔除碰伤果 62 个，泡沫托加纸箱包装 640 箱。",
+      "operator": "梨源合作社分选线",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "分选线编号",
+          "value": "FX-02"
+        },
+        {
+          "label": "合格率",
+          "value": "96.4%"
+        }
+      ],
+      "prevHash": "ca9207e8f933147e3e54bcf43adabf3d6785ff61eff525523b8fb9d5bdf65d31",
+      "hash": "b40c107826733ec147efb23629b3cd3bfd6226bd3a3b67e65b3a53cda667aa7b",
+      "tx": "0xb40c107826733ec1",
+      "height": 31
+    },
+    {
+      "id": "R008",
+      "batchId": "B01",
+      "type": "store",
+      "at": "2026-09-13T07:00:00.000Z",
+      "title": "入库冷藏",
+      "detail": "进入 0—4℃ 冷库 C-03，库温记录仪每 30 分钟上传一次。",
+      "operator": "梨源合作社冷库",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "库温",
+          "value": "2.4℃"
+        },
+        {
+          "label": "库位",
+          "value": "C-03-12"
+        }
+      ],
+      "prevHash": "b40c107826733ec147efb23629b3cd3bfd6226bd3a3b67e65b3a53cda667aa7b",
+      "hash": "9da58cabc0d1fdf4565a24f8bbb6ba03e3ea494c992c38bae32dc082a87334df",
+      "tx": "0x9da58cabc0d1fdf4",
+      "height": 32
+    },
+    {
+      "id": "R009",
+      "batchId": "B02",
+      "type": "sow",
+      "at": "2026-05-17T23:00:00.000Z",
+      "title": "机械插秧",
+      "detail": "稻花香二号秧苗，行距 30cm、株距 14cm，机插 86 亩，缺苗率 2.1%。",
+      "operator": "李长福",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "品种",
+          "value": "稻花香二号"
+        },
+        {
+          "label": "积温带",
+          "value": "第一积温带"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7f9409c764d44b6e67e548954e0a769051ed7b3d082738dcf27e3d6658c0959c",
+      "tx": "0x7f9409c764d44b6e",
+      "height": 10
+    },
+    {
+      "id": "R010",
+      "batchId": "B02",
+      "type": "fertilize",
+      "at": "2026-06-05T00:00:00.000Z",
+      "title": "返青分蘖肥",
+      "detail": "施用水稻专用复合肥 12kg/亩，配合硅肥 5kg/亩，无人机撒施。",
+      "operator": "李长福",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "作业机号",
+          "value": "UAV-03"
+        },
+        {
+          "label": "用量",
+          "value": "12kg/亩"
+        }
+      ],
+      "prevHash": "7f9409c764d44b6e67e548954e0a769051ed7b3d082738dcf27e3d6658c0959c",
+      "hash": "125e9fe8e33c12d858e77ef5a901538d40a2efee66e4a4b0d7d2eb1dc198c8ca",
+      "tx": "0x125e9fe8e33c12d8",
+      "height": 13
+    },
+    {
+      "id": "R011",
+      "batchId": "B02",
+      "type": "pesticide",
+      "at": "2026-07-02T08:00:00.000Z",
+      "title": "稻瘟病预防",
+      "detail": "75% 三环唑可湿性粉剂 30g/亩，无人机飞防，安全间隔期 21 天。",
+      "operator": "李长福",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20081234"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "21 天"
+        }
+      ],
+      "prevHash": "125e9fe8e33c12d858e77ef5a901538d40a2efee66e4a4b0d7d2eb1dc198c8ca",
+      "hash": "dc0831bcf2164c15c224452b3cdabb60554f7e4df64b8088c087a02b3f3e9d72",
+      "tx": "0xdc0831bcf2164c15",
+      "height": 19
+    },
+    {
+      "id": "R012",
+      "batchId": "B02",
+      "type": "irrigate",
+      "at": "2026-07-27T22:00:00.000Z",
+      "title": "浅水灌溉与晒田",
+      "detail": "灌浆期浅水勤灌，8 月 5 日起晒田 7 天，控制无效分蘖。",
+      "operator": "李长福",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "水位",
+          "value": "3cm"
+        },
+        {
+          "label": "晒田天数",
+          "value": "7 天"
+        }
+      ],
+      "prevHash": "dc0831bcf2164c15c224452b3cdabb60554f7e4df64b8088c087a02b3f3e9d72",
+      "hash": "78627c942466b3e8dcdf57256049ac9496966ee1ade3407043380768a62b7576",
+      "tx": "0x78627c942466b3e8",
+      "height": 21
+    },
+    {
+      "id": "R013",
+      "batchId": "B02",
+      "type": "harvest",
+      "at": "2026-10-08T01:00:00.000Z",
+      "title": "机械收割",
+      "detail": "联合收割机作业，留茬 15cm，损失率 2.4%，湿谷含水率 19.6%。",
+      "operator": "李长福",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "收割机编号",
+          "value": "H-2026-08"
+        },
+        {
+          "label": "产量",
+          "value": "45120kg"
+        }
+      ],
+      "prevHash": "78627c942466b3e8dcdf57256049ac9496966ee1ade3407043380768a62b7576",
+      "hash": "62d251d70b435a9f2b68c84013349e844d5bab03f4cd291d56dad779a537c82b",
+      "tx": "0x62d251d70b435a9f",
+      "height": 36
+    },
+    {
+      "id": "R014",
+      "batchId": "B02",
+      "type": "process",
+      "at": "2026-10-10T02:00:00.000Z",
+      "title": "低温烘干与碾米",
+      "detail": "45℃ 低温循环烘干至水分 15.2%，静置 7 天后碾米，出米率 68.4%。",
+      "operator": "长福家庭农场加工间",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "烘干温度",
+          "value": "45℃"
+        },
+        {
+          "label": "出米率",
+          "value": "68.4%"
+        }
+      ],
+      "prevHash": "62d251d70b435a9f2b68c84013349e844d5bab03f4cd291d56dad779a537c82b",
+      "hash": "90d150b7df1d38084a5d00e6b3f16b4877437dfd4d1e3d4033f32871a7b850d0",
+      "tx": "0x90d150b7df1d3808",
+      "height": 38
+    },
+    {
+      "id": "R015",
+      "batchId": "B02",
+      "type": "store",
+      "at": "2026-10-18T00:00:00.000Z",
+      "title": "恒温仓储",
+      "detail": "15℃ 恒温库储存，避光防潮，每月抽检水分与脂肪酸值。",
+      "operator": "长福家庭农场",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "库温",
+          "value": "15.2℃"
+        },
+        {
+          "label": "库位",
+          "value": "WH-B-07"
+        }
+      ],
+      "prevHash": "90d150b7df1d38084a5d00e6b3f16b4877437dfd4d1e3d4033f32871a7b850d0",
+      "hash": "4697dafd5e9031df4470c6c558c561d6346c98a44276bc96058e429cf0193442",
+      "tx": "0x4697dafd5e9031df",
+      "height": 40
+    },
+    {
+      "id": "R016",
+      "batchId": "B03",
+      "type": "sow",
+      "at": "2026-05-10T00:00:00.000Z",
+      "title": "羔羊入栏建档",
+      "detail": "86 户联合社羔羊统一佩戴电子耳标，建档 320 只，记录出生日期与母羊编号。",
+      "operator": "马占海",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "耳标数",
+          "value": "320 枚"
+        },
+        {
+          "label": "关联农户",
+          "value": "86 户"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3b57faf2bc8411864a27cefcf7f91fd8f6020c92d0b7382a218eff1d519723c6",
+      "tx": "0x3b57faf2bc841186",
+      "height": 9
+    },
+    {
+      "id": "R017",
+      "batchId": "B03",
+      "type": "fertilize",
+      "at": "2026-07-14T23:00:00.000Z",
+      "title": "放牧与补饲",
+      "detail": "盐碱地放牧 6 小时/日，补饲苜蓿干草与玉米青贮，日增重 210g。",
+      "operator": "马占海",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "日增重",
+          "value": "210g"
+        },
+        {
+          "label": "补饲配方",
+          "value": "苜蓿 40% + 青贮 60%"
+        }
+      ],
+      "prevHash": "3b57faf2bc8411864a27cefcf7f91fd8f6020c92d0b7382a218eff1d519723c6",
+      "hash": "dd01bd60278603424f1be22e99371d7f73379dd6b70d8fe056cebae17915cc6f",
+      "tx": "0xdd01bd6027860342",
+      "height": 20
+    },
+    {
+      "id": "R018",
+      "batchId": "B03",
+      "type": "pesticide",
+      "at": "2026-09-28T01:00:00.000Z",
+      "title": "秋季防疫与驱虫",
+      "detail": "注射小反刍兽疫疫苗，伊维菌素驱虫，休药期 28 天，10 月 26 日后方可出栏。",
+      "operator": "盐池县动物疫控中心",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "疫苗批号",
+          "value": "PPR-2026-0921"
+        },
+        {
+          "label": "休药期",
+          "value": "28 天"
+        }
+      ],
+      "prevHash": "dd01bd60278603424f1be22e99371d7f73379dd6b70d8fe056cebae17915cc6f",
+      "hash": "69185e8d46737cc58359c0a981f2c742b907251b7b5bd761d2081b39684b6ea0",
+      "tx": "0x69185e8d46737cc5",
+      "height": 35
+    },
+    {
+      "id": "R019",
+      "batchId": "B03",
+      "type": "harvest",
+      "at": "2026-11-04T21:00:00.000Z",
+      "title": "集中出栏与检疫",
+      "detail": "出栏 320 只，逐只查验耳标与休药期，产地检疫合格，出具检疫证明。",
+      "operator": "盐池县动物卫生监督所",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "检疫证号",
+          "value": "宁动检字 2026-1105"
+        },
+        {
+          "label": "出栏均重",
+          "value": "38.6kg"
+        }
+      ],
+      "prevHash": "69185e8d46737cc58359c0a981f2c742b907251b7b5bd761d2081b39684b6ea0",
+      "hash": "b41eaa45ad3a036bbbb77450c5ab10ee6a6c88fdc14fdf93b5589ad95f3baf3c",
+      "tx": "0xb41eaa45ad3a036b",
+      "height": 44
+    },
+    {
+      "id": "R020",
+      "batchId": "B03",
+      "type": "process",
+      "at": "2026-11-05T03:00:00.000Z",
+      "title": "定点屠宰与排酸",
+      "detail": "定点屠宰场屠宰，4 小时内进入 0—4℃ 排酸间，排酸 24 小时。",
+      "operator": "盐池滩羊定点屠宰场",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "屠宰场备案号",
+          "value": "NX-YC-003"
+        },
+        {
+          "label": "排酸时长",
+          "value": "24h"
+        }
+      ],
+      "prevHash": "b41eaa45ad3a036bbbb77450c5ab10ee6a6c88fdc14fdf93b5589ad95f3baf3c",
+      "hash": "eeecbc2541b010d60819db35306152fa920663eb1b1ca7831628d2928249f356",
+      "tx": "0xeeecbc2541b010d6",
+      "height": 45
+    },
+    {
+      "id": "R021",
+      "batchId": "B03",
+      "type": "store",
+      "at": "2026-11-06T01:00:00.000Z",
+      "title": "分割与冷冻入库",
+      "detail": "分割为后腿、前腿、羊排等 6 个部位，-18℃ 冷冻入库。",
+      "operator": "联合社冷链仓",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "库温",
+          "value": "-18.4℃"
+        },
+        {
+          "label": "分割损耗",
+          "value": "4.1%"
+        }
+      ],
+      "prevHash": "eeecbc2541b010d60819db35306152fa920663eb1b1ca7831628d2928249f356",
+      "hash": "27212da3d963bf5085330a2ff683baeb3278228d4087497a0ca778da6d2fe628",
+      "tx": "0x27212da3d963bf50",
+      "height": 46
+    },
+    {
+      "id": "R022",
+      "batchId": "B04",
+      "type": "sow",
+      "at": "2025-12-02T00:00:00.000Z",
+      "title": "组培苗定植",
+      "detail": "巴西蕉组培苗定植 18 亩，株距 2.2m×2.0m，定植 3600 株。",
+      "operator": "陈志强",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "品种",
+          "value": "巴西蕉"
+        },
+        {
+          "label": "定植密度",
+          "value": "120 株/亩"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f7c6176333887cb040bbd2ff069a92f27ac9c3ae4168dd35c8d2a828023ec1a1",
+      "tx": "0xf7c6176333887cb0",
+      "height": 2
+    },
+    {
+      "id": "R023",
+      "batchId": "B04",
+      "type": "fertilize",
+      "at": "2026-03-18T01:00:00.000Z",
+      "title": "苗期追肥",
+      "detail": "水肥一体化，高氮水溶肥 5kg/亩，每 10 天一次，共 4 次。",
+      "operator": "陈志强",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "EC 值",
+          "value": "1.8 mS/cm"
+        },
+        {
+          "label": "用量",
+          "value": "5kg/亩"
+        }
+      ],
+      "prevHash": "f7c6176333887cb040bbd2ff069a92f27ac9c3ae4168dd35c8d2a828023ec1a1",
+      "hash": "b25962f1b4531ba76b5995a091bf12bc64c3305b4140ccf538062fe99854af5c",
+      "tx": "0xb25962f1b4531ba7",
+      "height": 5
+    },
+    {
+      "id": "R024",
+      "batchId": "B04",
+      "type": "pesticide",
+      "at": "2026-06-22T00:00:00.000Z",
+      "title": "叶斑病防治",
+      "detail": "25% 丙环唑乳油 1500 倍液喷雾，重点喷新叶，安全间隔期 28 天。",
+      "operator": "陈志强",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20111234"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "28 天"
+        }
+      ],
+      "prevHash": "b25962f1b4531ba76b5995a091bf12bc64c3305b4140ccf538062fe99854af5c",
+      "hash": "2a5b4cc221249ce94f07551ef38e05c46e4230a6293a9e3cb93c948e19052bc5",
+      "tx": "0x2a5b4cc221249ce9",
+      "height": 17
+    },
+    {
+      "id": "R025",
+      "batchId": "B04",
+      "type": "irrigate",
+      "at": "2026-09-09T23:00:00.000Z",
+      "title": "滴灌与排水",
+      "detail": "雨季清沟排水，旱期滴灌 4 小时/次，土壤含水率 70%。",
+      "operator": "陈志强",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "土壤含水率",
+          "value": "71.2%"
+        },
+        {
+          "label": "排水沟",
+          "value": "已疏通 1.2km"
+        }
+      ],
+      "prevHash": "2a5b4cc221249ce94f07551ef38e05c46e4230a6293a9e3cb93c948e19052bc5",
+      "hash": "e5a0c025e2a107639291119b36458b4cfc34855d10a569e1194bd3b7d93a4ad6",
+      "tx": "0xe5a0c025e2a10763",
+      "height": 29
+    },
+    {
+      "id": "R026",
+      "batchId": "B04",
+      "type": "harvest",
+      "at": "2026-11-17T22:00:00.000Z",
+      "title": "七成熟采割",
+      "detail": "按订单分批采割，七成熟（果指饱满度 75%），采后立即分把装箱。",
+      "operator": "陈志强",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采收量",
+          "value": "6800kg"
+        },
+        {
+          "label": "成熟度",
+          "value": "7 成"
+        }
+      ],
+      "prevHash": "e5a0c025e2a107639291119b36458b4cfc34855d10a569e1194bd3b7d93a4ad6",
+      "hash": "154c844445c844ed823f6ca6eba40f8f68e4e8d81fd0dcb16313ae55e3cd70b1",
+      "tx": "0x154c844445c844ed",
+      "height": 53
+    },
+    {
+      "id": "R027",
+      "batchId": "B04",
+      "type": "process",
+      "at": "2026-11-18T02:00:00.000Z",
+      "title": "清洗分把与预冷",
+      "detail": "清水清洗、去除蕉指损伤，按 3 把/袋分装，14℃ 预冷 6 小时。",
+      "operator": "志强香蕉园",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "预冷温度",
+          "value": "14.2℃"
+        },
+        {
+          "label": "损耗率",
+          "value": "3.6%"
+        }
+      ],
+      "prevHash": "154c844445c844ed823f6ca6eba40f8f68e4e8d81fd0dcb16313ae55e3cd70b1",
+      "hash": "5e48d5c8d40d849d1df587b52da2ba3d30b584d0311e27532cf7490676a51d88",
+      "tx": "0x5e48d5c8d40d849d",
+      "height": 54
+    },
+    {
+      "id": "R028",
+      "batchId": "B05",
+      "type": "prune",
+      "at": "2026-03-22T01:00:00.000Z",
+      "title": "春季修剪",
+      "detail": "剪除病弱枝、徒长枝，保留结果枝 3.2 万条/亩。",
+      "operator": "周雪",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "修剪方式",
+          "value": "人工整形"
+        },
+        {
+          "label": "留枝量",
+          "value": "3.2 万条/亩"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a6e83c30091ea02af043163d5f916f6cec69509fff5561d585076ece572d6563",
+      "tx": "0xa6e83c30091ea02a",
+      "height": 6
+    },
+    {
+      "id": "R029",
+      "batchId": "B05",
+      "type": "fertilize",
+      "at": "2026-04-28T00:00:00.000Z",
+      "title": "萌芽肥",
+      "detail": "施用腐熟羊粪 1.2 吨/亩 + 枸杞专用肥 30kg/亩，沟施。",
+      "operator": "周雪",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "有机肥批号",
+          "value": "YF-2026-0412"
+        },
+        {
+          "label": "用量",
+          "value": "1.2 吨/亩"
+        }
+      ],
+      "prevHash": "a6e83c30091ea02af043163d5f916f6cec69509fff5561d585076ece572d6563",
+      "hash": "bf304159face4128f74bca7966a876d9bb40240fd73d7932376a3829c3256a08",
+      "tx": "0xbf304159face4128",
+      "height": 8
+    },
+    {
+      "id": "R030",
+      "batchId": "B05",
+      "type": "pesticide",
+      "at": "2026-06-14T23:00:00.000Z",
+      "title": "蚜虫与木虱防治",
+      "detail": "0.5% 苦参碱水剂 800 倍液，生物农药，安全间隔期 7 天。",
+      "operator": "周雪",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20172345"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "7 天"
+        }
+      ],
+      "prevHash": "bf304159face4128f74bca7966a876d9bb40240fd73d7932376a3829c3256a08",
+      "hash": "f02b92d0fecd433d601ab79e676b8351821df6a53ab9e9bf13d6ce8865983d10",
+      "tx": "0xf02b92d0fecd433d",
+      "height": 15
+    },
+    {
+      "id": "R031",
+      "batchId": "B05",
+      "type": "harvest",
+      "at": "2026-08-25T22:00:00.000Z",
+      "title": "头茬夏果采摘",
+      "detail": "人工采摘头茬果，当日摊晾，避免堆沤发热。",
+      "operator": "周雪",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采摘量",
+          "value": "2400kg"
+        },
+        {
+          "label": "果实等级",
+          "value": "特级 180 粒/50g"
+        }
+      ],
+      "prevHash": "f02b92d0fecd433d601ab79e676b8351821df6a53ab9e9bf13d6ce8865983d10",
+      "hash": "0e56aa2a2f9984bf94dbc0fc3cbca574c148aaaf06a20a90caddf7e273f37b7d",
+      "tx": "0x0e56aa2a2f9984bf",
+      "height": 25
+    },
+    {
+      "id": "R032",
+      "batchId": "B05",
+      "type": "process",
+      "at": "2026-08-27T01:00:00.000Z",
+      "title": "低温烘干与色选",
+      "detail": "45℃ 热风烘干 26 小时，水分 12.8%，色选剔除霉变粒，无硫熏。",
+      "operator": "雪原合作社烘干房",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "烘干温度",
+          "value": "45℃"
+        },
+        {
+          "label": "水分",
+          "value": "12.8%"
+        }
+      ],
+      "prevHash": "0e56aa2a2f9984bf94dbc0fc3cbca574c148aaaf06a20a90caddf7e273f37b7d",
+      "hash": "890582309b68d0b483e82cb2c3e0d8f491d72d3d1a9ed80420adb757df614041",
+      "tx": "0x890582309b68d0b4",
+      "height": 26
+    },
+    {
+      "id": "R033",
+      "batchId": "B06",
+      "type": "sow",
+      "at": "2026-08-28T00:00:00.000Z",
+      "title": "草莓苗定植",
+      "detail": "红颜品种定植 1.4 亩，采用高架基质栽培，滴灌带铺设完成。",
+      "operator": "孙立军",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "品种",
+          "value": "红颜"
+        },
+        {
+          "label": "定植数",
+          "value": "9800 株"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0ee885b44db2380b2009904e307d3e7af4e12d615430c7c157ccc6e68e88ed2a",
+      "tx": "0x0ee885b44db2380b",
+      "height": 27
+    },
+    {
+      "id": "R034",
+      "batchId": "B06",
+      "type": "fertilize",
+      "at": "2026-09-20T01:00:00.000Z",
+      "title": "花前追肥",
+      "detail": "平衡型水溶肥 3kg/亩，配施腐殖酸 2L/亩，滴灌施入。",
+      "operator": "孙立军",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "EC 值",
+          "value": "1.4 mS/cm"
+        },
+        {
+          "label": "用量",
+          "value": "3kg/亩"
+        }
+      ],
+      "prevHash": "0ee885b44db2380b2009904e307d3e7af4e12d615430c7c157ccc6e68e88ed2a",
+      "hash": "be1df9a45dcaea547db438b729015e0c5796b858e34630911a26ea90aabec6b9",
+      "tx": "0xbe1df9a45dcaea54",
+      "height": 34
+    },
+    {
+      "id": "R035",
+      "batchId": "B06",
+      "type": "pesticide",
+      "at": "2026-11-16T07:00:00.000Z",
+      "title": "灰霉病应急防治",
+      "detail": "40% 嘧霉胺悬浮剂 800 倍液喷雾，安全间隔期 7 天。",
+      "operator": "孙立军",
+      "method": "voice",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20154321"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "7 天"
+        }
+      ],
+      "prevHash": "be1df9a45dcaea547db438b729015e0c5796b858e34630911a26ea90aabec6b9",
+      "hash": "d6e4d5fab2d09f0e6da08d7018df4c3e58eb9f944fba96a6317bbccd2c89e6a8",
+      "tx": "0xd6e4d5fab2d09f0e",
+      "height": 52
+    },
+    {
+      "id": "R036",
+      "batchId": "B06",
+      "type": "harvest",
+      "at": "2026-11-19T22:00:00.000Z",
+      "title": "清晨采摘",
+      "detail": "清晨采果 620kg，单果 25g 以上，采后 1 小时内进入 2℃ 冷库。",
+      "operator": "孙立军",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采收量",
+          "value": "620kg"
+        },
+        {
+          "label": "采后温度",
+          "value": "2.2℃"
+        }
+      ],
+      "prevHash": "d6e4d5fab2d09f0e6da08d7018df4c3e58eb9f944fba96a6317bbccd2c89e6a8",
+      "hash": "a1b71eb576701e332678dc13694828ccc4e1e2aec326e8b695e5db13dd600e5f",
+      "tx": "0xa1b71eb576701e33",
+      "height": 55
+    },
+    {
+      "id": "R037",
+      "batchId": "B06",
+      "type": "store",
+      "at": "2026-11-20T00:00:00.000Z",
+      "title": "冷库预冷",
+      "detail": "0—4℃ 冷库预冷 4 小时，装泡沫托加冰袋发运。",
+      "operator": "立军草莓农场",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "库温",
+          "value": "2.6℃"
+        },
+        {
+          "label": "预冷时长",
+          "value": "4h"
+        }
+      ],
+      "prevHash": "a1b71eb576701e332678dc13694828ccc4e1e2aec326e8b695e5db13dd600e5f",
+      "hash": "10d930c39879e0e0d526ff7de24790e58a8b461bc67c36cd917be3dac49a9d0d",
+      "tx": "0x10d930c39879e0e0",
+      "height": 56
+    },
+    {
+      "id": "R038",
+      "batchId": "B07",
+      "type": "sow",
+      "at": "2024-07-15T01:00:00.000Z",
+      "title": "犊牛入栏建档",
+      "detail": "渤海黑牛杂交犊牛入栏 48 头，佩戴耳标，建立个体档案。",
+      "operator": "张德海",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "入栏数",
+          "value": "48 头"
+        },
+        {
+          "label": "耳标数",
+          "value": "48 枚"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1000f8666148151fe5aec1da0dc3f2afd3b92e11a9b24bf620d9800d6d07f683",
+      "tx": "0x1000f8666148151f",
+      "height": 1
+    },
+    {
+      "id": "R039",
+      "batchId": "B07",
+      "type": "fertilize",
+      "at": "2026-06-30T00:00:00.000Z",
+      "title": "谷饲育肥",
+      "detail": "玉米、豆粕、麸皮配方谷饲，日喂 2 次，日增重 1.35kg。",
+      "operator": "张德海",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "日增重",
+          "value": "1.35kg"
+        },
+        {
+          "label": "谷饲天数",
+          "value": "400 天以上"
+        }
+      ],
+      "prevHash": "1000f8666148151fe5aec1da0dc3f2afd3b92e11a9b24bf620d9800d6d07f683",
+      "hash": "20876601b1d1448c3467ee927ada107c3fd18157439fe69d171e021eafdd8dee",
+      "tx": "0x20876601b1d1448c",
+      "height": 18
+    },
+    {
+      "id": "R040",
+      "batchId": "B07",
+      "type": "pesticide",
+      "at": "2026-08-12T01:00:00.000Z",
+      "title": "口蹄疫免疫",
+      "detail": "注射口蹄疫 O 型灭活疫苗，休药期 21 天。",
+      "operator": "高青县动物疫控中心",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "疫苗批号",
+          "value": "FMD-2026-0805"
+        },
+        {
+          "label": "休药期",
+          "value": "21 天"
+        }
+      ],
+      "prevHash": "20876601b1d1448c3467ee927ada107c3fd18157439fe69d171e021eafdd8dee",
+      "hash": "946f750c94cf7e0b266c72146ad7d895db1f5c6ce314f4841aa23ad0222c84ff",
+      "tx": "0x946f750c94cf7e0b",
+      "height": 23
+    },
+    {
+      "id": "R041",
+      "batchId": "B07",
+      "type": "harvest",
+      "at": "2026-11-11T21:00:00.000Z",
+      "title": "出栏与检疫",
+      "detail": "出栏 48 头，平均活重 620kg，产地检疫合格。",
+      "operator": "高青县动物卫生监督所",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "检疫证号",
+          "value": "鲁动检字 2026-1112"
+        },
+        {
+          "label": "均重",
+          "value": "620kg"
+        }
+      ],
+      "prevHash": "946f750c94cf7e0b266c72146ad7d895db1f5c6ce314f4841aa23ad0222c84ff",
+      "hash": "b964edee98a8a988791a7ee404beb74e6717df8ddde89685793dfd623815b8a9",
+      "tx": "0xb964edee98a8a988",
+      "height": 48
+    },
+    {
+      "id": "R042",
+      "batchId": "B07",
+      "type": "process",
+      "at": "2026-11-12T04:00:00.000Z",
+      "title": "屠宰分割与排酸",
+      "detail": "定点屠宰，72 小时排酸，分割为眼肉、西冷等部位。",
+      "operator": "高青黑牛屠宰场",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "排酸时长",
+          "value": "72h"
+        },
+        {
+          "label": "出肉率",
+          "value": "58.2%"
+        }
+      ],
+      "prevHash": "b964edee98a8a988791a7ee404beb74e6717df8ddde89685793dfd623815b8a9",
+      "hash": "399084f5350b8bb1606e6599315e4973ca1b9c51425414bf71cdbed93a11607c",
+      "tx": "0x399084f5350b8bb1",
+      "height": 49
+    },
+    {
+      "id": "R043",
+      "batchId": "B08",
+      "type": "prune",
+      "at": "2026-02-26T01:00:00.000Z",
+      "title": "春剪与清园",
+      "detail": "剪除病枝、交叉枝，清园后喷施石硫合剂。",
+      "operator": "刘建国",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "修剪株数",
+          "value": "1320 株"
+        },
+        {
+          "label": "清园面积",
+          "value": "24 亩"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dfb0077d71ba6333e0cce39985ab0dbb7e2c7d469f1780ba6eefc710e34eaba4",
+      "tx": "0xdfb0077d71ba6333",
+      "height": 3
+    },
+    {
+      "id": "R044",
+      "batchId": "B08",
+      "type": "fertilize",
+      "at": "2026-06-08T00:00:00.000Z",
+      "title": "壮果肥",
+      "detail": "施用脐橙专用复合肥 1.2kg/株，配合钙镁磷肥。",
+      "operator": "刘建国",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "肥料批号",
+          "value": "FL-2026-0528"
+        },
+        {
+          "label": "用量",
+          "value": "1.2kg/株"
+        }
+      ],
+      "prevHash": "dfb0077d71ba6333e0cce39985ab0dbb7e2c7d469f1780ba6eefc710e34eaba4",
+      "hash": "47df9af88c3357e4b97d8f8132bfaad0c0558585e7484a3a28eba6cb2140202e",
+      "tx": "0x47df9af88c3357e4",
+      "height": 14
+    },
+    {
+      "id": "R045",
+      "batchId": "B08",
+      "type": "pesticide",
+      "at": "2026-08-29T23:00:00.000Z",
+      "title": "红蜘蛛防治",
+      "detail": "24% 螺螨酯悬浮剂 4000 倍液，安全间隔期 30 天。",
+      "operator": "刘建国",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20167890"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "30 天"
+        }
+      ],
+      "prevHash": "47df9af88c3357e4b97d8f8132bfaad0c0558585e7484a3a28eba6cb2140202e",
+      "hash": "bc938036a82a7e53b63bb72e7afb1b587609f2e54b36868b3dcc8453f41d5dd9",
+      "tx": "0xbc938036a82a7e53",
+      "height": 28
+    },
+    {
+      "id": "R046",
+      "batchId": "B08",
+      "type": "irrigate",
+      "at": "2026-10-09T23:00:00.000Z",
+      "title": "采前控水",
+      "detail": "采前 35 天停止灌溉，提高糖酸比，土壤含水率降至 55%。",
+      "operator": "刘建国",
+      "method": "iot",
+      "evidence": [
+        {
+          "label": "土壤含水率",
+          "value": "54.6%"
+        },
+        {
+          "label": "控水天数",
+          "value": "35 天"
+        }
+      ],
+      "prevHash": "bc938036a82a7e53b63bb72e7afb1b587609f2e54b36868b3dcc8453f41d5dd9",
+      "hash": "9ddef99372ec1725baa12902035e45084db1ca9554e274b69617815bb96d2160",
+      "tx": "0x9ddef99372ec1725",
+      "height": 37
+    },
+    {
+      "id": "R047",
+      "batchId": "B08",
+      "type": "harvest",
+      "at": "2026-11-14T23:00:00.000Z",
+      "title": "分小区采收",
+      "detail": "9 号小区采样测糖 13.6 Brix，达标后采收，单果剪蒂。",
+      "operator": "刘建国",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "糖度",
+          "value": "13.6 Brix"
+        },
+        {
+          "label": "采收量",
+          "value": "9800kg"
+        }
+      ],
+      "prevHash": "9ddef99372ec1725baa12902035e45084db1ca9554e274b69617815bb96d2160",
+      "hash": "2dd3582346cda5b75f3b95587c05e784fa02a9a265847e76243f3446edb54d77",
+      "tx": "0x2dd3582346cda5b7",
+      "height": 50
+    },
+    {
+      "id": "R048",
+      "batchId": "B08",
+      "type": "process",
+      "at": "2026-11-15T05:00:00.000Z",
+      "title": "清洗分选与打蜡",
+      "detail": "清洗、烘干、按果径分选，不添加保鲜剂，单果贴溯源码。",
+      "operator": "建国果业分选线",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "分选线",
+          "value": "FX-05"
+        },
+        {
+          "label": "果径",
+          "value": "75—80mm"
+        }
+      ],
+      "prevHash": "2dd3582346cda5b75f3b95587c05e784fa02a9a265847e76243f3446edb54d77",
+      "hash": "16657233455c18fa38b69ad1c03e8cd857c4a014037a1c7a7f8baf1b5ada27bb",
+      "tx": "0x16657233455c18fa",
+      "height": 51
+    },
+    {
+      "id": "R049",
+      "batchId": "B09",
+      "type": "pesticide",
+      "at": "2026-07-28T01:00:00.000Z",
+      "title": "梨木虱防治",
+      "detail": "22.4% 螺虫乙酯悬浮剂 4000 倍液，安全间隔期 21 天。",
+      "operator": "王秀兰",
+      "method": "scan",
+      "evidence": [
+        {
+          "label": "农药登记证",
+          "value": "PD20140987"
+        },
+        {
+          "label": "安全间隔期",
+          "value": "21 天"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "24b0e3b8d0d5205ff10298efe6a5a285c38459df63b0fc077ec8ee8c9681299a",
+      "tx": "0x24b0e3b8d0d5205f",
+      "height": 22
+    },
+    {
+      "id": "R050",
+      "batchId": "B09",
+      "type": "harvest",
+      "at": "2026-09-18T22:00:00.000Z",
+      "title": "采收",
+      "detail": "采收 2600kg，预冷后入冷库。",
+      "operator": "王秀兰",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采收量",
+          "value": "2600kg"
+        },
+        {
+          "label": "糖度",
+          "value": "12.4 Brix"
+        }
+      ],
+      "prevHash": "24b0e3b8d0d5205ff10298efe6a5a285c38459df63b0fc077ec8ee8c9681299a",
+      "hash": "458e7f16cdef1f18b4d6699f149a9489b094a6074cc0667ec9dcc80b2d1d8670",
+      "tx": "0x458e7f16cdef1f18",
+      "height": 33
+    },
+    {
+      "id": "R051",
+      "batchId": "B10",
+      "type": "sow",
+      "at": "2026-05-21T23:00:00.000Z",
+      "title": "插秧",
+      "detail": "7 号田机插 64 亩，品种稻花香二号。",
+      "operator": "李长福",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "面积",
+          "value": "64 亩"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "631e7dc3487408803a028009931aabc0cbc081335869f59ee99a0f02fa1c0f35",
+      "tx": "0x631e7dc348740880",
+      "height": 11
+    },
+    {
+      "id": "R052",
+      "batchId": "B10",
+      "type": "harvest",
+      "at": "2026-10-15T01:00:00.000Z",
+      "title": "收割",
+      "detail": "收割 37900kg，含水率 20.1%。",
+      "operator": "李长福",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "产量",
+          "value": "37900kg"
+        }
+      ],
+      "prevHash": "631e7dc3487408803a028009931aabc0cbc081335869f59ee99a0f02fa1c0f35",
+      "hash": "daec10b3f18b6e707fd2f6064e26b37fea8ec96a3e2ba9b9884cc803dfa3709b",
+      "tx": "0xdaec10b3f18b6e70",
+      "height": 39
+    },
+    {
+      "id": "R053",
+      "batchId": "B11",
+      "type": "pesticide",
+      "at": "2026-10-20T02:00:00.000Z",
+      "title": "白粉病防治",
+      "detail": "25% 乙嘧酚悬浮剂 1000 倍液，安全间隔期 7 天。",
+      "operator": "孙立军",
+      "method": "voice",
+      "evidence": [
+        {
+          "label": "安全间隔期",
+          "value": "7 天"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8fe89569fdeb9257e7bb1580864e4df25f963fdf59a90c8e72978413c627ac21",
+      "tx": "0x8fe89569fdeb9257",
+      "height": 41
+    },
+    {
+      "id": "R054",
+      "batchId": "B11",
+      "type": "harvest",
+      "at": "2026-11-09T22:00:00.000Z",
+      "title": "采摘",
+      "detail": "采摘 540kg，当日发运。",
+      "operator": "孙立军",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "采收量",
+          "value": "540kg"
+        }
+      ],
+      "prevHash": "8fe89569fdeb9257e7bb1580864e4df25f963fdf59a90c8e72978413c627ac21",
+      "hash": "1911baa9a4d7232b3692addf7c44886072fc3c2e523916820f1b42bdb6601ee4",
+      "tx": "0x1911baa9a4d7232b",
+      "height": 47
+    },
+    {
+      "id": "R055",
+      "batchId": "B12",
+      "type": "harvest",
+      "at": "2026-11-01T23:00:00.000Z",
+      "title": "采收",
+      "detail": "12 号小区采收 7200kg，糖度 13.2 Brix。",
+      "operator": "刘建国",
+      "method": "manual",
+      "evidence": [
+        {
+          "label": "糖度",
+          "value": "13.2 Brix"
+        }
+      ],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2c9ec18f67d4038eade0f500d9b7f1d9cdef1284693abd7e01347c37478af5f3",
+      "tx": "0x2c9ec18f67d4038e",
+      "height": 42
+    },
+    {
+      "id": "R056",
+      "batchId": "B12",
+      "type": "process",
+      "at": "2026-11-02T06:00:00.000Z",
+      "title": "分选包装",
+      "detail": "分选 7200kg，合格率 94.8%。",
+      "operator": "建国果业分选线",
+      "method": "api",
+      "evidence": [
+        {
+          "label": "合格率",
+          "value": "94.8%"
+        }
+      ],
+      "prevHash": "2c9ec18f67d4038eade0f500d9b7f1d9cdef1284693abd7e01347c37478af5f3",
+      "hash": "203f1122f74f32f81b5365a1f6b77754bd60f6db436e01c674006a3e7f587e69",
+      "tx": "0x203f1122f74f32f8",
+      "height": 43
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "batchId": "B01",
+      "lab": "安徽省农产品质量安全检测中心",
+      "reportNo": "AH-NJ-2026-0918-0421",
+      "at": "2026-09-16T02:00:00.000Z",
+      "conclusion": "所检项目符合 GB 2763—2021 及 GB 2762—2022 限量要求",
+      "items": [
+        {
+          "name": "毒死蜱",
+          "value": "未检出",
+          "limit": "0.01",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 0
+        },
+        {
+          "name": "吡虫啉",
+          "value": "0.08",
+          "limit": "0.5",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 16
+        },
+        {
+          "name": "氯虫苯甲酰胺",
+          "value": "0.03",
+          "limit": "0.5",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 6
+        },
+        {
+          "name": "铅",
+          "value": "0.02",
+          "limit": "0.1",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 20
+        },
+        {
+          "name": "镉",
+          "value": "0.003",
+          "limit": "0.05",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 6
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "batchId": "B02",
+      "lab": "黑龙江省农产品质量安全检验检测中心",
+      "reportNo": "HLJ-NJ-2026-1012-0088",
+      "at": "2026-10-12T01:00:00.000Z",
+      "conclusion": "所检项目符合 GB 2763—2021、GB 2761—2017 限量要求",
+      "items": [
+        {
+          "name": "三环唑",
+          "value": "0.11",
+          "limit": "0.5",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 22
+        },
+        {
+          "name": "铅",
+          "value": "0.05",
+          "limit": "0.2",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 25
+        },
+        {
+          "name": "镉",
+          "value": "0.01",
+          "limit": "0.2",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 5
+        },
+        {
+          "name": "黄曲霉毒素 B1",
+          "value": "2.1",
+          "limit": "10",
+          "unit": "μg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 21
+        },
+        {
+          "name": "水分",
+          "value": "15.2",
+          "limit": "15.5",
+          "unit": "%",
+          "pass": true,
+          "safety": false,
+          "ratio": 98
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "batchId": "B03",
+      "lab": "宁夏回族自治区动物卫生监督所",
+      "reportNo": "NX-DW-2026-1105-0113",
+      "at": "2026-11-05T01:00:00.000Z",
+      "conclusion": "兽药残留与禁用物质均未检出，检疫合格",
+      "items": [
+        {
+          "name": "恩诺沙星",
+          "value": "未检出",
+          "limit": "100",
+          "unit": "μg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 0
+        },
+        {
+          "name": "克伦特罗",
+          "value": "未检出",
+          "limit": "不得检出",
+          "unit": "μg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 0
+        },
+        {
+          "name": "磺胺类",
+          "value": "未检出",
+          "limit": "100",
+          "unit": "μg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 0
+        },
+        {
+          "name": "铅",
+          "value": "0.01",
+          "limit": "0.2",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 5
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "batchId": "B06",
+      "lab": "辽宁省农产品质量安全检测中心",
+      "reportNo": "LN-NJ-2026-1121-0307",
+      "at": "2026-11-21T02:00:00.000Z",
+      "conclusion": "所检项目合格；另发现采前用药间隔期不足，已触发平台预警",
+      "items": [
+        {
+          "name": "嘧霉胺",
+          "value": "0.76",
+          "limit": "1.0",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 76
+        },
+        {
+          "name": "铅",
+          "value": "0.01",
+          "limit": "0.1",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 10
+        },
+        {
+          "name": "镉",
+          "value": "0.002",
+          "limit": "0.05",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 4
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "batchId": "B05",
+      "lab": "宁夏回族自治区食品检测研究院",
+      "reportNo": "NX-SP-2026-0829-0156",
+      "at": "2026-08-29T01:00:00.000Z",
+      "conclusion": "二氧化硫未检出，农药残留符合限量要求",
+      "items": [
+        {
+          "name": "二氧化硫",
+          "value": "未检出",
+          "limit": "0.05",
+          "unit": "g/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 0
+        },
+        {
+          "name": "啶虫脒",
+          "value": "0.04",
+          "limit": "2.0",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 2
+        },
+        {
+          "name": "铅",
+          "value": "0.03",
+          "limit": "0.2",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 15
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "batchId": "B08",
+      "lab": "江西省农产品质量安全检测中心",
+      "reportNo": "JX-NJ-2026-1116-0198",
+      "at": "2026-11-16T01:00:00.000Z",
+      "conclusion": "所检项目符合限量要求",
+      "items": [
+        {
+          "name": "螺螨酯",
+          "value": "0.02",
+          "limit": "0.5",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 4
+        },
+        {
+          "name": "铅",
+          "value": "0.01",
+          "limit": "0.1",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 10
+        },
+        {
+          "name": "镉",
+          "value": "0.004",
+          "limit": "0.05",
+          "unit": "mg/kg",
+          "pass": true,
+          "safety": true,
+          "ratio": 8
+        }
+      ]
+    }
+  ],
+  "shipments": [
+    {
+      "id": "S01",
+      "orderId": "O01",
+      "batchId": "B01",
+      "carrier": "顺丰冷运",
+      "waybill": "SF7382016459",
+      "from": "安徽砀山",
+      "to": "上海徐汇",
+      "promisedAt": "2026-11-22T10:00:00.000Z",
+      "deliveredAt": "2026-11-21T07:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-20T10:00:00.000Z",
+          "place": "砀山冷库 C-03 出库",
+          "temp": 2.4,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-20T15:00:00.000Z",
+          "place": "徐州中转场",
+          "temp": 4.1,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-20T22:00:00.000Z",
+          "place": "南京分拨中心",
+          "temp": 12.8,
+          "status": "warn"
+        },
+        {
+          "at": "2026-11-21T03:00:00.000Z",
+          "place": "上海徐汇营业点",
+          "temp": 5.2,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-21T07:00:00.000Z",
+          "place": "已签收",
+          "temp": 5.6,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "orderId": "O02",
+      "batchId": "B02",
+      "carrier": "京东冷链",
+      "waybill": "JD9920137745",
+      "from": "黑龙江五常",
+      "to": "杭州西湖",
+      "promisedAt": "2026-11-25T10:00:00.000Z",
+      "deliveredAt": null,
+      "checkpoints": [
+        {
+          "at": "2026-11-23T01:00:00.000Z",
+          "place": "五常恒温仓出库",
+          "temp": 15.1,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-23T19:00:00.000Z",
+          "place": "沈阳分拨中心",
+          "temp": 14.6,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-24T14:00:00.000Z",
+          "place": "杭州转运中心",
+          "temp": 15.3,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "orderId": "O03",
+      "batchId": "B06",
+      "carrier": "顺丰冷运",
+      "waybill": "SF7391180226",
+      "from": "辽宁东港",
+      "to": "南京鼓楼",
+      "promisedAt": "2026-11-24T10:00:00.000Z",
+      "deliveredAt": "2026-11-24T06:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-23T06:00:00.000Z",
+          "place": "东港冷库出库",
+          "temp": 2.2,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-23T18:00:00.000Z",
+          "place": "大连中转场",
+          "temp": 3.6,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-24T06:00:00.000Z",
+          "place": "已签收",
+          "temp": 5.1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "orderId": "O04",
+      "batchId": "B03",
+      "carrier": "顺丰冷运",
+      "waybill": "SF7386602187",
+      "from": "宁夏盐池",
+      "to": "北京朝阳",
+      "promisedAt": "2026-11-17T10:00:00.000Z",
+      "deliveredAt": "2026-11-17T04:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-15T08:00:00.000Z",
+          "place": "盐池冷链仓出库",
+          "temp": -18.2,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-16T00:00:00.000Z",
+          "place": "银川中转场",
+          "temp": -17.6,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-17T04:00:00.000Z",
+          "place": "已签收",
+          "temp": -12.1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "orderId": "O06",
+      "batchId": "B05",
+      "carrier": "中通快递",
+      "waybill": "ZT7712093355",
+      "from": "宁夏中宁",
+      "to": "广州天河",
+      "promisedAt": "2026-11-12T10:00:00.000Z",
+      "deliveredAt": "2026-11-12T02:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-09T07:00:00.000Z",
+          "place": "中宁发货仓",
+          "temp": 22.4,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-12T02:00:00.000Z",
+          "place": "已签收",
+          "temp": 23.1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "orderId": "O08",
+      "batchId": "B04",
+      "carrier": "圆通速递",
+      "waybill": "YT6602917741",
+      "from": "广东徐闻",
+      "to": "武汉洪山",
+      "promisedAt": "2026-11-23T10:00:00.000Z",
+      "deliveredAt": "2026-11-23T03:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-21T10:00:00.000Z",
+          "place": "徐闻发货仓",
+          "temp": 14.6,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-22T12:00:00.000Z",
+          "place": "广州转运中心",
+          "temp": 15.2,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-23T03:00:00.000Z",
+          "place": "已签收",
+          "temp": 16.4,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "orderId": "O09",
+      "batchId": "B02",
+      "carrier": "京东冷链",
+      "waybill": "JD9918230117",
+      "from": "黑龙江五常",
+      "to": "苏州工业园",
+      "promisedAt": "2026-11-08T10:00:00.000Z",
+      "deliveredAt": "2026-11-07T08:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-05T10:00:00.000Z",
+          "place": "五常恒温仓出库",
+          "temp": 15,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-07T08:00:00.000Z",
+          "place": "已签收",
+          "temp": 16.2,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "orderId": "O10",
+      "batchId": "B09",
+      "carrier": "顺丰冷运",
+      "waybill": "SF7384491023",
+      "from": "安徽砀山",
+      "to": "合肥蜀山",
+      "promisedAt": "2026-11-14T10:00:00.000Z",
+      "deliveredAt": "2026-11-13T10:00:00.000Z",
+      "checkpoints": [
+        {
+          "at": "2026-11-12T12:00:00.000Z",
+          "place": "砀山冷库出库",
+          "temp": 2.6,
+          "status": "ok"
+        },
+        {
+          "at": "2026-11-13T10:00:00.000Z",
+          "place": "已签收",
+          "temp": 6.1,
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "O01",
+      "no": "DD2026112001",
+      "productId": "P01",
+      "batchId": "B01",
+      "qty": 2,
+      "unitPrice": 39.9,
+      "amount": 79.8,
+      "status": "delivered",
+      "createdAt": "2026-11-20T02:00:00.000Z",
+      "shipmentId": "S01",
+      "afterSale": null,
+      "review": null
+    },
+    {
+      "id": "O02",
+      "no": "DD2026112202",
+      "productId": "P02",
+      "batchId": "B02",
+      "qty": 1,
+      "unitPrice": 59.9,
+      "amount": 59.9,
+      "status": "shipping",
+      "createdAt": "2026-11-22T06:00:00.000Z",
+      "shipmentId": "S02"
+    },
+    {
+      "id": "O03",
+      "no": "DD2026112303",
+      "productId": "P06",
+      "batchId": "B06",
+      "qty": 1,
+      "unitPrice": 68,
+      "amount": 68,
+      "status": "aftersale",
+      "createdAt": "2026-11-23T01:00:00.000Z",
+      "shipmentId": "S03",
+      "afterSale": {
+        "type": "bad",
+        "note": "收到时下层 6 颗压伤出水",
+        "photos": 2,
+        "autoResult": "通过，按颗赔付 34.00 元",
+        "amount": 34,
+        "at": "2026-11-24T02:00:00.000Z",
+        "status": "approved"
+      },
+      "review": null
+    },
+    {
+      "id": "O04",
+      "no": "DD2026111504",
+      "productId": "P03",
+      "batchId": "B03",
+      "qty": 1,
+      "unitPrice": 128,
+      "amount": 128,
+      "status": "done",
+      "createdAt": "2026-11-15T03:00:00.000Z",
+      "shipmentId": "S04",
+      "review": {
+        "rating": 5,
+        "text": "羊腿没有膻味，检疫证明和溯源码都在箱子里，扫了能看到防疫记录，放心。",
+        "at": "2026-11-18T12:00:00.000Z",
+        "user": "陈先生",
+        "tags": [
+          "新鲜",
+          "溯源码清晰"
+        ]
+      }
+    },
+    {
+      "id": "O05",
+      "no": "DD2026112405",
+      "productId": "P08",
+      "batchId": "B08",
+      "qty": 1,
+      "unitPrice": 36.9,
+      "amount": 36.9,
+      "status": "paid",
+      "createdAt": "2026-11-24T11:00:00.000Z",
+      "shipmentId": null
+    },
+    {
+      "id": "O06",
+      "no": "DD2026110906",
+      "productId": "P05",
+      "batchId": "B05",
+      "qty": 2,
+      "unitPrice": 45.9,
+      "amount": 91.8,
+      "status": "done",
+      "createdAt": "2026-11-09T00:00:00.000Z",
+      "shipmentId": "S05",
+      "review": {
+        "rating": 5,
+        "text": "粒大、不酸，泡水颜色是淡黄色不是红色，没有硫熏的味道。检测报告编号能在公众号查到。",
+        "at": "2026-11-12T01:00:00.000Z",
+        "user": "赵女士",
+        "tags": [
+          "无硫",
+          "颗粒饱满"
+        ]
+      }
+    },
+    {
+      "id": "O07",
+      "no": "DD2026112507",
+      "productId": "P07",
+      "batchId": "B07",
+      "qty": 1,
+      "unitPrice": 168,
+      "amount": 168,
+      "status": "packing",
+      "createdAt": "2026-11-25T01:00:00.000Z",
+      "shipmentId": null
+    },
+    {
+      "id": "O08",
+      "no": "DD2026112108",
+      "productId": "P04",
+      "batchId": "B04",
+      "qty": 3,
+      "unitPrice": 19.9,
+      "amount": 59.7,
+      "status": "done",
+      "createdAt": "2026-11-21T08:00:00.000Z",
+      "shipmentId": "S06",
+      "review": {
+        "rating": 4,
+        "text": "到货有点青，放了两天刚好。价格比超市便宜三块多，就是箱子有点软。",
+        "at": "2026-11-23T10:00:00.000Z",
+        "user": "刘女士",
+        "tags": [
+          "价格实惠"
+        ]
+      }
+    },
+    {
+      "id": "O09",
+      "no": "DD2026110509",
+      "productId": "P02",
+      "batchId": "B02",
+      "qty": 2,
+      "unitPrice": 59.9,
+      "amount": 119.8,
+      "status": "done",
+      "createdAt": "2026-11-05T02:00:00.000Z",
+      "shipmentId": "S07",
+      "review": {
+        "rating": 5,
+        "text": "米粒完整，煮粥有一层米油。扫码能看到 4 号田的插秧和收割时间，不是拼配米。",
+        "at": "2026-11-08T02:00:00.000Z",
+        "user": "郑先生",
+        "tags": [
+          "米香浓",
+          "单一品种"
+        ]
+      }
+    },
+    {
+      "id": "O10",
+      "no": "DD20261112010",
+      "productId": "P01",
+      "batchId": "B09",
+      "qty": 1,
+      "unitPrice": 39.9,
+      "amount": 39.9,
+      "status": "done",
+      "createdAt": "2026-11-12T04:00:00.000Z",
+      "shipmentId": "S08",
+      "review": {
+        "rating": 4,
+        "text": "梨很脆，水分足。个头比图片小一点，但甜度没问题。",
+        "at": "2026-11-15T01:00:00.000Z",
+        "user": "何女士",
+        "tags": [
+          "脆甜"
+        ]
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "id": "A01",
+      "level": "high",
+      "type": "冷链超温",
+      "status": "open",
+      "at": "2026-11-20T22:00:00.000Z",
+      "title": "订单 DD2026112001 运输途中超温 46 分钟",
+      "batchId": "B01",
+      "detail": "南京分拨中心记录 12.8℃，超出砀山酥梨 0—8℃ 温区上限，持续 46 分钟。建议对该单用户主动补偿并复检。"
+    },
+    {
+      "id": "A02",
+      "level": "high",
+      "type": "间隔期不足",
+      "status": "open",
+      "at": "2026-11-20T00:00:00.000Z",
+      "title": "批次 TY-2026-1120-DD 施药距采收仅 4 天",
+      "batchId": "B06",
+      "detail": "嘧霉胺安全间隔期 7 天，实际间隔 4 天。检测值 0.76mg/kg（限值 1.0），虽合格但存在合规风险，建议暂缓发货并复检。"
+    },
+    {
+      "id": "A03",
+      "level": "mid",
+      "type": "扫码异常",
+      "status": "open",
+      "at": "2026-11-23T13:00:00.000Z",
+      "title": "溯源码 TY-2026-0912-DS 1 小时内被扫 87 次",
+      "batchId": "B01",
+      "detail": "同一溯源码在上海、郑州、成都三地累计扫码 87 次，超出正常复核频次，疑似标签被复制，建议核验经销商。"
+    },
+    {
+      "id": "A04",
+      "level": "low",
+      "type": "资料待补",
+      "status": "open",
+      "at": "2026-11-20T02:00:00.000Z",
+      "title": "商品「洛川红富士」缺少检测报告",
+      "batchId": null,
+      "detail": "新入驻农户赵明的商品待审，农残检测报告与合格证未上传，按规则不可上架。"
+    }
+  ],
+  "kb": [
+    {
+      "id": "KB01",
+      "title": "溯源码与扫码结果的正确读法",
+      "tags": [
+        "溯源",
+        "扫码"
+      ],
+      "content": "一物一码中的“码”对应一个采收批次，而不是单独一颗果实。扫码后可看到地块、农事、检测、冷链四类记录。记录按时间排序，每条都带操作人、方式（物联网自动采集/扫码/语音/人工）和链上哈希。若某个环节缺失，页面会明确标注“该环节未上传记录”，不会用默认值填充。"
+    },
+    {
+      "id": "KB02",
+      "title": "“未检出”是什么意思",
+      "tags": [
+        "检测",
+        "农残"
+      ],
+      "content": "“未检出”指检测值低于方法检出限，不等于绝对为零。以毒死蜱为例，方法检出限 0.01mg/kg，检测结果低于该值即记为未检出。国标 GB 2763—2021 对不同作物的限量不同，判断合格与否要看“检测值/限量值”的比值，而不是是否有数值。"
+    },
+    {
+      "id": "KB03",
+      "title": "安全间隔期与休药期规则",
+      "tags": [
+        "农事",
+        "合规"
+      ],
+      "content": "安全间隔期指最后一次施药到采收的最短间隔，叶菜一般 7—14 天，果树 14—30 天，具体以农药标签为准。畜禽使用兽药后有休药期，猪禽一般 7—28 天，牛羊更长。平台在记录用药时必须选择农药登记证号，系统按标签间隔期自动校验采收日期，间隔不足会触发预警并暂缓发货。"
+    },
+    {
+      "id": "KB04",
+      "title": "生鲜坏果的赔付规则",
+      "tags": [
+        "售后",
+        "赔付"
+      ],
+      "content": "签收 24 小时内拍照上传，系统按坏果比例自动核赔：坏果率 5% 以下补 5 元无门槛券；5%—20% 按比例退款；20% 以上全额退款且无需寄回。叶菜、浆果、草莓按颗/按把计赔。冷链超温导致的腐坏，平台先行赔付，再向承运方追偿。"
+    },
+    {
+      "id": "KB05",
+      "title": "冷链温区与超温处理",
+      "tags": [
+        "冷链",
+        "物流"
+      ],
+      "content": "浆果与叶菜 0—4℃，热带水果 12—15℃，冷冻肉品 -18℃ 以下，大米等粮油 15℃ 恒温避光。运输途中每 30 分钟记录一次温度，连续两次超出温区即判超温。超温订单自动进入售后绿色通道，同时通知发货方复检。"
+    },
+    {
+      "id": "KB06",
+      "title": "平台佣金与结算周期",
+      "tags": [
+        "结算",
+        "商业模式"
+      ],
+      "content": "平台按成交额收取 3% 服务费，首年优惠至 1.5%，无入驻费与年费。订单签收且售后期（7 天）结束后 T+1 结算至合作社账户，合作社按成员交售量二次分账。检测、赋码、冷链等成本在结算单中逐项列明，农户可核对每一笔扣费。"
+    },
+    {
+      "id": "KB07",
+      "title": "地理标志使用的合规边界",
+      "tags": [
+        "地标",
+        "合规"
+      ],
+      "content": "地理标志产品须在授权名录内，使用专用标志须经持有人许可。平台要求上传地理标志使用授权书与产地证明，并按批次记录产地范围。未获授权的商品不得在标题、主图使用地理标志名称，违规将被下架并计入信用记录。"
+    },
+    {
+      "id": "KB08",
+      "title": "农户数据归属与授权",
+      "tags": [
+        "数据",
+        "隐私"
+      ],
+      "content": "农事记录归农户所有，平台在授权范围内使用。上链只写哈希与关键节点凭证，不上传身份证、银行卡、精确住址。消费者扫码只看到村级产地与农事记录，看不到农户手机号与详细地址。农户可在农户端导出自己的全部数据。"
+    },
+    {
+      "id": "KB09",
+      "title": "助农真实性如何核验",
+      "tags": [
+        "助农",
+        "治理"
+      ],
+      "content": "平台对“助农”标签实行三查：查主体（是否建档立卡农户或合作社成员）、查交易（订单资金是否结算到农户账户）、查数据（是否有连续农事记录）。虚假助农宣传一经查实，取消标签并公示。消费者可在商品页查看农户故事与结算凭证摘要。"
+    },
+    {
+      "id": "KB10",
+      "title": "退款与运费承担",
+      "tags": [
+        "售后"
+      ],
+      "content": "质量问题（腐坏、缺斤少两、与描述不符）由商家承担来回运费并全额退款；非质量问题（不喜欢、买多了）在生鲜品类不支持无理由退货，但可申请部分补偿。定制、预售类商品在发货前可随时取消。"
+    },
+    {
+      "id": "KB11",
+      "title": "预订与预售的履约保障",
+      "tags": [
+        "交易"
+      ],
+      "content": "预售商品须标注预计发货时间，逾期未发货系统自动赔付订单金额 5% 的违约金。预售期间价格下调，按低价结算。产地受灾导致无法履约的，平台协助改期或全额退款。"
+    },
+    {
+      "id": "KB12",
+      "title": "区块链存证能证明什么",
+      "tags": [
+        "区块链",
+        "存证"
+      ],
+      "content": "存证能证明“这条记录在某时刻之后没有被修改”，不能证明“记录内容在录入时就是真的”。因此平台要求关键节点由物联网设备自动采集，人工录入的记录必须带照片或扫码凭证，并接受抽检。链上哈希可用交易哈希在链浏览器复核。"
+    },
+    {
+      "id": "KB13",
+      "title": "智能体回答的能力边界",
+      "tags": [
+        "智能体"
+      ],
+      "content": "智能体只基于平台内的批次档案、检测报告、规则库回答，不提供疾病诊断、保健功效或投资建议。遇到功效类问题会明确说明无法判断并建议咨询专业人士。回答末尾附引用来源，便于核对。"
+    },
+    {
+      "id": "KB14",
+      "title": "合作社代农户操作的规范",
+      "tags": [
+        "入驻",
+        "合作社"
+      ],
+      "content": "合作社可代为注册与录入，但须取得农户书面授权，并在系统中标注“代办人”。代录记录同样需要照片或语音凭证。农户可随时在手机上查看、纠正或撤回授权。平台按代办笔数向合作社支付服务补贴，不向农户收费。"
+    }
+  ],
+  "breakdown": {
+    "P01": [
+      {
+        "label": "地头收购价",
+        "amount": 18.35
+      },
+      {
+        "label": "分选与包装",
+        "amount": 3.99
+      },
+      {
+        "label": "冷链与干线物流",
+        "amount": 7.98
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 9.58
+      }
+    ],
+    "P02": [
+      {
+        "label": "地头收购价",
+        "amount": 31.15
+      },
+      {
+        "label": "烘干与碾米",
+        "amount": 7.19
+      },
+      {
+        "label": "包装与物流",
+        "amount": 9.58
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 11.98
+      }
+    ],
+    "P03": [
+      {
+        "label": "活羊收购价",
+        "amount": 74.24
+      },
+      {
+        "label": "屠宰分割",
+        "amount": 12.8
+      },
+      {
+        "label": "冷链物流",
+        "amount": 19.2
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 21.76
+      }
+    ],
+    "P04": [
+      {
+        "label": "地头收购价",
+        "amount": 8.36
+      },
+      {
+        "label": "催熟与分把",
+        "amount": 1.59
+      },
+      {
+        "label": "物流与包装",
+        "amount": 5.57
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 4.38
+      }
+    ],
+    "P05": [
+      {
+        "label": "地头收购价",
+        "amount": 20.66
+      },
+      {
+        "label": "烘干与筛选",
+        "amount": 6.43
+      },
+      {
+        "label": "包装与物流",
+        "amount": 8.72
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 10.09
+      }
+    ],
+    "P06": [
+      {
+        "label": "地头收购价",
+        "amount": 37.4
+      },
+      {
+        "label": "分选与泡沫托",
+        "amount": 6.8
+      },
+      {
+        "label": "空运冷链",
+        "amount": 12.24
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 11.56
+      }
+    ],
+    "P07": [
+      {
+        "label": "活牛收购价",
+        "amount": 100.8
+      },
+      {
+        "label": "屠宰分割与排酸",
+        "amount": 20.16
+      },
+      {
+        "label": "冷链物流",
+        "amount": 21.84
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 25.2
+      }
+    ],
+    "P08": [
+      {
+        "label": "地头收购价",
+        "amount": 18.45
+      },
+      {
+        "label": "分选与包装",
+        "amount": 3.69
+      },
+      {
+        "label": "物流",
+        "amount": 7.38
+      },
+      {
+        "label": "平台服务费（3%）",
+        "amount": 7.38
+      }
+    ]
+  }
+}

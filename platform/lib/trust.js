@@ -1,7 +1,7 @@
 'use strict';
 /**
  * 可信度与背书
- * 设计口径见 SPEC.md 第 3.4 节；本实现为其简化版，仅用于课程演示。
+ * 设计口径见 AGENT_PLATFORM.md；本实现为其简化版，仅用于课程演示。
  *
  * 政府角色按“申农链”的思路处理：平台不设政府操作界面，
  * 政府的参与体现为“既有监管系统产生的凭证 + 政务节点签名”，
@@ -156,7 +156,7 @@ function of(batch, product, records, tests, chainOk) {
   };
 }
 
-/** 农户端列表用的摘要 */
+/** 批次列表用的摘要 */
 function summary(batch, product, records, tests, chainOk) {
   const t = of(batch, product, records, tests, chainOk);
   return {
