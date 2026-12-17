@@ -122,6 +122,14 @@ platform/
 
 ## 7. 工作台前端（`/agent.html`）
 
+角色首页入口：`public/js/role-ai.js` + `public/assets/role-ai.css` 在三个角色首页首屏渲染显眼的深绿色 AI 智能体卡片：
+
+- 消费者首页 `/`：消费者助手，示例问句（用药/检测/冷链），CTA「进入消费者智能体」；
+- 农户工作台 `/farmer.html`：农户经营助手（文案/用药/检测），CTA「打开农户经营助手」；
+- 员工后台 `/admin.html`：按登录员工 `staffRole` 切换「平台运营助手/审核助手/质检助手/客服助手/财务助手/产地运营助手/系统管理员助手」标题与说明，共用可用的示例问句。
+
+卡片里的示例链接形如 `/agent.html?ask=这箱梨打过几次药&code=TY-2026-0912-DS`；`public/js/agent.js` 的 `maybeAutoAsk()` 读取 `ask`/`code` 查询参数，选中批次、预填并自动提问，因此从角色首页一步进入对应任务。
+
 工作台仍是原农业平台的三大能力页签：
 
 - **溯源问答**：按批次对话，回答显示执行链路、引用来源、置信度；待确认动作有按钮；
@@ -145,7 +153,8 @@ platform/
    - 模型输出含禁用功效表述 → 护栏拦截并回退工作流（首条步骤「护栏拦截」）；
    - 编排者 `delegate(trace)` → 子智能体 `trace_query` → 汇总：步骤 agents 含 `trace, orchestrator`，tools 含 `delegate, trace_query`。
 6. 主页面 `/` 返回 200；消费者登录、`POST /api/agent/ask`（这箱梨打过几次药）返回 `intent=pesticide, mode=workflow, citations=3`；智能体工作台 `/agent.html` 返回 200。
-7. 本轮未调用真实大模型提供方 API，Agent Loop 以模拟 OpenAI 兼容响应验证。
+7. 角色首页入口：无头 Edge 截图确认消费者首页首屏出现深绿色「消费者助手」卡片；用农户账号（13900000001）和客服员工账号（13700000003）会话检查 `/farmer.html`、`/admin.html` 均出现 `.rai` 卡片，客服后台标题为「AI 智能体 · 客服助手」；角色卡示例链接 `/agent.html?ask=...&code=TY-2026-0912-DS` 能预填并自动提问。
+8. 本轮未调用真实大模型提供方 API，Agent Loop 以模拟 OpenAI 兼容响应验证。
 
 ## 9. 与作业第 4 部分的对应
 

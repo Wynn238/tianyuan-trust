@@ -1,0 +1,47 @@
+/* 各角色首页的显眼 AI 智能体入口（消费者 / 农户 / 员工） */
+.rai{
+  --rai-green:#0e3426;--rai-green-2:#184f3b;--rai-lime:#d1eda6;--rai-text:#f1f6e9;--rai-muted:rgba(232,242,224,.7);
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:26px;align-items:center;
+  margin-top:24px;padding:28px 32px;border-radius:26px;color:var(--rai-text);
+  background:
+    radial-gradient(90% 160% at 100% 0%,rgba(160,211,123,.26),transparent 58%),
+    radial-gradient(60% 100% at 0% 100%,rgba(201,233,165,.1),transparent 60%),
+    linear-gradient(130deg,var(--rai-green) 0%,#123f2e 52%,var(--rai-green-2) 100%);
+  box-shadow:0 26px 50px -30px rgba(9,42,29,.6),0 2px 0 rgba(255,255,255,.22) inset;
+}
+.rai::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.33;background-image:radial-gradient(rgba(232,247,211,.55) .8px,transparent .9px);background-size:19px 19px;mask-image:linear-gradient(80deg,transparent 10%,#000 100%)}
+.rai::after{content:"";position:absolute;right:-130px;top:-170px;width:420px;height:420px;z-index:-1;border:1px solid rgba(210,235,183,.18);border-radius:50%;box-shadow:0 0 0 38px rgba(210,235,183,.035),0 0 0 78px rgba(210,235,183,.025);pointer-events:none}
+.rai__main{min-width:0}
+.rai__eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 9px;font-size:10.5px;font-weight:650;letter-spacing:.14em;color:var(--rai-lime);text-transform:uppercase}
+.rai__eyebrow svg{width:14px;height:14px}
+.rai__title{margin:0 0 8px;font-size:clamp(23px,2.6vw,33px);line-height:1.28;letter-spacing:-.035em;font-weight:600;color:var(--rai-text)}
+.rai__title em{font-style:normal;color:var(--rai-lime)}
+.rai__desc{margin:0;max-width:690px;font-size:12.8px;line-height:1.8;color:var(--rai-muted)}
+.rai__chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.rai__chip{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(231,244,221,.18);border-radius:999px;background:rgba(255,255,255,.065);color:#e8f3de;font-size:11px;line-height:1.5;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.rai__chip:hover{background:rgba(207,235,174,.16);border-color:rgba(207,235,174,.44);transform:translateY(-1px)}
+.rai__chip svg{width:11px;height:11px;opacity:.75}
+.rai__side{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.rai__orb{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:1px solid rgba(205,235,174,.32);background:radial-gradient(circle at 35% 30%,rgba(213,240,180,.34),rgba(31,84,60,.22) 58%,rgba(10,38,27,.1));box-shadow:0 0 0 9px rgba(210,235,183,.055),0 0 0 19px rgba(210,235,183,.035)}
+.rai__orb::before,.rai__orb::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(205,235,174,.3)}
+.rai__orb::before{inset:-19px;border-color:rgba(205,235,174,.18)}
+.rai__orb::after{inset:-35px;border-color:rgba(205,235,174,.08)}
+.rai__orb svg{width:27px;height:27px;color:var(--rai-lime)}
+.rai__cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 15px;border-radius:11px;background:var(--rai-lime);color:#133526;font-size:12px;font-weight:650;line-height:1.3;text-decoration:none;white-space:nowrap;box-shadow:0 10px 20px -14px rgba(0,0,0,.55);transition:background .18s ease,transform .18s ease}
+.rai__cta:hover{background:#e0f4c2;transform:translateY(-1px)}
+.rai__cta svg{width:13px;height:13px}
+.rai__note{font-size:9.8px;line-height:1.55;text-align:center;color:rgba(228,243,218,.52);max-width:170px}
+.rai-slot{min-width:0}
+.rai-top-wrap{padding-top:calc(var(--nav-h,72px) + 18px)}
+.rai-top-wrap .rai{margin-top:0}
+@media (max-width:820px){
+  .rai{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 20px;border-radius:21px}
+  .rai__side{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:11px}
+  .rai__orb{width:43px;height:43px;flex:none}
+  .rai__orb::before{inset:-10px}.rai__orb::after{display:none}.rai__orb svg{width:20px;height:20px}
+  .rai__note{text-align:left;max-width:none;flex:1;min-width:150px}
+}
+@media (max-width:560px){
+  .rai__chips{gap:5px}.rai__chip{font-size:10px;padding:6px 9px}
+  .rai__title{font-size:22px}
+}

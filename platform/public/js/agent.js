@@ -363,6 +363,25 @@
 
   function maybeAutoAsk() {
     if (!state.products.length) return;
+    const params = new URLSearchParams(window.location.search);
+    const ask = (params.get('ask') || '').trim().slice(0, 500);
+    const code = (params.get('code') || '').trim();
+    const preselect = $one('#batchSelect');
+    if (code && preselect && Array.from(preselect.options).some((o) => o.value === code)) {
+      preselect.value = code;
+      state.lastCode = code;
+      updateBatchHint();
+    }
+    if (ask) {
+      window.history.replaceState({}, '', window.location.pathname);
+      const input = $one('#askInput');
+      if (input) input.value = ask;
+      window.setTimeout(() => {
+        if (state.asking) return;
+        askQuestion(ask);
+      }, 350);
+      return;
+    }
     window.setTimeout(() => {
       if (state.asking) return;
       const log = $one('#askLog');

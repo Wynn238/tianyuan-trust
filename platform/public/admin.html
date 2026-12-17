@@ -151,6 +151,7 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/admin-vf.css?v=20261127q">
+<link rel="stylesheet" href="/assets/role-ai.css?v=20261217a">
 </head>
 <body class="page-admin">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -177,6 +178,9 @@
         <p class="caption-2 muted" id="asof">数据截至 —</p>
       </div>
     </header>
+
+    <!-- 员工侧显眼的 AI 智能体入口（按 staffRole 定制文案） -->
+    <section class="rai" data-role-ai="admin" aria-label="员工 AI 智能体入口"></section>
 
     <div class="mt-300" id="page-error" hidden></div>
 
@@ -659,6 +663,7 @@
 <script src="/assets/app.js?v=20261127g"></script>
 <script src="/assets/art.js"></script>
 <script src="/js/auth.js?v=20261127f"></script>
+<script src="/js/role-ai.js?v=20261217a"></script>
   <script>
     // 后台所有接口都要求 admin：未登录或角色不符时只显示管理员登录页
     // TODO: 接入正式鉴权后，权限矩阵由服务端下发，前端不再硬编码角色

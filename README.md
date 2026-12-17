@@ -83,6 +83,7 @@ Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统�
 
 AI 智能体是「农产品溯源与助农电商智能服务平台」中的一项核心能力，而不是整个项目的替代定位：平台本身连接农户（合作社）与城市消费者，提供商城、溯源、农户工作台与运营后台；智能体在这个场景里承担内容生成、智能客服、溯源问答，并在内部实现可配置、可评测的 Agent 运行时。
 
+- **角色首页显眼入口**：消费者首页（`/`）、农户工作台（`/farmer.html`）、员工后台（`/admin.html`）首屏都插入深绿色 AI 智能体卡片；消费者显示「消费者助手」，农户显示「农户经营助手」，员工按 `staffRole` 显示「平台运营/审核/质检/客服/财务/产地运营/系统管理员助手」的不同标题与说明。示例问句带 `ask` 与 `code` 参数直达 `/agent.html` 并自动提问；共享样式与逻辑在 `public/assets/role-ai.css`、`public/js/role-ai.js`。
 - **智能体注册表**：`platform/config/agents.json` 定义 6 个智能体（编排、溯源、质检、冷链、内容、客服），每个都有 instructions、工具白名单和最大步数。
 - **工具注册表**：`platform/lib/agent-platform.js` 注册 14 个工具（12 个只读查询 + `ticket_create` 写操作 + `delegate` 委派），工具带 JSON Schema 参数；模型通过 OpenAI 兼容的 `tools` / `tool_calls` 调用。
 - **两种运行模式**：配置大模型后 `POST /api/agent/ask` 走 **Agent 模式**（模型自主决定工具调用，观察结果后继续，最多 6 步）；未配置大模型时回退本地确定性 **工作流模式**，并在 `/api/meta`、`/api/agent/platform` 和界面徽标中如实标记，不伪装成模型自主智能体。
