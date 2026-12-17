@@ -105,19 +105,6 @@ kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);backgrou
 .display-title em{font-style:normal;color:var(--green)}
 .hero-note{max-width:310px;margin:0 0 5px;border-left:2px solid var(--lime);padding-left:14px;font-size:12px;color:var(--muted);line-height:1.8}
 .hero-note b{color:var(--ink-2);font-weight:600}
-.agent-chooser{border:1px solid var(--line);background:rgba(255,253,248,.72);border-radius:18px;padding:14px 15px;margin-bottom:19px}
-.chooser-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.chooser-head .eyebrow{margin-bottom:2px}
-.chooser-head h3{margin:0;font-size:13px;font-weight:600;color:var(--ink)}
-.agent-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 3px;scrollbar-width:thin}
-.agent-tab{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;color:var(--ink-2);font-size:11px;line-height:1.4;white-space:nowrap;transition:.16s;flex:none}
-.agent-tab:hover{border-color:#bfd4c2;background:#f7fbf5}
-.agent-tab.is-active{border-color:var(--green);background:var(--green);color:#fff;box-shadow:0 8px 17px -13px rgba(30,98,69,.8)}
-.agent-tab small{font-size:9px;opacity:.62}
-.agent-tab.is-active small{opacity:.8}
-.agent-enter{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:5px 8px;color:var(--green);font-size:10px;font-weight:550;transition:.16s}
-.agent-enter:hover{background:var(--green-soft);border-color:#bfd6c2}
-.agent-enter .icon{width:12px;height:12px}
 .workbench-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:22px;align-items:start}
 .chat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,#fbf8f1)}
