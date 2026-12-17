@@ -73,7 +73,7 @@ function snapshot(db) {
 
 function readDb() {
   if (fs.existsSync(SQLITE_PATH)) {
-    const Database = req('better-sqlite3');
+    const Database = req('./lib/sqlite-compat.js');
     const conn = new Database(SQLITE_PATH, { readonly: true });
     try {
       const out = {};

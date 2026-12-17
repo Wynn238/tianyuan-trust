@@ -92,7 +92,7 @@ pending → 审核通过 → active
 | 消费者注册 | `/register.html` | 手机号注册并登录 |
 | 溯源码页 | `/trace.html?code=TY-2026-0912-DS` | 链校验、3D 旅程、记录、检测、AI 答疑 |
 | 品牌片 | `/brand.html` | 12 秒品牌片、播放/声音、低动态回退 |
-| 智能体工作台 | `/agent.html` | 智能体平台：溯源问答（Agent/工作流双模式）、内容生成、智能客服、平台控制面（智能体/工具/评测） |
+| 智能体工作台 | `/agent.html` | AI 智能体能力模块：溯源问答（Agent/工作流双模式）、内容生成、智能客服、平台控制面（智能体/工具/评测） |
 | 农户工作台 | `/farmer.html` | 今日、批次与农事、订单与结算、经营、消息 |
 | 农户入驻 | `/farmer-apply.html` | 注册、登录、提交资料、审核状态、重新提交 |
 | 运营后台 | `/admin.html` | 17 个菜单视图 |
@@ -105,7 +105,7 @@ pending → 审核通过 → active
 分账与对账 / 账号与角色 / 角色权限 / 审计日志 / 大模型设置
 ```
 
-### 2.1 智能体平台（`/agent.html` + `/api/agent/*`）
+### 2.1 AI 智能体能力模块（`/agent.html` + `/api/agent/*`）
 
 - **入口**：`/agent.html`，顶部标识当前运行时：`Agent 模式`（配置大模型）或 `工作流模式`（本地确定性引擎）。
 - **智能体**：`config/agents.json` 定义 6 个：编排（orchestrator）+ 溯源（trace）、质检（quality）、冷链（cold）、内容（content）、客服（service）；每个有 instructions、工具白名单、maxSteps。

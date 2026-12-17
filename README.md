@@ -1,6 +1,6 @@
 # 田源可信 · 农产品溯源与助农电商平台
 
-一个可运行的教学原型：消费者逛商城、查批次、扫码溯源；农户管理商品、批次、农事记录和订单；员工在后台完成审核、客服、财务、风控和权限管理。项目同时实现了一个可配置、可评测、带工具调用与人工确认动作的**智能体平台**（见 [智能体平台](#智能体平台) 与 [platform/AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)）。
+一个可运行的教学原型：**农产品溯源与助农电商智能服务平台**。消费者逛商城、查批次、扫码溯源；农户管理商品、批次、农事记录和订单；员工在后台完成审核、客服、财务、风控和权限管理。平台内包含一套可配置、可评测的 **AI 智能体能力模块**（内容生成、智能客服、溯源问答，支持工具调用、会话记忆与评测；见 [AI 智能体能力](#ai-智能体能力) 与 [platform/AGENT_PLATFORM.md](platform/AGENT_PLATFORM.md)）。
 
 > 这是课程演示项目，不是生产系统。支付、物流、短信、真实区块链和真实大模型调用都没有接入；演示数据均为虚构或脱敏数据。
 
@@ -8,7 +8,7 @@
 
 ### 方式一：一条命令（推荐）
 
-需要先安装 **Node.js 22+、npm 和 Git**：
+需要先安装 **Node.js 24+、npm 和 Git**：
 
 ```bash
 git clone https://github.com/Wynn238/tianyuan-trust.git
@@ -56,7 +56,7 @@ node server.js
 
 然后打开 <http://127.0.0.1:8848>。
 
-Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统安装的 Node.js 22+。
+Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统安装的 Node.js 24+。
 
 ### 方式三：交给 AI Agent
 
@@ -64,7 +64,7 @@ Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统�
 
 ```text
 请在本机安装并运行 https://github.com/Wynn238/tianyuan-trust：
-先检查 Node.js 22+、npm 和 Git，克隆仓库，执行 node scripts/bootstrap-demo.mjs，
+先检查 Node.js 24+、npm 和 Git，克隆仓库，执行 node scripts/bootstrap-demo.mjs，
 等 http://127.0.0.1:8848/api/health 返回 200 后告诉我打开地址和 ACCOUNTS.md 的位置。
 不要修改代码，不要提交，不要上传任何数据。
 ```
@@ -76,12 +76,12 @@ Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统�
 | 消费者 | 搜索、筛选、商品详情、收藏、购物车、结算、订单、评价、再次购买、隐私授权、客服工单、扫码溯源、智能体问答 |
 | 农户 | 入驻、商品、批次与赋码、农事记录上链、设备监测、AI 文案、订单、结算单、消息 |
 | 运营后台 | 总览、订单、客服 360、客服工单、消费者/农户画像、审批历史、商品/农户审核、预警、链账本、地标、分账与对账、账号与角色、角色权限、审计日志、大模型设置 |
-| 智能体平台 | 6 个配置化智能体（编排 + 5 个子智能体）、14 个注册工具、Agent Loop 工具调用、会话记忆、待确认动作、护栏、评测与运行记录；未配置大模型时使用显式标注的本地工作流模式 |
+| AI 智能体能力 | 内容生成、智能客服、溯源问答；6 个配置化智能体、14 个注册工具、Agent Loop 工具调用、会话记忆、待确认动作、护栏、评测与运行记录；未配置大模型时使用显式标注的本地工作流模式 |
 | 溯源链 | SHA-256 哈希链、链上校验、篡改演示、3D 旅程、批次档案 |
 
-## 智能体平台
+## AI 智能体能力
 
-这是按「智能体系统搭建与原型开发」要求实现的平台层，不是只有聊天框。
+AI 智能体是「农产品溯源与助农电商智能服务平台」中的一项核心能力，而不是整个项目的替代定位：平台本身连接农户（合作社）与城市消费者，提供商城、溯源、农户工作台与运营后台；智能体在这个场景里承担内容生成、智能客服、溯源问答，并在内部实现可配置、可评测的 Agent 运行时。
 
 - **智能体注册表**：`platform/config/agents.json` 定义 6 个智能体（编排、溯源、质检、冷链、内容、客服），每个都有 instructions、工具白名单和最大步数。
 - **工具注册表**：`platform/lib/agent-platform.js` 注册 14 个工具（12 个只读查询 + `ticket_create` 写操作 + `delegate` 委派），工具带 JSON Schema 参数；模型通过 OpenAI 兼容的 `tools` / `tool_calls` 调用。
@@ -121,8 +121,8 @@ Windows 也可以直接双击根目录的 `启动平台.bat`。它使用系统�
 
 ## 技术栈
 
-- Node.js 22+，原生 Node HTTP，无前端框架、无构建步骤
-- SQLite WAL + `better-sqlite3`
+- Node.js 24+，原生 Node HTTP，无前端框架、无构建步骤
+- SQLite WAL + `node:sqlite` 兼容层（`lib/sqlite-compat.js`，替代无法编译的 better-sqlite3 原生模块）
 - Argon2 密码哈希
 - HttpOnly Cookie 会话
 - 原生 HTML / CSS / JavaScript
@@ -193,7 +193,7 @@ node tests/acceptance/snapshot.mjs --check
 
 - 支付、退款、物流、短信、邮件和真实打款未接入；后台“标记已结”只是演示状态。
 - 链是本地 SHA-256 哈希链，不是联盟链。
-- 未配置大模型 Key 时，智能体平台运行在本地确定性工作流模式（非模型自主 Agent）；配置 OpenAI 兼容 API Key 后 `/api/agent/ask` 自动切换 Agent 模式与工具调用循环。`/api/agent/content` 与 `/api/agent/service` 仍是确定性的工作流工具接口。
+- 未配置大模型 Key 时，AI 智能体模块运行在本地确定性工作流模式（非模型自主 Agent）；配置 OpenAI 兼容 API Key 后 `/api/agent/ask` 自动切换 Agent 模式与工具调用循环。`/api/agent/content` 与 `/api/agent/service` 仍是确定性的工作流工具接口。
 - 农户端「确认发货」只给演示提示，不生成真实运单。
 - 商品主图和资质材料只记录元数据/内置图片，没有对象存储上传。
 - 历史评价有少量记录缺少 `userId`，未做不可靠归因。

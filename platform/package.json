@@ -8,10 +8,9 @@
     "evaluate:agent": "node scripts/evaluate-agent.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "dependencies": {
-    "argon2": "^0.45.2",
-    "better-sqlite3": "^13.2.0"
+    "argon2": "^0.45.2"
   }
 }

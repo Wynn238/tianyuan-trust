@@ -17,7 +17,7 @@ function run(command, args, options = {}) {
 
 function nodeVersionOk() {
   const [major] = process.versions.node.split('.').map(Number);
-  return major >= 22;
+  return major >= 24;
 }
 
 async function healthy() {
@@ -47,7 +47,7 @@ function openBrowser() {
 }
 
 if (!nodeVersionOk()) {
-  console.error('需要 Node.js 22 或更高版本。当前版本：' + process.versions.node);
+  console.error('需要 Node.js 24 或更高版本。当前版本：' + process.versions.node);
   process.exit(1);
 }
 
@@ -62,12 +62,12 @@ if (await healthy()) {
   process.exit(0);
 }
 
-if (!existsSync(path.join(PLATFORM, 'node_modules', 'better-sqlite3'))) {
+if (!existsSync(path.join(PLATFORM, 'node_modules', 'argon2'))) {
   console.log('首次运行：正在安装依赖（需要联网，可能需要几分钟）...');
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   const install = run(npm, ['install', '--no-audit', '--no-fund'], { cwd: PLATFORM, shell: process.platform === 'win32' });
   if (install.status !== 0) {
-    console.error('依赖安装失败。请确认已安装 Node.js 22+ 和 npm，并检查网络。');
+    console.error('依赖安装失败。请确认已安装 Node.js 24+ 和 npm，并检查网络。');
     process.exit(install.status || 1);
   }
 }

@@ -2,15 +2,15 @@
 
 本文记录当前原型的运行方式、目录、SQLite 数据模型、认证和 API 约定。功能与角色说明见 `FUNCTIONS.md`，启动方式见仓库根目录 `README.md`。
 
-当前版本：2026-12-17（新增智能体平台）。
+当前版本：2026-12-17（新增 AI 智能体能力模块）。
 
 ---
 
 ## 1. 运行方式
 
-- Node.js **22+**。
+- Node.js **24+**。
 - 原生 Node HTTP 服务，无前端构建步骤。
-- 依赖：`better-sqlite3`、`argon2`。
+- 依赖：`argon2`；SQLite 使用 Node 内置 `node:sqlite`（`lib/sqlite-compat.js` 兼容层）。
 - 默认端口 `8848`；可用 `PORT`、`HOST` 环境变量覆盖。
 - 启动：
 
@@ -37,10 +37,10 @@ platform/
   lib/commerce.js           商品、购物车、订单、库存
   lib/chain.js              SHA-256 哈希链
   lib/agent.js              业务工具实现（溯源/检测/冷链/知识库/文案/客服）
-  lib/agent-platform.js     智能体平台运行时（注册表、工具、Agent Loop、会话、动作、评测）
+  lib/agent-platform.js     AI 智能体运行时（注册表、工具、Agent Loop、会话、动作、评测）
   config/agents.json        智能体定义、指令、工具白名单、护栏
   config/eval-cases.json    内置评测用例
-  AGENT_PLATFORM.md         智能体平台搭建说明与评估标准
+  AGENT_PLATFORM.md         AI 智能体能力模块搭建说明与评估标准
   lib/secrets.js            API Key 加密
   data/seed.js              演示数据
   data/tianyuan.sqlite      运行时数据库（不提交）
@@ -164,7 +164,7 @@ POST /api/admin/inspections          登记抽检结果并回写评分
 - 接口：`GET /api/farmer/me/devices`，返回按批次的 `devices[]` 与 `summary`（总数、在线数、超阈值项数）。
 - 未接入真实网关；阈值配置与告警联动未实现。
 
-### 3.7 智能体平台数据模型
+### 3.7 AI 智能体能力模块数据模型
 
 新增 4 张业务表（写入 SQLite `business` 通用表，由 `ARRAY_TABLES` 管理）：
 

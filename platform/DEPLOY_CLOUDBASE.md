@@ -6,9 +6,9 @@
 
 `platform/` 下已有：
 
-- `package.json`：`start` 脚本 + Node 22 要求 + `better-sqlite3` / `argon2` 依赖
+- `package.json`：`start` 脚本 + Node 24 要求 + `argon2` 依赖（数据库使用 Node 内置 `node:sqlite`）
 - `package-lock.json`：锁定依赖
-- `Dockerfile`：Node 22 Bookworm Slim，`npm ci --omit=dev`，监听 `0.0.0.0:8080`
+- `Dockerfile`：Node 24 Bookworm Slim，`npm ci --omit=dev`，监听 `0.0.0.0:8080`
 - `.dockerignore`：不把本地数据库、依赖、日志打进镜像
 - `data/seed.js`：空库首次启动时生成演示数据
 

@@ -37,7 +37,7 @@ exit /b 0
 
 :nonode
 echo.
-echo Node.js 22 or newer was not found.
+echo Node.js 24 or newer was not found.
 echo Install it from https://nodejs.org/ and run this file again.
 echo.
 pause

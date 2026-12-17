@@ -1,6 +1,6 @@
 # 田源可信 · 云托管镜像
 # Phase 0：SQLite + Argon2，需要安装生产依赖
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 
 WORKDIR /app
 
